@@ -173,6 +173,10 @@ fixo em [`docs/reprodutibilidade.md`](./docs/reprodutibilidade.md).
   2026-09-18** — a primeira publicação real apagou o BOM do próprio script de
   publicação — e as duas regras que saíram dele: quem reescreve um arquivo decide
   o BOM pelos bytes originais, e a varredura de marcadores não se inclui.
+- [`CONTRIBUTING.md`](./CONTRIBUTING.md): receita **Aceitar uma atualização de
+  dependência (PR do Dependabot)**. Todo PR do bot nasce com o portão 3 vermelho,
+  porque ele altera artefato atestado e não regera o manifesto; sem isso escrito,
+  o vermelho parece defeito do projeto em vez de consequência da atestação.
 
 ### Corrigido
 

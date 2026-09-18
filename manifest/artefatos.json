@@ -1,6 +1,6 @@
 {
   "gerado_por": "scripts/gerar_manifesto.py",
-  "gerado_em": "2026-09-18T20:09:01+00:00",
+  "gerado_em": "2026-09-18T20:10:53+00:00",
   "algoritmo": "sha256",
   "cobertura": {
     "imagens": "Artes publicadas (PNG), uma por peça do ciclo de 21 dias.",
@@ -10,8 +10,8 @@
     "politicas": "Políticas de conteúdo e de dados pessoais versionadas como código."
   },
   "total_de_arquivos": 165,
-  "total_de_bytes": 7623980,
-  "hash_raiz": "632abec06eeea7b6729eb4831f6e79ac56077193c8224a79278c675f129c3ff5",
+  "total_de_bytes": 7625533,
+  "hash_raiz": "e2776fdcd3fa8c1688916ade0f2adb2187468b8247a129f899636091041572bb",
   "entradas": [
     {
       "caminho": ".editorconfig",
@@ -80,8 +80,8 @@
     },
     {
       "caminho": "CHANGELOG.md",
-      "sha256": "be1f3178841be6290335639b23173b0a3263fe78bea8d263c58f1fd6fa7c34ed",
-      "bytes": 23809
+      "sha256": "98319c50d4031658350862e6db648c280f76bdff9110396a99af13632dde26a7",
+      "bytes": 24136
     },
     {
       "caminho": "CITATION.cff",
@@ -100,8 +100,8 @@
     },
     {
       "caminho": "CONTRIBUTING.md",
-      "sha256": "b44ae06534a6660443796c8cf5676c5adb080d83fe3a60e029c7aeef7261c397",
-      "bytes": 14531
+      "sha256": "67af6a3fdf891adb0b627ffb418a7cd1d697628e429e1472798e928bbd496110",
+      "bytes": 15757
     },
     {
       "caminho": "GOVERNANCE.md",

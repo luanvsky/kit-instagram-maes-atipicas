@@ -321,6 +321,29 @@ atualizada.
 apagada na próxima execução de `gerar_agenda.py`, e o portão 3 vai reprovar antes
 disso. Encontre a origem em `gerar_agenda.py` e corrija lá.
 
+### Aceitar uma atualização de dependência (PR do Dependabot)
+
+Todo PR do Dependabot chega com o portão 3 **vermelho**, e isso é esperado: o bot
+altera `requirements-dev.txt` ou `.github/workflows/ci.yml`, que são artefatos
+atestados, e ele não tem como regerar o manifesto. O vermelho não diz que a
+atualização é ruim — diz que o artefato aprovado deixou de ser o artefato
+publicado, e que alguém precisa explicar a diferença.
+
+```bash
+gh pr checkout <numero>                         # entre no branch do bot
+python -m pip install -r requirements-dev.txt
+python -m pytest -q                             # a versão nova quebra algo?
+python scripts/gerar_manifesto.py               # regere e versione no mesmo commit
+git commit -am "chore(manifesto): regera apos atualizacao de dependencia"
+git push
+```
+
+O passo de regerar não é o mesmo que "fazer a CI passar": ele só é honesto depois
+que a suíte rodou com a dependência nova. Para o `Pillow`, que decide os bytes das
+artes, o PR traz diferenças de imagem — revise-as antes de regerar. É por isso que
+as atualizações de imagem ficam agrupadas e separadas das ferramentas de
+verificação em [`.github/dependabot.yml`](./.github/dependabot.yml).
+
 ---
 
 ## O que não aceitamos
