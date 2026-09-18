@@ -1,0 +1,21 @@
+{
+  "gerado_por": "scripts/verificar_pii.py",
+  "versao_da_politica": "1.0.0",
+  "observacao": "Linha de base de dados pessoais. Valor novo = revisar antes de aceitar.",
+  "valores": {
+    "link_whatsapp": {
+      "wa.me/5579998169562": 73
+    },
+    "nome_da_titular": {
+      "Diana": 22,
+      "Diana Santos de Melo": 45
+    },
+    "perfil_social": {
+      "@_dianasilvas": 26
+    },
+    "telefone_da_titular": {
+      "(79) 9 9816-9562": 17,
+      "79 9816-9562": 8
+    }
+  }
+}

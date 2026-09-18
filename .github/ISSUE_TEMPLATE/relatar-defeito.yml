@@ -1,0 +1,99 @@
+name: Relatar problema
+description: Algo não funciona como deveria — no pipeline, nos testes, na CI ou na documentação.
+title: "[defeito] "
+labels: ["defeito"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Antes de continuar.** Se o problema for vazamento de dado pessoal,
+        > falha em um guardrail, ou qualquer coisa que possa expor terceiro,
+        > **não abra issue pública** — veja [`SECURITY.md`](../blob/main/SECURITY.md).
+        > Uma issue pública descrevendo um vazamento é, ela mesma, um vazamento.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Onde o problema aparece
+      options:
+        - Gerador (`gerar_agenda.py`, `gerar_imagens.py`, `preparar_site.py`)
+        - Verificador (`scripts/verificar_*.py`, `scripts/gerar_manifesto.py`, `scripts/normalizar_eol.py`)
+        - Guardrail de conteúdo reprovou sem dever
+        - Guardrail de conteúdo não reprovou quando deveria
+        - Inventário de dados pessoais
+        - Manifesto de integridade
+        - Integração contínua
+        - Documentação
+        - Outro
+    validations:
+      required: true
+
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que deveria acontecer
+    validations:
+      required: true
+
+  - type: textarea
+    id: observado
+    attributes:
+      label: O que acontece
+      description: Saída literal do comando, não um resumo.
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproducao
+    attributes:
+      label: Como reproduzir
+      description: O menor conjunto de passos que reproduz o problema.
+      placeholder: |
+        1. `python gerar_agenda.py`
+        2. `python scripts/verificar_conteudo.py`
+        3. Reprovou em `Agenda-Diaria.md:412` com a regra `psicologa`
+    validations:
+      required: true
+
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do material
+      description: O campo `version` de `CITATION.cff` ou o hash raiz de `manifest/artefatos.json`.
+      placeholder: "1.0.0 — 164 arquivos atestados"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: Sistema operacional
+      options:
+        - Windows
+        - Linux
+        - macOS
+        - Outro
+    validations:
+      required: true
+
+  - type: input
+    id: python
+    attributes:
+      label: Versão do Python
+      description: Saída de `python -V`.
+      placeholder: "Python 3.12"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmacoes
+    attributes:
+      label: Confirmações
+      options:
+        - label: Não incluí dado pessoal de terceiro neste relato.
+          required: true
+        - label: Procurei em `docs/roadmap.md` e o problema não é uma dívida já conhecida.
+          required: true
+        - label: "`make tudo` passa na minha cópia, exceto pelo problema relatado."
+          required: false

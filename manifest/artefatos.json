@@ -1,0 +1,842 @@
+{
+  "gerado_por": "scripts/gerar_manifesto.py",
+  "gerado_em": "2026-09-18T19:59:19+00:00",
+  "algoritmo": "sha256",
+  "cobertura": {
+    "imagens": "Artes publicadas (PNG), uma por peça do ciclo de 21 dias.",
+    "site": "Build publicado na Vercel, incluindo o material com noindex.",
+    "documentos": "Agenda, kit base, posts e arquivo de entrada.",
+    "codigo": "Scripts de geração e de verificação.",
+    "politicas": "Políticas de conteúdo e de dados pessoais versionadas como código."
+  },
+  "total_de_arquivos": 165,
+  "total_de_bytes": 7614054,
+  "hash_raiz": "2dd337cb4b8e8cf949f50204c615da45d5ca309244e35b2a149f0bbd0c953b0d",
+  "entradas": [
+    {
+      "caminho": ".editorconfig",
+      "sha256": "167874962921a41c20962c6070eda12be580424a8abb807a691d41ad30351007",
+      "bytes": 804
+    },
+    {
+      "caminho": ".gitattributes",
+      "sha256": "d74089da577bf3c1952d10a247f52c7d72c1ac011bd4be33e20151d6790cb527",
+      "bytes": 2171
+    },
+    {
+      "caminho": ".github/CODEOWNERS",
+      "sha256": "a6b08e61cd19074480cfdfd7e7e1129cd4b8a11e169e3b27fdec01b9ca1d0ace",
+      "bytes": 3025
+    },
+    {
+      "caminho": ".github/ISSUE_TEMPLATE/config.yml",
+      "sha256": "5ac2962365d0b4d0dc1107b0687f6e58a307c329b3a3316d7089d933c24cc8a4",
+      "bytes": 968
+    },
+    {
+      "caminho": ".github/ISSUE_TEMPLATE/definir-valor-da-sessao.yml",
+      "sha256": "18ffd92759c3503ae94978022ea846d5d11e2b967f27310c6660ec1fbc696d2e",
+      "bytes": 1810
+    },
+    {
+      "caminho": ".github/ISSUE_TEMPLATE/propor-melhoria.yml",
+      "sha256": "11195b131bcd5f69a42dfa0262e0d0ccead078d33f6edbfc4e0062baad207ca9",
+      "bytes": 2373
+    },
+    {
+      "caminho": ".github/ISSUE_TEMPLATE/relatar-defeito.yml",
+      "sha256": "c83a1a3a313ded3b1cd6e9355c565682055d10a02b2ae1586226e2e182e29f83",
+      "bytes": 2935
+    },
+    {
+      "caminho": ".github/PULL_REQUEST_TEMPLATE.md",
+      "sha256": "b8565dccfd1ff977650bce4d68a4d8692c618959ab2dbc5b124a729080313043",
+      "bytes": 3301
+    },
+    {
+      "caminho": ".github/dependabot.yml",
+      "sha256": "b9f25f1dc4b540ce41be84f32ea439f308bfc30e1be85c1ca286da2472459745",
+      "bytes": 1470
+    },
+    {
+      "caminho": ".github/workflows/ci.yml",
+      "sha256": "9cad3e3c4083a15190e10da4916a56355f2bf2f573e598116b8722e50a7e2ac7",
+      "bytes": 5687
+    },
+    {
+      "caminho": ".gitignore",
+      "sha256": "c28dcec4fdfac02c8e1f3ae736a76b523bad21a89ed46287ed3db2c12f982515",
+      "bytes": 1534
+    },
+    {
+      "caminho": "Agenda-Diaria.html",
+      "sha256": "5792ba27aea5805cf8ee7cc0cf40e52d6108a11d2c6d0c583dfba0c6a508feee",
+      "bytes": 76370
+    },
+    {
+      "caminho": "Agenda-Diaria.md",
+      "sha256": "8ac78226013e154db1961cb54b4448802ed8c8c168d55dbf40a3c350c473f54f",
+      "bytes": 22310
+    },
+    {
+      "caminho": "CHANGELOG.md",
+      "sha256": "3e2cd874d69c5e47f4b1ed57d74c9c1eda4db0412fcc80808653cdb16f15e447",
+      "bytes": 21082
+    },
+    {
+      "caminho": "CITATION.cff",
+      "sha256": "3d92ea4123a767e0ad47660f317a30d8335c690b5411018641798af087ccb2f0",
+      "bytes": 4747
+    },
+    {
+      "caminho": "CODE_OF_CONDUCT.md",
+      "sha256": "175bbef9c6499fd0f181a842931586041ba8eb097eb55943ff3dde98f8669568",
+      "bytes": 9599
+    },
+    {
+      "caminho": "COMEÇAR-AQUI.txt",
+      "sha256": "00bd7733780724d723322b3b1fba7d4d53f0993187ace8471e590274a9fe3f72",
+      "bytes": 4686
+    },
+    {
+      "caminho": "CONTRIBUTING.md",
+      "sha256": "2834dde5d2898178474a6d5db5ab50cca87ee808948103e61e80dc71ebf4663d",
+      "bytes": 14517
+    },
+    {
+      "caminho": "GOVERNANCE.md",
+      "sha256": "7e527b6ac6b2d3dc00785a7305ce2b5396f81c94d24f1d0bdfd34f0cad059406",
+      "bytes": 9485
+    },
+    {
+      "caminho": "Kit-Instagram-Psicanalise-Maes-Atipicas.md",
+      "sha256": "62cb942e5c08806c225b03eab3249b881871a49cf5c65c9197c8d2f3b5d6d6eb",
+      "bytes": 35018
+    },
+    {
+      "caminho": "LICENSE",
+      "sha256": "343192a5d4759587cb310a487f560a50655e99ccd4a51a0cc4d2fe7ebedb3d9a",
+      "bytes": 2128
+    },
+    {
+      "caminho": "LICENSE-CODE",
+      "sha256": "ed31a1036399b2f68fa0a6abdbcf4cf92a86607ed39c5e56d6ed5c911965ebd6",
+      "bytes": 1380
+    },
+    {
+      "caminho": "LICENSE-CONTENT",
+      "sha256": "4b23663945efe5b0300f5bf8d92692e45718f220f4d9a7226c27dcedbf086784",
+      "bytes": 2245
+    },
+    {
+      "caminho": "Makefile",
+      "sha256": "9dc97880f236d094353a8078a514c3f3ae15d0e266e96468705753a80f214a5e",
+      "bytes": 2151
+    },
+    {
+      "caminho": "Posts-Prontos-Para-Publicar.txt",
+      "sha256": "ec83ee775923cf4230cb868bd448ec883b613c39da2de146ac33ea195fb1675f",
+      "bytes": 14928
+    },
+    {
+      "caminho": "README.md",
+      "sha256": "e8eb5d85f71cd473e31ecdd8707c3032d17eccccbf362f3685f9c232db0cc4b0",
+      "bytes": 21537
+    },
+    {
+      "caminho": "SECURITY.md",
+      "sha256": "79377b5600586565727f208fb99a9ee86cbd28d8dc7fadbe4e262d1ad63c380a",
+      "bytes": 9302
+    },
+    {
+      "caminho": "docs/adr/0001-geradores-na-raiz.md",
+      "sha256": "8a16f60959a50ae02f74a189ce24811fe03d96c57337fcface1eef7b6b4a6c4f",
+      "bytes": 3643
+    },
+    {
+      "caminho": "docs/adr/0002-salvaguardas-como-codigo.md",
+      "sha256": "e635b672359dcf3056c1206ffcf24f9b8d631d724c2b024ec203de23796dfdd9",
+      "bytes": 5518
+    },
+    {
+      "caminho": "docs/adr/0003-versionar-o-build-do-site.md",
+      "sha256": "cafc1abb2500b1b43ba384c3c5790e610b3812f1587b8bc238d50e26bdc3879c",
+      "bytes": 4231
+    },
+    {
+      "caminho": "docs/adr/0004-governanca-de-dados-como-codigo.md",
+      "sha256": "d14e426a73c399453f6cc0978998afc4bc0b56abe0877cbec144cebf90a3c76d",
+      "bytes": 5986
+    },
+    {
+      "caminho": "docs/adr/0005-manifesto-de-integridade.md",
+      "sha256": "95d5573683672b1d252facc43897e4e112791b89cc6d07ff63e7800f25e4de85",
+      "bytes": 5347
+    },
+    {
+      "caminho": "docs/adr/0006-licenca-dupla.md",
+      "sha256": "78cda9aa4bbf681b707637b99c76f92174dc22fba1973f21e4bcdcf4dfcb415e",
+      "bytes": 5035
+    },
+    {
+      "caminho": "docs/adr/0007-fim-de-linha-canonico.md",
+      "sha256": "bfa63d98fc16dd142d98158cf9f3c8281531ba961f82d1aead5ab64474bd78c1",
+      "bytes": 7712
+    },
+    {
+      "caminho": "docs/adr/0008-codificacao-de-arquivo.md",
+      "sha256": "621a5e234fcb158e7a7e1b8d66cd7495cf60545ecf499ea171e82dc4102a61eb",
+      "bytes": 8664
+    },
+    {
+      "caminho": "docs/arquitetura.md",
+      "sha256": "1e5ca52349f9acb9a70ab436403714837dd257d39c783d2a0631bf18abe41369",
+      "bytes": 15646
+    },
+    {
+      "caminho": "docs/catalogo-de-artefatos.md",
+      "sha256": "22e6adf68903dfa3a949b2e7c7e43f6c1f2f01726813d8ba2d405b7a63c07c8b",
+      "bytes": 12706
+    },
+    {
+      "caminho": "docs/contexto-de-pesquisa.md",
+      "sha256": "338dff9135fe19a8616ca6941ee70b165d41285a219bd1d371d4f1aa3e1f62bc",
+      "bytes": 16125
+    },
+    {
+      "caminho": "docs/governanca-de-dados.md",
+      "sha256": "4ae74b06636e4964d2932a949acebb9a07b8c7aff6d0134f54e8a013d3648a9c",
+      "bytes": 13712
+    },
+    {
+      "caminho": "docs/portoes-de-qualidade.md",
+      "sha256": "6fe3391fbffbf628a84add9216107c6c8692326fa01f0778e26017c1a4efb7bd",
+      "bytes": 20030
+    },
+    {
+      "caminho": "docs/reprodutibilidade.md",
+      "sha256": "e2340cd7d2be80cf6d05d3d8d256bd04d03627f12556d40087b068f08a6f5159",
+      "bytes": 14528
+    },
+    {
+      "caminho": "docs/roadmap.md",
+      "sha256": "8fa58ff78075b497167ebedf3763d65ee9c211c51ca3eb1378a995321d8979d8",
+      "bytes": 18186
+    },
+    {
+      "caminho": "foto-perfil.jpg",
+      "sha256": "307eb032ef2d14dee5b39d17ee1dd2a54ca1eab82e22403a40173248d3e93a79",
+      "bytes": 4472
+    },
+    {
+      "caminho": "galeria.html",
+      "sha256": "3737a361c9ff27e8233bbde88b33bc17fad3ed6b73f514d305f6c4687b36fc9f",
+      "bytes": 6833
+    },
+    {
+      "caminho": "gerar_agenda.py",
+      "sha256": "c54e2190fa9dd17574dcd3269893f0c61a31fbab4c4f7064a7d3eb70110a0107",
+      "bytes": 29009
+    },
+    {
+      "caminho": "gerar_imagens.py",
+      "sha256": "6eb90e6880c307e7510859171cb884c209ee595b96aec050b30de382fd69bca3",
+      "bytes": 24836
+    },
+    {
+      "caminho": "imagens/00-PREVIEW-carrossel1.png",
+      "sha256": "3eea4ea88a0718129fa0274cd421c2510565cd75f13c56b10e246b2e7636f826",
+      "bytes": 449834
+    },
+    {
+      "caminho": "imagens/00-PREVIEW-carrossel2.png",
+      "sha256": "fce77761ab8f4391784659bd070d746ad3e83c677f5aceac26990b751e2a320d",
+      "bytes": 383175
+    },
+    {
+      "caminho": "imagens/00-PREVIEW-frase.png",
+      "sha256": "a375bd842dd321930ecbb16a5dd75b6459343be5cca8c471ca9c228ed775604a",
+      "bytes": 386854
+    },
+    {
+      "caminho": "imagens/00-PREVIEW-oferta.png",
+      "sha256": "51f24192b489840dcc23909a3d4632cf732e3da02769ece1182f079571132e4d",
+      "bytes": 390686
+    },
+    {
+      "caminho": "imagens/00-PREVIEW-reel.png",
+      "sha256": "dc0bef4b8f937d98dd21a6d97c7405286de12e6f3231a9a5768019735c538f27",
+      "bytes": 37265
+    },
+    {
+      "caminho": "imagens/00-PREVIEW-story.png",
+      "sha256": "401ac162e59e0b24d530cdc0194bc3fb11d562d66c05cba776610e8c3c0fa39e",
+      "bytes": 258956
+    },
+    {
+      "caminho": "imagens/carrossel1-01.png",
+      "sha256": "55080b030544e19d366b8b0002f8406e9d62377b5e92125f8c86fcc121cbe085",
+      "bytes": 48773
+    },
+    {
+      "caminho": "imagens/carrossel1-02.png",
+      "sha256": "001a44f256658d9d43379d555f730aea9a146d5917a115567d37f44135a1433a",
+      "bytes": 54294
+    },
+    {
+      "caminho": "imagens/carrossel1-03.png",
+      "sha256": "c6cfb4242cc03648a93cf5d89b25d0dc553593bd27bc771cc5400ae1e2be72de",
+      "bytes": 52505
+    },
+    {
+      "caminho": "imagens/carrossel1-04.png",
+      "sha256": "228ce33e242637bbaaf6da8e5f4ba92a70a9725e6759412618b894a2f9a02941",
+      "bytes": 75925
+    },
+    {
+      "caminho": "imagens/carrossel1-05.png",
+      "sha256": "f4ea064062096831f530b5db65599875bd32e9c9368a88eac01877ba23eac7cb",
+      "bytes": 54896
+    },
+    {
+      "caminho": "imagens/carrossel1-06.png",
+      "sha256": "ecdf2ffce1db75005043d79d3091fc1950ece0277b25163707c23a94da771e8d",
+      "bytes": 79505
+    },
+    {
+      "caminho": "imagens/carrossel1-07.png",
+      "sha256": "25f5c41e1e0d4106893b2b03eb2ff8fd113331c4c62f5ddf42e4b507b9daa697",
+      "bytes": 61308
+    },
+    {
+      "caminho": "imagens/carrossel2-01.png",
+      "sha256": "4131f2b108f735bbcb7bcc58a9c4f31d952f6882849b99567ca3fc3c881146a3",
+      "bytes": 55579
+    },
+    {
+      "caminho": "imagens/carrossel2-02.png",
+      "sha256": "2f07f76984195ebc06de83650c5cb864ec2df54fa2a3e5cb1e86a5ed439f7dd0",
+      "bytes": 58422
+    },
+    {
+      "caminho": "imagens/carrossel2-03.png",
+      "sha256": "97fb6cd9af3d8c0ad8b37157304782934a032d4136f7bd82325068c6a45fe73b",
+      "bytes": 67545
+    },
+    {
+      "caminho": "imagens/carrossel2-04.png",
+      "sha256": "dc09a3e901a6a849f8a07513b6abe1c76777f6bc375a879e24f3afa41843d760",
+      "bytes": 54323
+    },
+    {
+      "caminho": "imagens/carrossel2-05.png",
+      "sha256": "24cd03044c0083cfb41a823c9211e88966bba94006f8dea61642174286ded3b5",
+      "bytes": 61012
+    },
+    {
+      "caminho": "imagens/carrossel2-06.png",
+      "sha256": "1dd51a432e6b6139afe1ad8a45d24407b4b137ddfade7188d80c28b37f17e898",
+      "bytes": 77899
+    },
+    {
+      "caminho": "imagens/frase-01.png",
+      "sha256": "36c5669dfc25d2cec7e8fcaf097e5788aa7187bdf4af316a7a0f6111b7a0606d",
+      "bytes": 57527
+    },
+    {
+      "caminho": "imagens/frase-02.png",
+      "sha256": "31f37cc14592e1bdcb04087a0e2ac1ca150fbd8a54698018ad33076db61191a5",
+      "bytes": 45340
+    },
+    {
+      "caminho": "imagens/frase-03.png",
+      "sha256": "32e134d6e2683214dbd249ac3a81590408b50032a4b59bc70ef1ce88cee3f611",
+      "bytes": 45616
+    },
+    {
+      "caminho": "imagens/frase-04.png",
+      "sha256": "7b3e1afb00b470728bcbe2a55ad6eab00f0b8ed3f6afbc7079721ae59f3e4a8f",
+      "bytes": 56087
+    },
+    {
+      "caminho": "imagens/frase-05.png",
+      "sha256": "7941f2c1508d8101a5515d26ec45e3972e3d8de15ccc19edbb00ec03e47f741d",
+      "bytes": 51726
+    },
+    {
+      "caminho": "imagens/frase-06.png",
+      "sha256": "6d093e7bff7fbdf2600fb8246e0f2030ac2851b3b952e32887f1dc559f72b220",
+      "bytes": 52294
+    },
+    {
+      "caminho": "imagens/frase-07.png",
+      "sha256": "b0b5153eeee36ff80d5d46dafac9768e0474bac46bb12a78da875fe017bdd550",
+      "bytes": 52497
+    },
+    {
+      "caminho": "imagens/frase-08.png",
+      "sha256": "11be7c79b6d7d1520f95891a5cc820fef8fed39f345b5602d7d590c63751d97d",
+      "bytes": 56988
+    },
+    {
+      "caminho": "imagens/frase-09.png",
+      "sha256": "7232629164fb9f53eaa0063e2e41510a41d535941e02cb46f36a9e08b268d076",
+      "bytes": 42751
+    },
+    {
+      "caminho": "imagens/frase-10.png",
+      "sha256": "8154c2f733642e4f3a41e6de31dc4f4ce3b0774342df4c4c6b1c96d3df616881",
+      "bytes": 50973
+    },
+    {
+      "caminho": "imagens/frase-11.png",
+      "sha256": "9eda40cb2d1f8b0edb0868d1f077d7209530307d7d3f4c80558010b59eedc278",
+      "bytes": 44902
+    },
+    {
+      "caminho": "imagens/frase-12.png",
+      "sha256": "a572c08fcaa8cdb3c6d9b39734f20b9d8853f480b611bed803693174f1aac0c4",
+      "bytes": 54722
+    },
+    {
+      "caminho": "imagens/frase-13.png",
+      "sha256": "9eecf0b712cba81eac3254db3ab80aa42755b1acceaba5ef4acee99f15eae2d5",
+      "bytes": 56089
+    },
+    {
+      "caminho": "imagens/frase-14.png",
+      "sha256": "661f1b0e65b3e68e7afa4dd2098cf70e85020ed4bc5fec9aefd22850f1b36550",
+      "bytes": 48618
+    },
+    {
+      "caminho": "imagens/frase-15.png",
+      "sha256": "ce3b83f048b0167baf3b3ad4f65840e67dc899f93177fafe743c1b0aa0cf5a1d",
+      "bytes": 58786
+    },
+    {
+      "caminho": "imagens/oferta-01.png",
+      "sha256": "0ae9d4e3cf6f3117ca44a13c98d84f4f93a8af826947eb3102be11ed9f97fc1e",
+      "bytes": 62844
+    },
+    {
+      "caminho": "imagens/oferta-02.png",
+      "sha256": "545c8167dbb2b5f92fe02e0b3f3ca79a644036ab07543a15defd5495b6f03367",
+      "bytes": 58800
+    },
+    {
+      "caminho": "imagens/oferta-03.png",
+      "sha256": "4e438827cae52a84fa3b69b4e87bf484b3b3474621d6c96afb24f819e5eb03f3",
+      "bytes": 54738
+    },
+    {
+      "caminho": "imagens/oferta-04.png",
+      "sha256": "678207eed0387b9e4aab0ea09dabd0805e22e86ebd45b7b5de7d8d5174bd36e9",
+      "bytes": 58730
+    },
+    {
+      "caminho": "imagens/oferta-05.png",
+      "sha256": "367a803d1d60b5627b6bd6cb6ed676aeee7b15d80cd2473b1d046dd17f1b0bfc",
+      "bytes": 53187
+    },
+    {
+      "caminho": "imagens/oferta-06.png",
+      "sha256": "4e4e7db76d77a38e525f83f88804ebf835548ef3e4ba059798951d8ed8881c42",
+      "bytes": 86189
+    },
+    {
+      "caminho": "imagens/reel-01.png",
+      "sha256": "d584d6efe56c84d0da37fdc53b5062e0ba67fd88d5003f4ca99744cd7703af87",
+      "bytes": 56056
+    },
+    {
+      "caminho": "imagens/story-01.png",
+      "sha256": "4656c455a4d466aaa69eb93ca2264d3a729f35f08dfa2735837ba38c1c0275df",
+      "bytes": 57158
+    },
+    {
+      "caminho": "imagens/story-02.png",
+      "sha256": "491ac6024ec88c388eca2e8944132a30f4dcf31481b8fad96feaedfa7a0cd8e6",
+      "bytes": 82321
+    },
+    {
+      "caminho": "imagens/story-03.png",
+      "sha256": "03c565fa1f268594322e38c9633b357f21d0c590ebf958e15a2d6de9e2ec21be",
+      "bytes": 80950
+    },
+    {
+      "caminho": "imagens/story-04.png",
+      "sha256": "b14fd18554c91be2a4c5538c984ae654bf9169dc4cc5a10904463d0ad795131b",
+      "bytes": 67751
+    },
+    {
+      "caminho": "imagens/story-05.png",
+      "sha256": "32341fb833ee693f640047f617ad01ec2637982a19cde310cc696dda973db967",
+      "bytes": 79811
+    },
+    {
+      "caminho": "preparar_site.py",
+      "sha256": "095f74856d19e9a0e3f7d7a1e44f62b12bb5ef8adf0b9c34d2da47cbaaae2a32",
+      "bytes": 11796
+    },
+    {
+      "caminho": "pyproject.toml",
+      "sha256": "82c78c3e49c661ecdece36ec7985aa20385510eb1f7ebacb9a204d971c4ebab0",
+      "bytes": 2773
+    },
+    {
+      "caminho": "quality/guardrails.toml",
+      "sha256": "e0ee8c62eb50cb019116f69d22f7c37c47ad845153a985a50bfbdeccf1ecc33a",
+      "bytes": 10582
+    },
+    {
+      "caminho": "quality/pii.toml",
+      "sha256": "a64b3fc9d0959831384d3d01726e973b6a8d1368e6b96610548933e8f22a9612",
+      "bytes": 8039
+    },
+    {
+      "caminho": "requirements-dev.txt",
+      "sha256": "c0bdc7704dff0741dd056c3933af880519f8e3bbde49a7e49ea9c35e3d066546",
+      "bytes": 494
+    },
+    {
+      "caminho": "requirements.txt",
+      "sha256": "433472d23c71f367ed7c6b8469f6e237d51c21ecc8c46511e09b184af1708daf",
+      "bytes": 306
+    },
+    {
+      "caminho": "scripts/ciclo.py",
+      "sha256": "03154c0d059152410903e2fe37a2a788199228720b1db807c1ea48d4acecba2e",
+      "bytes": 3730
+    },
+    {
+      "caminho": "scripts/entregar-do-dia.py",
+      "sha256": "842fc453c71a42acd7b16b8f9a452d00639f78deed08e46ceef7f24ed1978501",
+      "bytes": 5431
+    },
+    {
+      "caminho": "scripts/gerar_manifesto.py",
+      "sha256": "243f6c31c4e3f1f3030301ccf099643b3539212944904062682a8cdad5126cbf",
+      "bytes": 11391
+    },
+    {
+      "caminho": "scripts/normalizar_eol.py",
+      "sha256": "af906238fe2cc7adc153425cd44488bbc7b9ec0448c5cc457922684c33adc2c9",
+      "bytes": 5840
+    },
+    {
+      "caminho": "scripts/publicar-no-github.ps1",
+      "sha256": "33e715727c92ed177a270ced4a42747e751455af73dabb625b35c0977f140f39",
+      "bytes": 17206
+    },
+    {
+      "caminho": "scripts/verificar-tudo.ps1",
+      "sha256": "bdfe1196f8ec51f7d4b132bc7839279f8b79575a57b1b021cd3abfdd1c55fda2",
+      "bytes": 6237
+    },
+    {
+      "caminho": "scripts/verificar_conteudo.py",
+      "sha256": "c094972c15e7b1233a002f9222b700cec6cc0ba9098e5a0cb708ff1d78845f08",
+      "bytes": 10306
+    },
+    {
+      "caminho": "scripts/verificar_pii.py",
+      "sha256": "8f953b8eb840b65f913f617fd3ecac4ffd97f9372df4fc30101be95ee4a6c937",
+      "bytes": 9168
+    },
+    {
+      "caminho": "site/.gitignore",
+      "sha256": "6fe16e5e5dad9408c6a9082604c816d8067641ae1b5e59aceb90eb51c1088c63",
+      "bytes": 14
+    },
+    {
+      "caminho": "site/.vercelignore",
+      "sha256": "52cc2dd67c63cce21da096b29176c60aeb74b8f4e93bffc2e7c2825e65a78c3e",
+      "bytes": 50
+    },
+    {
+      "caminho": "site/agenda.html",
+      "sha256": "b284001572561f5c7787080bc5188f8d67911e0b715b7ef881e8dc21a27cf662",
+      "bytes": 76818
+    },
+    {
+      "caminho": "site/favicon.png",
+      "sha256": "4335c1a50b666d7c90ec2a3b2a66e6d8083a36131ac0bc8d9ca1b4a74143006c",
+      "bytes": 3581
+    },
+    {
+      "caminho": "site/foto-perfil.jpg",
+      "sha256": "e6467440db2b096600ef7d3a271d3f892080377e97f44ef9713e9a912ba36aa4",
+      "bytes": 15552
+    },
+    {
+      "caminho": "site/galeria.html",
+      "sha256": "fa0ac5fac92f050d1288271117dfb2d479d0ef29f5d6a73e7ae08d432e056e8d",
+      "bytes": 7281
+    },
+    {
+      "caminho": "site/imagens/carrossel1-01.png",
+      "sha256": "55080b030544e19d366b8b0002f8406e9d62377b5e92125f8c86fcc121cbe085",
+      "bytes": 48773
+    },
+    {
+      "caminho": "site/imagens/carrossel1-02.png",
+      "sha256": "001a44f256658d9d43379d555f730aea9a146d5917a115567d37f44135a1433a",
+      "bytes": 54294
+    },
+    {
+      "caminho": "site/imagens/carrossel1-03.png",
+      "sha256": "c6cfb4242cc03648a93cf5d89b25d0dc553593bd27bc771cc5400ae1e2be72de",
+      "bytes": 52505
+    },
+    {
+      "caminho": "site/imagens/carrossel1-04.png",
+      "sha256": "228ce33e242637bbaaf6da8e5f4ba92a70a9725e6759412618b894a2f9a02941",
+      "bytes": 75925
+    },
+    {
+      "caminho": "site/imagens/carrossel1-05.png",
+      "sha256": "f4ea064062096831f530b5db65599875bd32e9c9368a88eac01877ba23eac7cb",
+      "bytes": 54896
+    },
+    {
+      "caminho": "site/imagens/carrossel1-06.png",
+      "sha256": "ecdf2ffce1db75005043d79d3091fc1950ece0277b25163707c23a94da771e8d",
+      "bytes": 79505
+    },
+    {
+      "caminho": "site/imagens/carrossel1-07.png",
+      "sha256": "25f5c41e1e0d4106893b2b03eb2ff8fd113331c4c62f5ddf42e4b507b9daa697",
+      "bytes": 61308
+    },
+    {
+      "caminho": "site/imagens/carrossel2-01.png",
+      "sha256": "4131f2b108f735bbcb7bcc58a9c4f31d952f6882849b99567ca3fc3c881146a3",
+      "bytes": 55579
+    },
+    {
+      "caminho": "site/imagens/carrossel2-02.png",
+      "sha256": "2f07f76984195ebc06de83650c5cb864ec2df54fa2a3e5cb1e86a5ed439f7dd0",
+      "bytes": 58422
+    },
+    {
+      "caminho": "site/imagens/carrossel2-03.png",
+      "sha256": "97fb6cd9af3d8c0ad8b37157304782934a032d4136f7bd82325068c6a45fe73b",
+      "bytes": 67545
+    },
+    {
+      "caminho": "site/imagens/carrossel2-04.png",
+      "sha256": "dc09a3e901a6a849f8a07513b6abe1c76777f6bc375a879e24f3afa41843d760",
+      "bytes": 54323
+    },
+    {
+      "caminho": "site/imagens/carrossel2-05.png",
+      "sha256": "24cd03044c0083cfb41a823c9211e88966bba94006f8dea61642174286ded3b5",
+      "bytes": 61012
+    },
+    {
+      "caminho": "site/imagens/carrossel2-06.png",
+      "sha256": "1dd51a432e6b6139afe1ad8a45d24407b4b137ddfade7188d80c28b37f17e898",
+      "bytes": 77899
+    },
+    {
+      "caminho": "site/imagens/frase-01.png",
+      "sha256": "36c5669dfc25d2cec7e8fcaf097e5788aa7187bdf4af316a7a0f6111b7a0606d",
+      "bytes": 57527
+    },
+    {
+      "caminho": "site/imagens/frase-02.png",
+      "sha256": "31f37cc14592e1bdcb04087a0e2ac1ca150fbd8a54698018ad33076db61191a5",
+      "bytes": 45340
+    },
+    {
+      "caminho": "site/imagens/frase-03.png",
+      "sha256": "32e134d6e2683214dbd249ac3a81590408b50032a4b59bc70ef1ce88cee3f611",
+      "bytes": 45616
+    },
+    {
+      "caminho": "site/imagens/frase-04.png",
+      "sha256": "7b3e1afb00b470728bcbe2a55ad6eab00f0b8ed3f6afbc7079721ae59f3e4a8f",
+      "bytes": 56087
+    },
+    {
+      "caminho": "site/imagens/frase-05.png",
+      "sha256": "7941f2c1508d8101a5515d26ec45e3972e3d8de15ccc19edbb00ec03e47f741d",
+      "bytes": 51726
+    },
+    {
+      "caminho": "site/imagens/frase-06.png",
+      "sha256": "6d093e7bff7fbdf2600fb8246e0f2030ac2851b3b952e32887f1dc559f72b220",
+      "bytes": 52294
+    },
+    {
+      "caminho": "site/imagens/frase-07.png",
+      "sha256": "b0b5153eeee36ff80d5d46dafac9768e0474bac46bb12a78da875fe017bdd550",
+      "bytes": 52497
+    },
+    {
+      "caminho": "site/imagens/frase-08.png",
+      "sha256": "11be7c79b6d7d1520f95891a5cc820fef8fed39f345b5602d7d590c63751d97d",
+      "bytes": 56988
+    },
+    {
+      "caminho": "site/imagens/frase-09.png",
+      "sha256": "7232629164fb9f53eaa0063e2e41510a41d535941e02cb46f36a9e08b268d076",
+      "bytes": 42751
+    },
+    {
+      "caminho": "site/imagens/frase-10.png",
+      "sha256": "8154c2f733642e4f3a41e6de31dc4f4ce3b0774342df4c4c6b1c96d3df616881",
+      "bytes": 50973
+    },
+    {
+      "caminho": "site/imagens/frase-11.png",
+      "sha256": "9eda40cb2d1f8b0edb0868d1f077d7209530307d7d3f4c80558010b59eedc278",
+      "bytes": 44902
+    },
+    {
+      "caminho": "site/imagens/frase-12.png",
+      "sha256": "a572c08fcaa8cdb3c6d9b39734f20b9d8853f480b611bed803693174f1aac0c4",
+      "bytes": 54722
+    },
+    {
+      "caminho": "site/imagens/frase-13.png",
+      "sha256": "9eecf0b712cba81eac3254db3ab80aa42755b1acceaba5ef4acee99f15eae2d5",
+      "bytes": 56089
+    },
+    {
+      "caminho": "site/imagens/frase-14.png",
+      "sha256": "661f1b0e65b3e68e7afa4dd2098cf70e85020ed4bc5fec9aefd22850f1b36550",
+      "bytes": 48618
+    },
+    {
+      "caminho": "site/imagens/frase-15.png",
+      "sha256": "ce3b83f048b0167baf3b3ad4f65840e67dc899f93177fafe743c1b0aa0cf5a1d",
+      "bytes": 58786
+    },
+    {
+      "caminho": "site/imagens/oferta-01.png",
+      "sha256": "0ae9d4e3cf6f3117ca44a13c98d84f4f93a8af826947eb3102be11ed9f97fc1e",
+      "bytes": 62844
+    },
+    {
+      "caminho": "site/imagens/oferta-02.png",
+      "sha256": "545c8167dbb2b5f92fe02e0b3f3ca79a644036ab07543a15defd5495b6f03367",
+      "bytes": 58800
+    },
+    {
+      "caminho": "site/imagens/oferta-03.png",
+      "sha256": "4e438827cae52a84fa3b69b4e87bf484b3b3474621d6c96afb24f819e5eb03f3",
+      "bytes": 54738
+    },
+    {
+      "caminho": "site/imagens/oferta-04.png",
+      "sha256": "678207eed0387b9e4aab0ea09dabd0805e22e86ebd45b7b5de7d8d5174bd36e9",
+      "bytes": 58730
+    },
+    {
+      "caminho": "site/imagens/oferta-05.png",
+      "sha256": "367a803d1d60b5627b6bd6cb6ed676aeee7b15d80cd2473b1d046dd17f1b0bfc",
+      "bytes": 53187
+    },
+    {
+      "caminho": "site/imagens/oferta-06.png",
+      "sha256": "4e4e7db76d77a38e525f83f88804ebf835548ef3e4ba059798951d8ed8881c42",
+      "bytes": 86189
+    },
+    {
+      "caminho": "site/imagens/reel-01.png",
+      "sha256": "d584d6efe56c84d0da37fdc53b5062e0ba67fd88d5003f4ca99744cd7703af87",
+      "bytes": 56056
+    },
+    {
+      "caminho": "site/imagens/story-01.png",
+      "sha256": "4656c455a4d466aaa69eb93ca2264d3a729f35f08dfa2735837ba38c1c0275df",
+      "bytes": 57158
+    },
+    {
+      "caminho": "site/imagens/story-02.png",
+      "sha256": "491ac6024ec88c388eca2e8944132a30f4dcf31481b8fad96feaedfa7a0cd8e6",
+      "bytes": 82321
+    },
+    {
+      "caminho": "site/imagens/story-03.png",
+      "sha256": "03c565fa1f268594322e38c9633b357f21d0c590ebf958e15a2d6de9e2ec21be",
+      "bytes": 80950
+    },
+    {
+      "caminho": "site/imagens/story-04.png",
+      "sha256": "b14fd18554c91be2a4c5538c984ae654bf9169dc4cc5a10904463d0ad795131b",
+      "bytes": 67751
+    },
+    {
+      "caminho": "site/imagens/story-05.png",
+      "sha256": "32341fb833ee693f640047f617ad01ec2637982a19cde310cc696dda973db967",
+      "bytes": 79811
+    },
+    {
+      "caminho": "site/index.html",
+      "sha256": "0d6cd17e1bf93399eb8c95d27b9c5086fd82b308883448221ba7db6a86a80d52",
+      "bytes": 20922
+    },
+    {
+      "caminho": "site/kit.md",
+      "sha256": "62cb942e5c08806c225b03eab3249b881871a49cf5c65c9197c8d2f3b5d6d6eb",
+      "bytes": 35018
+    },
+    {
+      "caminho": "site/og.png",
+      "sha256": "58e5649a0b626e7fa38da4d58258946c4d94ab722b44dfb516e86ee195415862",
+      "bytes": 107942
+    },
+    {
+      "caminho": "site/posts.txt",
+      "sha256": "ec83ee775923cf4230cb868bd448ec883b613c39da2de146ac33ea195fb1675f",
+      "bytes": 14928
+    },
+    {
+      "caminho": "site/robots.txt",
+      "sha256": "141a988b47d8ba9d6bcf84f5abc85f8b029898bfd2655f417e4f2eb42d45b1f1",
+      "bytes": 191
+    },
+    {
+      "caminho": "site/trabalho.html",
+      "sha256": "1d4ae547aa24cea666ae9b58e0f07230ea19cd0f1a138b54a30a5da76cc560fb",
+      "bytes": 2282
+    },
+    {
+      "caminho": "site/vercel.json",
+      "sha256": "967da3c4d400757b2ca650cbe92e11e5da64407ed067d7dd0b972d1c1ee90921",
+      "bytes": 619
+    },
+    {
+      "caminho": "tests/conftest.py",
+      "sha256": "091f7d52f2f72efe359cf904695aa414c0a3b8cab368a95186108b8bc3632339",
+      "bytes": 1977
+    },
+    {
+      "caminho": "tests/test_artefatos.py",
+      "sha256": "5b97a7efc59f64858013f308473c49ddd27e8206e1119d608573755e4f86d1e4",
+      "bytes": 10265
+    },
+    {
+      "caminho": "tests/test_ciclo.py",
+      "sha256": "73d2ae928a46382e68303ab36d49de5b03a2d40aefdb3876654bd9192693d9e3",
+      "bytes": 6244
+    },
+    {
+      "caminho": "tests/test_governanca_de_dados.py",
+      "sha256": "733887b1bbdf50cfb5514b63351a5708a799a47cf5ccdb6765b446565f7d9e63",
+      "bytes": 10898
+    },
+    {
+      "caminho": "tests/test_guardrails.py",
+      "sha256": "9a4a55e12716d4b41036ab99f1b4773486c9564224ec13a4ac444bec65078488",
+      "bytes": 12760
+    },
+    {
+      "caminho": "tests/test_metadados.py",
+      "sha256": "15572973961daefa9ebd2254605bdb66cd7f3b3898b5e7a7e6b8fe60047fc470",
+      "bytes": 25987
+    }
+  ]
+}

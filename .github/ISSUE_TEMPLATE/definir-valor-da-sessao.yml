@@ -1,0 +1,47 @@
+name: Definir o valor da sessão
+description: Registro da decisão sobre o valor divulgado, prevista na seção 10-B do kit.
+title: "[decisão] definir o valor da sessão (seção 10-B)"
+labels: ["decisao", "conteudo"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > Esta issue existe para uma pendência aberta do material: o valor da
+        > sessão ainda não foi definido nem publicado (seção 10-B do kit). É uma
+        > decisão da titular, não de engenharia — mas ela precisa ser registrada
+        > aqui porque o material publicado não pode ficar ambíguo sobre preço.
+
+        **Por que registrar em issue e não só decidir:** uma vez definido, o valor
+        precisa aparecer de forma consistente no site, no kit e nas respostas de
+        DM. Sem um registro, cada aparição futura vira uma decisão nova.
+
+  - type: textarea
+    id: decisao
+    attributes:
+      label: Decisão
+      description: Valor, forma de apresentação (por sessão, por pacote, a combinar) e onde passa a aparecer.
+    validations:
+      required: true
+
+  - type: textarea
+    id: onde
+    attributes:
+      label: Onde o valor precisa aparecer
+      placeholder: |
+        - site/index.html
+        - Kit-Instagram-Psicanalise-Maes-Atipicas.md (seção 10-B)
+        - resposta padrão de DM
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: limites
+    attributes:
+      label: Limites editoriais que continuam valendo
+      options:
+        - label: O texto do valor não promete resultado, cura nem prazo.
+          required: true
+        - label: O texto não condiciona o valor a um resultado terapêutico.
+          required: true
+        - label: O texto não menciona plano de saúde, reembolso ou convênio como se houvesse cobertura.
+          required: true

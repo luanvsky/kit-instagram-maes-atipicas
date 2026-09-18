@@ -1,0 +1,57 @@
+Licenciamento deste repositório
+===============================
+
+Este repositório combina dois tipos de obra com titularidades e regimes
+jurídicos diferentes. Por isso ele não usa uma licença única: usa **licença
+dupla**, separada por natureza do arquivo.
+
+1) CÓDIGO-FONTE — licença MIT
+-----------------------------
+Vale para os programas e a infraestrutura de automação:
+
+  - gerar_agenda.py
+  - gerar_imagens.py
+  - preparar_site.py
+  - scripts/**
+  - tests/**
+  - quality/**
+  - .github/**
+  - Makefile, pyproject.toml, requirements*.txt
+
+Texto integral em: LICENSE-CODE
+
+O que isso permite: usar, copiar, modificar, publicar, distribuir, sublicenciar
+e vender, desde que o aviso de copyright e a licença sejam preservados.
+
+2) CONTEÚDO EDITORIAL E ARTES — CC BY-NC-ND 4.0
+----------------------------------------------
+Vale para o material de marca, texto e imagem, que pertence à titular do
+projeto e não é software:
+
+  - Agenda-Diaria.md, Agenda-Diaria.html
+  - Kit-Instagram-Psicanalise-Maes-Atipicas.md
+  - Posts-Prontos-Para-Publicar.txt
+  - COMEÇAR-AQUI.txt, galeria.html
+  - imagens/**      (as 40 artes)
+  - foto-perfil.jpg
+  - site/**         (build publicado, incluindo as cópias das artes)
+
+Texto integral e resumo em: LICENSE-CONTENT
+
+O que isso permite: compartilhar o material, sem uso comercial e sem obras
+derivadas, com atribuição. O que isso impede: revender o material, alterá-lo e
+redistribuí-lo, ou usá-lo para promover outro serviço.
+
+Por que a separação importa
+---------------------------
+Se o código fosse MIT e o conteúdo não, qualquer pessoa poderia relicenciar as
+artes. Se o conteúdo fosse livre e o código não, o projeto perderia a
+capacidade de receber contribuições de terceiros. A separação preserva as duas
+coisas ao mesmo tempo.
+
+Dúvida sobre qual licença se aplica a um arquivo novo? Vale a regra: se o
+arquivo descreve um procedimento em linguagem de programação, é código (MIT);
+se o arquivo é lido por uma pessoa como peça de comunicação, é conteúdo
+(CC BY-NC-ND).
+
+Contato para licenciamento ou uso não previsto: ver SECURITY.md.

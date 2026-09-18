@@ -1,0 +1,496 @@
+=========================================================
+POSTS PRONTOS PARA PUBLICAR
+Diana Santos de Melo | Psicanálise de Mães Atípicas
+Instagram: @_dianasilvas (Maternidade · Autocuidado · Rotina)
+WhatsApp: (79) 9 9816-9562 | https://wa.me/5579998169562
+=========================================================
+
+Como usar: cada bloco abaixo está pronto para copiar e colar.
+O texto entre "--- TELA X ---" é o que vai na imagem do carrossel.
+O texto depois de "--- LEGENDA ---" é o que vai na legenda.
+
+As IMAGENS já estão prontas na pasta "imagens" (ao lado deste arquivo).
+Abra "galeria.html" no navegador para ver todas as 40 telas juntas.
+Os nomes batem: carrossel1-01 = TELA 1 do carrossel 1, e assim por diante.
+O arquivo gerar_imagens.py regera tudo se você quiser mudar alguma frase.
+
+A ORDEM DE PUBLICAÇÃO está em "Agenda-Diaria.md" (21 dias, dia a dia).
+Abra "Agenda-Diaria.html" no navegador: ele marca o dia de hoje, tem o botão
+"Copiar mensagem do dia" e o botão "Abrir WhatsApp com o texto" já escrito.
+Tudo isso também está publicado, para usar pelo celular:
+  https://dianasilvas.vercel.app/trabalho
+
+Falta apenas: trocar a hashtag #sergipe pela sua cidade e decidir o valor
+da sessão (seção 10-B do kit).
+
+
+=========================================================
+1) BIO DO PERFIL
+=========================================================
+
+NOME DO PERFIL:
+Diana Santos de Melo | Psicanálise de Mães Atípicas
+
+--- BIO (escolha uma) ---
+
+[OPCAO 1 - ACOLHEDORA]
+Psicanalista | Mães atípicas
+Um lugar de escuta para a mãe que cuida de todos
+e também precisa ser cuidada.
+Atendimento online e presencial 🦋 Agende ↓
+https://wa.me/5579998169562
+
+[OPCAO 2 - DIRETA]
+Psicanalista de mães atípicas
+Você não precisa dar conta de tudo sozinha.
+Análise online e presencial | Sessões de 50 minutos
+Primeira conversa sem compromisso ↓
+https://wa.me/5579998169562
+
+[OPCAO 3 - DOR/POSICIONAMENTO]
+Psicanalista
+Para a mãe que descobriu que a maternidade
+não seria como ela imaginou.
+Escuta sem julgamento, sem manual.
+https://wa.me/5579998169562 🦋
+
+
+=========================================================
+2) CARROSSEL 1 - "Ninguém pergunta como está a mãe"
+   (7 telas | post de autoridade e acolhimento)
+=========================================================
+
+--- TELA 1 ---
+Ninguém pergunta
+como está a mãe.
+
+--- TELA 2 ---
+Quando a suspeita chega — e depois o laudo —
+a vida inteira se reorganiza.
+
+Agenda, casa, trabalho, casamento, amizades.
+Tudo passa a girar em torno das
+necessidades do seu filho.
+
+--- TELA 3 ---
+E no meio de tanta terapia, exame,
+fila de espera e opinião de todo mundo...
+
+uma pergunta desaparece:
+
+"E você? Como você está?"
+
+--- TELA 4 ---
+O que quase ninguém diz em voz alta:
+
+a mãe atípica vive um luto.
+
+O luto do filho imaginado.
+Da maternidade que ela sonhou.
+Da versão de si mesma
+que ficou pelo caminho.
+
+--- TELA 5 ---
+Esse luto não é fraqueza.
+Não é ingratidão.
+Não significa que você ama menos.
+
+É humano.
+
+E quando não encontra lugar para ser falado,
+ele vira culpa, exaustão, insônia, silêncio.
+
+--- TELA 6 ---
+A psicanálise oferece um lugar para isso.
+
+Uma escuta individual, sem julgamento,
+sem manual e sem fórmula pronta.
+
+Um espaço onde você não é a mãe que resolve.
+Você é a pessoa que sente.
+
+--- TELA 7 ---
+Você cuida de tudo e de todos.
+
+Aqui, você é cuidada.
+
+Primeira conversa sem compromisso.
+Manda "ESCUTA" no direct 🦋
+
+--- LEGENDA ---
+A maternidade atípica não vem com manual.
+Mas vem com uma mãe que precisa ser escutada.
+
+Se você é mãe de uma criança neurodivergente,
+provavelmente já ouviu muito sobre o seu filho
+e quase nada sobre você.
+
+Este espaço é sobre isso: sobre a mulher
+que existe para além do cuidado.
+
+Se esse texto fez sentido para você,
+salva para ler depois e me conta nos comentários:
+qual foi a última vez que alguém te perguntou
+como VOCÊ estava?
+
+Escuta online e presencial para mães atípicas.
+Link para agendar na bio 🦋
+
+
+=========================================================
+3) CARROSSEL 2 - Benefícios da análise
+   (6 telas)
+=========================================================
+
+--- TELA 1 ---
+O que a análise pode
+oferecer a uma mãe atípica
+
+--- TELA 2 ---
+1. Um espaço que é só seu
+
+50 minutos em que ninguém te pede nada.
+Sem lista, sem cobrança, sem culpa.
+
+--- TELA 3 ---
+2. Um nome para o que você sente
+
+Culpa, raiva, cansaço, medo, alívio.
+Sentimentos que parecem "proibidos"
+encontram um lugar seguro para existir.
+
+--- TELA 4 ---
+3. Recuperar sua voz
+
+Voltar a reconhecer seus desejos,
+seus limites e o que é seu —
+e não apenas o que esperam de você.
+
+--- TELA 5 ---
+4. Mais recurso para o dia a dia
+
+Quando a mãe é escutada, ela costuma
+sustentar melhor o cotidiano,
+os limites e as decisões da família.
+
+--- TELA 6 ---
+5. Não estar sozinha nisso
+
+Você não precisa dar conta de tudo
+sozinha. Ninguém deveria.
+
+Análise online e presencial | Sessões de 50 minutos
+Manda "ESCUTA" no direct 🦋
+
+--- LEGENDA ---
+Benefício não é promessa de cura — e é importante dizer isso.
+
+A análise não vai "consertar" você, nem fazer o
+diagnóstico do seu filho desaparecer.
+O que ela oferece é outra coisa:
+
+um lugar onde a sua experiência tem valor.
+
+Mães atípicas chegam muitas vezes dizendo
+"não tenho do que reclamar, ele é minha vida".
+E saem descobrindo que dá para amar profundamente
+e ainda assim estar exausta, triste, com raiva.
+
+Essas duas coisas cabem na mesma pessoa.
+E é sobre caber que a análise trabalha.
+
+Quer conversar sobre isso? Direct aberto 🦋
+
+
+=========================================================
+4) POST 3 - OFERTA DO SERVIÇO
+   (6 telas | este é o post que vende)
+=========================================================
+
+--- TELA 1 ---
+Análise para mães atípicas
+
+Um espaço de escuta
+para quem cuida
+e nunca é cuidada.
+
+--- TELA 2 ---
+PARA QUEM É
+
+• Mães de crianças autistas,
+  TDAH, com deficiência ou
+  desenvolvimento atípico
+• Mães em processo de diagnóstico
+• Mães que se sentem exaustas,
+  culpadas ou invisíveis
+
+--- TELA 3 ---
+COMO FUNCIONA
+
+• Sessões de 50 minutos
+• Online e presencial
+• Frequência combinada em conjunto
+• Sigilo absoluto
+• Sem julgamento e sem receita de bolo
+
+--- TELA 4 ---
+COMO COMEÇA
+
+1. Você me chama no direct
+2. Marcamos uma primeira conversa
+3. Nessa conversa entendemos se
+   faz sentido seguir juntas
+4. Se fizer, combinamos dia e horário
+
+--- TELA 5 ---
+POR QUE COMIGO
+
+(As imagens já geradas NÃO citam a instituição: usar a legenda abaixo
+como está, sem a linha da instituição. Só preencha se quiser citar.)
+
+Sou Diana Santos de Melo, psicanalista formada
+pelo(a) [INSTITUIÇÃO], com escuta voltada
+para a maternidade atípica.
+
+Mais do que teoria, eu ofereço
+presença, escuta e constância.
+
+--- TELA 6 ---
+Você não precisa esperar
+chegar no limite.
+
+Me manda "ESCUTA" no direct
+e eu te conto os próximos passos 🦋
+
+--- LEGENDA ---
+Abri minha agenda para atendimentos de análise
+com mães atípicas 🦋
+
+Atendo online e presencial, sessões de 50 minutos.
+O trabalho é de escuta: a sua história,
+seus sentimentos e o que a maternidade
+atípica despertou em você.
+
+Não é terapia do filho. É o seu espaço.
+Não é um manual de como ser mãe.
+É onde você pode ser pessoa.
+
+Primeira conversa sem compromisso,
+para entendermos juntas se faz sentido.
+
+Me manda "ESCUTA" no direct que eu respondo 🦋
+
+
+=========================================================
+5) ROTEIRO DE REEL (30 a 45 segundos)
+   Você falando para a câmera, legenda queimada.
+=========================================================
+
+[0-3s] GANCHO
+Fala: "Existe um luto de que ninguém fala:
+a mãe que descobriu que a maternidade
+não seria como ela imaginou."
+Texto na tela: "O luto invisível das mães atípicas"
+
+[3-10s]
+Fala: "Quando o diagnóstico chega, todo mundo
+pergunta sobre o desenvolvimento do filho.
+Quase ninguém pergunta como está a mãe."
+Texto na tela: "Ninguém pergunta como está a mãe"
+
+[10-20s]
+Fala: "E ela vive um luto: do filho imaginado,
+da rotina que ela sonhou, da vida
+que ela achava que teria."
+Texto na tela: "O luto do filho imaginado"
+
+[20-30s]
+Fala: "Esse luto não é fraqueza. E quando ele
+não tem onde ser dito, vira culpa,
+exaustão e silêncio."
+Texto na tela: "Culpa, exaustão, silêncio"
+
+[30-40s] CTA
+Fala: "É por isso que eu abri um espaço de
+análise só para mães atípicas. Se você
+se reconheceu, me manda ESCUTA no direct."
+Texto na tela: "Manda ESCUTA no direct 🦋"
+
+GANCHOS ALTERNATIVOS (teste um por vez):
+- "Você é mãe atípica? Então essa pergunta é para você."
+- "Ninguém te avisou dessa parte da maternidade atípica."
+- "3 frases que toda mãe atípica já disse — e o que elas escondem."
+- "Se você se sente culpada por estar cansada, assista até o fim."
+
+ÁUDIO: use um áudio em alta com volume baixo, ou trilha instrumental calma.
+GRAVE: fim da tarde, luz natural de janela, celular na altura dos olhos.
+
+
+=========================================================
+6) STORIES DE LANÇAMENTO (5 telas, 1 dia)
+=========================================================
+
+--- STORY 1 (foto sua, fundo neutro) ---
+Hoje eu preciso te contar uma coisa
+que eu venho amadurecendo há meses.
+
+[ENQUETE: "Quer saber?" | SIM / CLARO]
+
+--- STORY 2 ---
+Eu percebi que existe uma mãe
+que é atendida por todo mundo...
+
+e escutada por ninguém.
+
+[ENQUETE: "Você se identifica?" | SIM / MUITO]
+
+--- STORY 3 ---
+Por isso abri minha agenda
+para análise com mães atípicas.
+
+Online e presencial · Sessões de 50 minutos
+Primeira conversa sem compromisso.
+
+[CAIXA DE PERGUNTAS: "Me pergunta qualquer coisa"]
+
+--- STORY 4 ---
+Não é terapia do seu filho.
+É o SEU espaço de escuta.
+
+Sobre culpa, luto, cansaço, limites
+e sobre quem você é além do cuidado.
+
+[QUIZ: "O que você mais sente hoje?" | CULPA / EXAUSTÃO / SOLIDÃO]
+
+--- STORY 5 ---
+Se você se reconheceu em algum desses,
+me manda uma mensagem.
+
+Uma palavra só:
+ESCUTA 🦋
+
+[STICKER DE LINK -> https://wa.me/5579998169562]
+
+
+=========================================================
+7) HASHTAGS (use de 8 a 15, misturando as faixas)
+=========================================================
+
+NICHO:
+#maesatipicas #maternidadeatipica #maesdeautistas #maesatipicasbrasil #maequeescuta #psicanalisedemaes #maesneurodivergentes
+
+TEMA:
+#maternidade #psicanalise #escutaanalitica #saudemental #culpamaterna #exaustãomaterna #maedefilhoatipico #autismo #tdah #neurodiversidade
+
+LOCAL:
+#sergipe #[SUA CIDADE] #atendimentoonline #psicanalistaonline #psicanalista
+
+EVITE: #depressao, #terapiamilagrosa, qualquer promessa de cura,
+hashtags gigantes só por alcance (#love, #instagood) e palavras
+que afastam (#doença, #doente).
+
+
+=========================================================
+8) MENSAGENS DE DIRECT (respostas prontas)
+=========================================================
+
+>>> A) QUANDO ALGUÉM MANDA "ESCUTA" OU "QUERO SABER MAIS"
+Oi, [NOME]! Que bom que você escreveu 🦋
+
+Vou te explicar rapidinho e depois você me diz o que faz sentido pra você.
+
+Meu trabalho é um espaço de análise para mães atípicas:
+sessões de 50 minutos, online e presencial, com sigilo absoluto.
+Não é terapia do seu filho — é o seu espaço de escuta,
+para falar da maternidade, do cansaço, da culpa,
+dos limites e de quem você é além do cuidado.
+
+Antes de qualquer coisa, eu proponho uma primeira conversa,
+sem compromisso, para a gente se conhecer e entender se faz sentido
+seguir juntas.
+
+Você prefere falar por aqui ou quer que eu te mande o link
+para agendar essa conversa?
+
+
+>>> B) QUANDO PERGUNTAM VALORES (enquanto o valor estiver em aberto)
+Claro, te explico com transparência 🦋
+
+O atendimento é em sessões de 50 minutos, online e presencial,
+com frequência combinada em conjunto.
+
+Sobre valor, eu te conto na nossa primeira conversa — porque ele
+depende do formato (individual ou grupo) e da frequência que fizer
+sentido para você. Não trabalho com "pacote fechado" sem te escutar antes.
+
+Se neste momento não couber no seu orçamento, me fala de verdade.
+Eu tenho [lista de espera / valor social / indicação de serviço
+gratuito ou de instituição] e prefiro te ajudar a encontrar um caminho
+do que te deixar sem resposta.
+
+Quer marcar essa primeira conversa?
+
+(Quando definir o valor, troque o 3º parágrafo por:
+"A sessão individual é R$ [VALOR], e o círculo de mães é R$ [VALOR] por encontro.")
+
+
+>>> C) QUANDO DIZEM "NÃO TENHO TEMPO"
+Entendo total — e é exatamente esse o ponto, não é?
+
+A falta de tempo costuma ser o sintoma, não o obstáculo.
+
+A gente acha horário: as sessões são de 50 minutos, online e presencial,
+e eu tenho [opções: manhã cedo, noite, sábado].
+
+Se agora não der, tudo bem também. Fica com o convite em aberto:
+um dia que você quiser um espaço só seu, me chama 🦋
+
+
+>>> D) QUANDO DIZEM "VOU PENSAR"
+Faz sentido pensar, é uma decisão sobre você — e talvez
+seja a primeira coisa que você faz por você em muito tempo.
+
+Vou deixar três perguntas que podem ajudar nessa reflexão:
+
+1. Quando foi a última vez que alguém te escutou por 50 minutos sem interromper?
+2. O que você tem sentido e não tem lugar para dizer?
+3. Se nada mudar nos próximos 6 meses, como você imagina que vai estar?
+
+Não precisa me responder agora.
+Se quiser conversar, eu estou aqui 🦋
+
+
+>>> E) FOLLOW-UP GENTIL (48h depois, se a pessoa sumir)
+Oi, [NOME]! Passando só para não deixar você sem retorno 🦋
+
+Se aquele momento não for agora, sem problema nenhum —
+meu convite continua de pé.
+
+Se preferir, me diz só o que está pesando mais agora
+que eu te digo com honestidade se eu sou a pessoa certa
+para te acompanhar ou se faz mais sentido outra indicação.
+
+
+CADÊNCIA DE 6 DIAS PARA PUBLICAR TUDO:
+Dia 1 - Carrossel 1
+Dia 2 - Stories de lançamento (5 telas)
+Dia 3 - Carrossel 2
+Dia 4 - Reel
+Dia 5 - Stories respondendo perguntas (só conteúdo, sem venda)
+Dia 6 - Post 3 (oferta) + stories de CTA
+Depois: 1 post salvável + 2 stories por semana. Repetir a oferta a cada 10 dias.
+
+
+=========================================================
+REGRAS QUE NÃO PODEM SER QUEBRADAS
+=========================================================
+1. Nunca prometa cura, resultado, prazo ou "melhora do autismo".
+   Você escuta a MÃE. Não trata o filho.
+2. Como psicanalista (sem CRP), nunca escreva "Psicóloga",
+   "CRP", "psicologia", "tratamento psicológico" ou "psicoterapia".
+   Use: psicanalista, análise, escuta, espaço de escuta.
+3. Nunca use nome, foto ou história de paciente sem autorização escrita.
+4. Não faça disparo em massa de Direct para desconhecidas: é spam,
+   derruba seu alcance e é antiético. Conteúdo -> interação -> conversa.
+5. Guarde um contrato simples: sigilo, política de faltas, pagamento
+   e encerramento.

@@ -1,0 +1,142 @@
+name: Verificação
+
+# A CI não é um enfeite de repositório: ela é o mecanismo que dá força às
+# salvaguardas. Sem ela, as regras editoriais invioláveis são uma declaração de
+# intenção; com ela, são um portão que reprova. Os seis jobs correspondem aos
+# portões descritos em docs/portoes-de-qualidade.md.
+#
+# Por que os trabalhos são separados em vez de um só `make tudo`:
+# quando a CI falha, ela precisa dizer *qual* garantia foi quebrada. Um único
+# job agregado informa "falhou" e obriga a ler o log inteiro para descobrir se o
+# problema é de estilo, de conteúdo editorial, de dado pessoal ou de integridade.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONIOENCODING: utf-8
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Forma canônica de fim de linha.
+  # Roda primeiro porque o portão 3 é uma atestação byte a byte: se o fim de
+  # linha não for canônico, o hash de um arquivo idêntico difere entre sistemas
+  # e a divergência relatada seria confusa. Ver scripts/normalizar_eol.py.
+  # ---------------------------------------------------------------------------
+  fim-de-linha:
+    name: Forma canônica de fim de linha
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verificar LF
+        run: python scripts/normalizar_eol.py
+
+  # ---------------------------------------------------------------------------
+  # Portão 1 — salvaguardas editoriais e éticas.
+  # Não depende de nenhuma outra etapa: é a verificação mais importante do
+  # projeto e deve rodar mesmo se tudo o mais estiver quebrado.
+  # ---------------------------------------------------------------------------
+  portao-1-conteudo:
+    name: "Portão 1 — salvaguardas editoriais"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verificar terminologia e promessas
+        run: python scripts/verificar_conteudo.py
+
+  # ---------------------------------------------------------------------------
+  # Portão 2 — inventário de dados pessoais.
+  # Reprova em dado pessoal crítico e em valor novo não inventariado.
+  # ---------------------------------------------------------------------------
+  portao-2-dados-pessoais:
+    name: "Portão 2 — dados pessoais"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Comparar com a linha de base versionada
+        run: python scripts/verificar_pii.py
+
+  # ---------------------------------------------------------------------------
+  # Portão 3 — integridade dos artefatos.
+  # ---------------------------------------------------------------------------
+  portao-3-integridade:
+    name: "Portão 3 — integridade dos artefatos"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Conferir manifesto SHA-256
+        run: python scripts/gerar_manifesto.py --verificar
+      - name: Conferir com ferramenta de terceiro
+        # `sha256sum -c` não conhece as regras deste projeto. Se ele confere, o
+        # manifesto é uma atestação de verdade e não um formato proprietário que
+        # só o próprio produtor sabe ler.
+        run: sha256sum -c manifest/artefatos.sha256 --quiet
+
+  # ---------------------------------------------------------------------------
+  # Lint e testes.
+  # A matriz cobre as versões suportadas: requires-python é >=3.11, e uma
+  # promessa de compatibilidade que a CI não testa é uma promessa falsa.
+  # ---------------------------------------------------------------------------
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --disable-pip-version-check -r requirements-dev.txt
+      - name: ruff check
+        run: python -m ruff check .
+      - name: ruff format --check
+        run: python -m ruff format --check .
+
+  testes:
+    name: Testes (Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, python-version: "3.11" }
+          - { os: ubuntu-latest, python-version: "3.12" }
+          - { os: ubuntu-latest, python-version: "3.13" }
+          # Windows entra na matriz por um motivo concreto: foi nele que o
+          # defeito de fim de linha apareceu. Um projeto sobre reprodutibilidade
+          # que só testa um sistema está testando a metade fácil.
+          - { os: windows-latest, python-version: "3.12" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install --disable-pip-version-check -r requirements-dev.txt
+      - name: pytest
+        # A suíte inclui os testes de determinismo, que regeram os artefatos em
+        # diretório temporário e comparam byte a byte com o que está versionado.
+        # É a diferença entre afirmar reprodutibilidade e verificá-la.
+        run: python -m pytest -q

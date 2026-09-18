@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kit-instagram-maes-atipicas"
+version = "1.0.0"
+description = "Pipeline editorial auditável de conteúdo para o perfil profissional de uma psicanalista de mães atípicas: geração determinística, salvaguardas éticas como código e governança de dados pessoais."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Diana Santos de Melo" }]
+keywords = [
+    "governanca-de-dados",
+    "auditabilidade",
+    "proveniencia",
+    "transparencia",
+    "conteudo-auditavel",
+    "reprodutibilidade",
+    "lgpd",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: End Users/Desktop",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Documentation",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+# Dependência única e obrigatória: geração das artes. Manter a superfície pequena
+# é o que permite que este pipeline continue instalável daqui a alguns anos, que
+# é uma condição para a reprodutibilidade que a documentação promete.
+dependencies = ["Pillow>=10,<13"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "ruff>=0.6", "PyYAML>=6,<7", "tomli>=2 ; python_version < '3.11'"]
+
+[project.urls]
+Homepage = "https://dianacard.vercel.app"
+"Área de trabalho" = "https://dianacard.vercel.app/trabalho"
+
+[tool.setuptools]
+# Os scripts de geração ficam na raiz do repositório porque gravam em `imagens/`
+# e `site/` relativos ao próprio arquivo. Movê-los para `src/` quebraria o fluxo
+# de quem usa o kit, então a decisão consciente foi mantê-los e declarar aqui.
+py-modules = ["gerar_agenda", "gerar_imagens", "preparar_site"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+# `scripts/` entra no caminho de importação para que os testes possam exercitar
+# os verificadores diretamente, sem transformar o diretório em pacote.
+pythonpath = [".", "scripts"]
+addopts = "-ra --strict-markers --strict-config"
+filterwarnings = ["error::DeprecationWarning"]
+markers = [
+    "lento: testes que varrem o repositório inteiro",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+exclude = [".git", ".venv", "__pycache__", "site"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM", "RUF"]
+# E501 é ignorado de propósito: os módulos contêm legendas de post e mensagens
+# de guardrail que precisam ficar em uma linha só para serem copiadas inteiras.
+ignore = ["E501", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["N802"]
+"quality/*" = ["ALL"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["gerar_agenda", "gerar_imagens", "preparar_site"]

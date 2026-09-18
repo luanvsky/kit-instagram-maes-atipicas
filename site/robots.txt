@@ -1,0 +1,10 @@
+User-agent: *
+Disallow: /agenda
+Disallow: /agenda.html
+Disallow: /galeria
+Disallow: /galeria.html
+Disallow: /trabalho
+Disallow: /trabalho.html
+Disallow: /kit.md
+Disallow: /posts.txt
+Allow: /

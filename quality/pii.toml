@@ -1,0 +1,166 @@
+# =============================================================================
+# quality/pii.toml — política de dados pessoais do repositório
+# =============================================================================
+# Este projeto publica material de marketing de um serviço de saúde. Isso
+# significa que ele contém dados pessoais por natureza (nome, telefone e
+# identidade visual da titular) e que qualquer dado A MAIS que apareça é um
+# incidente, não um detalhe.
+#
+# O objetivo deste arquivo não é "não ter dado pessoal" — é impossível — mas
+# tornar a presença de dado pessoal conhecida, classificada e monitorada. Dado
+# pessoal inventariado é governança; dado pessoal desconhecido é vazamento.
+#
+# Categorias
+# ----------
+#   critico      -> nunca pode existir neste repositório. Reprova sempre.
+#   inventariado -> pode existir, está declarado e é comparado com a linha de
+#                   base em manifest/inventario-pii.json. Valor NOVO reprova.
+#   ruido        -> padrão técnico que costuma confundir com dado pessoal
+#                   (ex.: @media em CSS). Descartado sem alarme, registrado.
+# =============================================================================
+
+[meta]
+versao = "1.0.0"
+atualizado_em = "2026-09-18"
+base_legal = "Execução de contrato e legítimo interesse (LGPD, art. 7º, V e IX). Ver docs/governanca-de-dados.md"
+titular_responsavel = "Diana Santos de Melo"
+documentacao = "docs/governanca-de-dados.md"
+
+# -----------------------------------------------------------------------------
+# Escopo da varredura
+# -----------------------------------------------------------------------------
+[varredura]
+# Somente texto. Binário (PNG/JPG) não é lido aqui: a verificação de metadados
+# EXIF dessas imagens é feita por tests/test_artefatos.py.
+extensoes = [".md", ".txt", ".py", ".html", ".json", ".cff", ".yml", ".yaml", ".toml", ".css", ".js", ".ps1"]
+# .vercel/ fica de fora porque é estado local de deploy (contém projectId e
+# orgId) e está no .gitignore: nunca entra em commit. O padrão
+# identificador_de_infraestrutura continua ativo para pegar esses valores se um
+# dia vazarem para um arquivo versionado.
+# .github/ fica de fora porque os modelos de issue e o workflow de CI citam o
+# endereço privado de commit e o trailer de coautoria. A exclusão foi decidida
+# antes de o diretório existir e está registrada como brecha em D-13
+# (docs/roadmap.md): é prioridade, não razão técnica.
+ignorar_diretorios = [".git", "__pycache__", ".pytest_cache", ".ruff_cache", ".venv", "venv", ".github", ".vercel"]
+ignorar_arquivos = [
+  "manifest/inventario-pii.json",  # o próprio inventário contém os valores
+  "quality/pii.toml",              # este arquivo descreve os padrões
+]
+
+# -----------------------------------------------------------------------------
+# Padrões
+# -----------------------------------------------------------------------------
+
+[[padroes]]
+id = "cpf"
+regex = '\b\d{3}\.\d{3}\.\d{3}-\d{2}\b|\bcpf\b\s*[:\-]?\s*\d'
+categoria = "critico"
+motivo = "CPF é dado pessoal sensível a fraude. Não tem nenhuma função em material de marketing."
+
+[[padroes]]
+id = "cartao_de_credito"
+regex = '\b(?:\d{4}[ -]){3}\d{4}\b'
+categoria = "critico"
+motivo = "Número de cartão. Nunca deve existir em repositório, nem em arquivo de exemplo."
+
+[[padroes]]
+id = "credencial"
+regex = '(?i)\b(?:senha|password|passwd|api[_-]?key|secret|token|bearer)\b\s*[:=]\s*\S+'
+categoria = "critico"
+motivo = "Credencial em texto claro. Além do risco de acesso indevido, viola a política de segredos do repositório."
+
+[[padroes]]
+id = "email"
+regex = '\b[\w.+-]+@[\w-]+\.[a-z]{2,}\b'
+categoria = "critico"
+motivo = "E-mail é dado pessoal de contato e amplia a superfície de assédio e phishing."
+
+[[padroes]]
+id = "data_de_nascimento"
+regex = '(?i)\b(?:nascid[oa]|anivers[áa]rio)\s+em\s+\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}'
+categoria = "critico"
+motivo = "Data de nascimento é dado pessoal e não é necessária para o trabalho de conteúdo."
+
+[[padroes]]
+id = "nome_de_terceiro"
+regex = '(?i)\b(?:sra?\.|sr\.|dona)\s+[A-ZÁÉÍÓÚÂÊÃÕÇ][a-záéíóúâêãõç]{2,}'
+categoria = "critico"
+motivo = "Tratamento nominal de terceiro. Em material sobre maternidade atípica, qualquer nome além da titular pode identificar quem é atendido."
+
+[[padroes]]
+id = "telefone_da_titular"
+regex = '\(?\d{2}\)?\s?9?\s?\d{4,5}[- ]\d{4}'
+categoria = "inventariado"
+motivo = "Telefone comercial divulgado de propósito, presente na agenda, nas artes e no link do WhatsApp."
+
+[[padroes]]
+id = "link_whatsapp"
+regex = 'wa\.me/\d+'
+categoria = "inventariado"
+motivo = "Deep link de contato usado pelo fluxo de publicação diária."
+
+[[padroes]]
+id = "nome_da_titular"
+regex = 'Diana(?:\s+Santos(?:\s+de\s+Melo)?)?'
+categoria = "inventariado"
+motivo = "Titular do projeto e marca do perfil. Aparece nas artes, na assinatura das peças e na documentação."
+
+[[padroes]]
+id = "perfil_social"
+regex = '@_?[A-Za-z][\w.]{4,}'
+categoria = "inventariado"
+motivo = "Identificador público do perfil profissional."
+
+[[padroes]]
+id = "identificador_de_infraestrutura"
+regex = '\b(?:prj|team|org)_[A-Za-z0-9]{8,}\b'
+categoria = "inventariado"
+motivo = "Identificador de projeto/organização da hospedagem. Não é dado pessoal, mas revela a conta de deploy; o diretório .vercel/ é ignorado pelo Git por isso."
+
+# -----------------------------------------------------------------------------
+# Ruído: padrões que se parecem com dado pessoal e não são
+# -----------------------------------------------------------------------------
+# Cada entrada aqui precisa de um motivo. Ruído não declarado vira falso
+# positivo; falso positivo sem explicação faz o time desligar a verificação.
+# -----------------------------------------------------------------------------
+[[ruido]]
+id = "arroba_de_sintaxe"
+regex = '@(?:media|type|context|import|keyframes|supports|font-face|charset|graph|id|layer|page|property|scope|container)\b'
+motivo = "Arroba de sintaxe CSS, JSON-LD e afins, não identificador de pessoa."
+
+[[ruido]]
+id = "decorador_python"
+regex = '@(?:dataclass|frozen|staticmethod|classmethod|property|abstractmethod|overload|functools|cache|lru_cache|contextmanager|pytest|fixture|mark|parametrize|raises|wraps|requires)\b'
+motivo = "Decorador de Python. O scanner e os testes contêm código, então essas palavras aparecem legitimamente."
+
+[[ruido]]
+id = "versao_de_dependencia"
+regex = '(?i)@\^?\d+\.\d+\.\d+'
+motivo = "Versão de pacote."
+
+[[ruido]]
+id = "entrada_bibtex"
+regex = '@(?:article|book|booklet|conference|dataset|inbook|incollection|inproceedings|manual|mastersthesis|misc|online|phdthesis|proceedings|software|techreport|unpublished)\b'
+motivo = "Tipo de entrada BibTeX. O tipo é declarado com arroba e o identificador com chaves, o que se parece com um handle e não é."
+
+[[ruido]]
+id = "endereco_de_exemplo"
+regex = '(?i)[\w.+-]*@(?:[\w-]+\.)*(?:noreply\.github\.com|example\.(?:com|org|net)|exemplo\.(?:com|com\.br|org)|teste?\.com(?:\.br)?|localhost|invalid)\b'
+motivo = """
+Endereços que não podem ser caixa postal de ninguém, usados em instrução, exemplo
+e mensagem de commit:
+
+  - `*.users.noreply.github.com` é gerado pelo próprio GitHub e não recebe
+    mensagem; é o endereço privado de quem faz o commit, não o contato pessoal.
+  - `example.com`, `example.org`, `example.net` e o TLD `.invalid` são
+    reservados por RFC 2606 justamente para documentação, e é proibido
+    registrar sob eles.
+  - as demais formas são as variantes em português usadas neste repositório
+    (`exemplo.com`, `teste.com`).
+
+Repare que a regra exige o domínio final, e não apenas a presença de arroba: uma
+linha que contenha um endereço de cliente *e* um destes endereços continua sendo
+verificada, porque ela não casa com este padrão. Se fosse escrita como "linha com
+@users.noreply.github.com", o ruído esconderia o dado real na mesma linha — que é
+o erro clássico ao calibrar este tipo de verificação.
+"""

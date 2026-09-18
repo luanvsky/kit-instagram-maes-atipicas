@@ -1,0 +1,61 @@
+# =============================================================================
+# .gitattributes — normalização de texto e classificação de binários
+# =============================================================================
+# Normalização: o Git guarda texto com LF no índice e respeita a conversão na
+# cópia de trabalho. Sem isso, um contribuidor em Linux e outro em Windows
+# geram diffs falsos e o manifesto SHA-256 quebra entre sistemas.
+* text=auto
+
+# --- Scripts que o Windows exige em CRLF ------------------------------------
+*.ps1   text eol=crlf
+*.psm1  text eol=crlf
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+
+# --- Texto puro (LF garantido) ----------------------------------------------
+*.py    text eol=lf
+*.md    text eol=lf diff=markdown
+*.txt   text eol=lf
+*.toml  text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.json  text eol=lf
+*.cff   text eol=lf
+*.html  text eol=lf diff=html
+*.css   text eol=lf
+*.js    text eol=lf
+*.sha256 text eol=lf
+
+# --- Texto sem extensão -----------------------------------------------------
+# `* text=auto` normaliza no índice, mas na cópia de trabalho o Git converte
+# para CRLF quando `core.autocrlf=true` — que é o padrão do Git para Windows.
+# Como o portão 3 atesta byte a byte, todo arquivo de texto precisa de `eol`
+# explícito, inclusive os que não têm extensão para casar com o bloco acima.
+.gitattributes    text eol=lf
+.gitignore        text eol=lf
+.vercelignore     text eol=lf
+.editorconfig     text eol=lf
+CODEOWNERS        text eol=lf
+Makefile          text eol=lf
+LICENSE           text eol=lf
+LICENSE-CODE      text eol=lf
+LICENSE-CONTENT   text eol=lf
+
+# --- Binários (nunca normalizar, nunca mostrar diff textual) ----------------
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.ico   binary
+*.pdf   binary
+*.zip   binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+
+# --- Classificação para o GitHub Linguist -----------------------------------
+# Artefatos derivados: não inflam a estatística de linguagem nem a revisão.
+site/**     linguist-generated=true
+imagens/**  linguist-generated=true
+manifest/** linguist-generated=true

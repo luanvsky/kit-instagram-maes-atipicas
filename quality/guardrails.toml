@@ -1,0 +1,211 @@
+# =============================================================================
+# quality/guardrails.toml — regras de conteúdo como código
+# =============================================================================
+# Este arquivo é a fonte de verdade das salvaguardas editoriais do projeto.
+# Ele existe porque uma regra que vive só na cabeça de quem escreve não é
+# verificável: em algum momento alguém publica "Psicóloga" por engano e o dano
+# (expectativa de serviço de psicologia, com implicação ética e legal) já está
+# no ar. Aqui a regra vira teste e o teste roda no CI a cada push.
+#
+# Quem lê isto deve conseguir responder três perguntas sem abrir o Python:
+#   1. O que é proibido?                       -> [[proibidos]]
+#   2. Em que contexto a proibição não vale?   -> [negacao] e [[excecoes]]
+#   3. O que não pode faltar?                  -> [[obrigatorios]]
+# =============================================================================
+
+[meta]
+versao = "1.3.0"
+atualizado_em = "2026-09-18"
+responsavel = "Manutenção do projeto"
+documentacao = "docs/portoes-de-qualidade.md"
+
+# -----------------------------------------------------------------------------
+# Escopo: o que é "material publicável".
+# -----------------------------------------------------------------------------
+# A regra que define o escopo é uma só: entra tudo que é escrito à mão e chega
+# ao público — a fonte editorial e o gerador que carrega o texto embutido.
+# Fica de fora o que é derivado (o espelho em site/ é comparado byte a byte com
+# a fonte por tests/test_artefatos.py; re-varrê-lo duplicaria cada achado) e a
+# documentação do repositório, que precisa citar os termos proibidos para
+# poder explicá-los.
+#
+# site/index.html está no escopo porque NÃO é derivado de nada: é fonte escrita
+# à mão (dívida D-01 em docs/roadmap.md) e é a página de maior tráfego do site.
+# -----------------------------------------------------------------------------
+[varredura]
+escopo = [
+  "Agenda-Diaria.md",
+  "Kit-Instagram-Psicanalise-Maes-Atipicas.md",
+  "Posts-Prontos-Para-Publicar.txt",
+  "COMEÇAR-AQUI.txt",
+  "galeria.html",
+  "gerar_agenda.py",
+  "gerar_imagens.py",
+  "preparar_site.py",
+  "site/index.html",
+]
+
+# -----------------------------------------------------------------------------
+# Termos proibidos
+# -----------------------------------------------------------------------------
+# severidade "bloqueante"  -> reprova o build (CI vermelho)
+# severidade "informativo" -> apenas reporta; serve para observar tendência
+# -----------------------------------------------------------------------------
+
+[[proibidos]]
+id = "psicologa"
+regex = '(?i)\bpsic[oó]log\w*'
+severidade = "bloqueante"
+motivo = "A titular é psicanalista e não possui registro no CRP. O termo sugere serviço de Psicologia, o que não é o serviço prestado."
+
+[[proibidos]]
+id = "crp"
+regex = '(?i)\bcrp\b'
+severidade = "bloqueante"
+motivo = "Não há registro profissional no Conselho Regional de Psicologia. Citar a sigla, mesmo de passagem, cria a impressão de que existe."
+
+[[proibidos]]
+id = "psicoterapia"
+regex = '(?i)\bpsicoterapia\b'
+severidade = "bloqueante"
+motivo = "Designa uma prática privativa de outra profissão. O serviço ofertado é análise / escuta, de base psicanalítica."
+
+[[proibidos]]
+id = "tratamento_psicologico"
+regex = '(?i)\btratamento\s+psicol[oó]gic\w*'
+severidade = "bloqueante"
+motivo = "Idem: nomeia tratamento de saúde mental regulado por outra profissão."
+
+[[proibidos]]
+id = "terapia_do_filho"
+regex = '(?i)\bterapia\s+(?:do|de)\s+(?:seu\s+)?filho\b'
+severidade = "bloqueante"
+motivo = "A escuta é da mãe, não do filho. Afirmar terapia do filho muda o objeto do serviço e cria expectativa clínica sobre a criança."
+
+[[proibidos]]
+id = "cura"
+regex = '(?i)\bcur(?:a|ar|ado|ada)\b'
+severidade = "bloqueante"
+motivo = "Promessa de cura é vedada na publicidade em saúde e é falsa: a análise não cura o autismo nem qualquer condição do filho."
+
+[[proibidos]]
+id = "vencer_autismo"
+regex = '(?i)\b(?:vencer|superar|eliminar|reverter)\s+o\s+autismo\b'
+severidade = "bloqueante"
+motivo = "Enquadra o autismo como adversário a ser derrotado, o que contraria o posicionamento do projeto e o próprio público."
+
+[[proibidos]]
+id = "promessa_de_resultado"
+regex = '(?i)\b(?:garant\w+|promet\w+)\s+(?:de\s+|o\s+|a\s+|um\s+|uma\s+)?(?:resultado|cura|melhora|sucesso|efic[áa]cia)\b|\b(?:resultado|cura|melhora|sucesso|efic[áa]cia)\s+garant\w+\b|\b100\s*%\s*(?:garantido|de\s+resultado|de\s+cura|eficaz)'
+severidade = "bloqueante"
+motivo = "Compromisso de resultado é enganoso e viola o dever de informação adequada ao consumidor."
+
+[[proibidos]]
+id = "prazo_terapeutico"
+regex = '(?i)\b(?:em|ap[óo]s|depois\s+de|dentro\s+de)\s+(?:\d+|um|uma|dois|duas|tr[êe]s|quatro|cinco|seis)\s+(?:dias?|sess[õo]es|semanas?|meses)\b'
+severidade = "bloqueante"
+motivo = "Prometer prazo para efeito da análise é antiético e falso: cada percurso tem seu tempo."
+
+[[proibidos]]
+id = "diagnostico_precoce"
+regex = '(?i)\bdiagn[oó]stic\w*\s+(?:precoce|seu\s+filho|a\s+crian[çc]a)\b'
+severidade = "bloqueante"
+motivo = "A titular não realiza diagnóstico. Prometer avaliação ou diagnóstico invade competência de outra profissão."
+
+[[proibidos]]
+id = "antes_e_depois"
+regex = '(?i)\bantes\s+e\s+depois\b'
+severidade = "bloqueante"
+motivo = "Formato comparativo proibido na publicidade em saúde e incompatível com a ética da psicanálise."
+
+[[proibidos]]
+id = "exposicao_de_terceiro"
+# ATENÇÃO: esta regra NÃO leva (?i) de propósito. Ela precisa distinguir
+# "atendida por todo mundo" (frase de acolhimento, permitida) de
+# "atendida Marina" (nome real, proibido). Só a caixa alta separa as duas.
+regex = '\b(?:paciente|cliente|atendida|atendido|caso|m[ãa]e)\s+(?:d[ao]\s+|de\s+)?[A-ZÁÉÍÓÚÂÊÃÕÇ][a-záéíóúâêãõç]{2,}'
+severidade = "bloqueante"
+# Sigilo não admite atenuante: se um nome aparecer, é violação mesmo que a
+# frase esteja negando ou explicando alguma coisa.
+ignorar_negacao = true
+motivo = "Nomear quem é atendido viola o sigilo. Nenhum material pode conter nome, inicial ou história identificável de paciente."
+
+# -----------------------------------------------------------------------------
+# Contexto de negação
+# -----------------------------------------------------------------------------
+# Um achado NÃO é violação quando o termo aparece para ser proibido, negado ou
+# comparado. Exemplo real do kit:
+#   "Como você é psicanalista (e não psicóloga), nunca use 'Psicóloga', 'CRP'..."
+# Aqui a palavra está sendo vetada, não usada como oferta. Sem esta distinção o
+# linter acusaria as próprias regras do projeto e viraria ruído ignorado.
+#
+# janela_linhas: quantas linhas vizinhas contam. É 2 porque as regras do kit
+# quebram linha no meio da lista de termos proibidos, deixando o marcador de
+# negação ("jamais use") duas linhas acima do termo vetado.
+#
+# Risco aceito: uma janela larga pode abrandar um achado legítimo que esteja
+# perto de um "não". Por isso a lista de marcadores é estreita — só entram
+# construções que de fato vetam o termo. Regras em que negação não pode
+# atenuar nada usam `ignorar_negacao = true`.
+# -----------------------------------------------------------------------------
+[negacao]
+janela_linhas = 2
+marcadores = [
+  '(?i)\bnunca\b',
+  '(?i)\bjamais\b',
+  '(?i)\bnem\b',
+  '(?i)\bevite\b',
+  '(?i)\bevitar\b',
+  '(?i)\bsem\s+(?:crp|registro|promessa|prometer|usar|autoriza[çc][ãa]o|sentido)\b',
+  '(?i)\bqualquer\s+promessa\b',
+  '(?i)\bn[ãa]o\s+(?:é|sou|somos|s[ãa]o|est[áa]|est[ãa]o|tem|temos|tenho|faz|fa[çc]o|fazemos|use|usa|usamos|escrev\w+|utiliz\w+|vai|vamos|h[áa]|exist\w+|encontr\w+|ofere[çc]\w+|trabalh\w+|promet\w+|garant\w+|trat\w+|dig\w+|pod\w+|dev\w+|aceit\w+|nomei\w+|mostr\w+)\w*\b',
+  '(?i)\bnão\s+se\s+trata\b',
+  '(?i)n[ãa]o\s+psic[oó]log',
+  '(?i)≠',
+  '(?i)\bproibid\w+\b',
+  '(?i)\bvedad\w+\b',
+  '(?i)\bdeve\s+evitar\b',
+]
+
+# -----------------------------------------------------------------------------
+# Exceções explícitas e revisadas
+# -----------------------------------------------------------------------------
+# Cada exceção é um débito de revisão, não um perdão. Toda vez que o verificador
+# roda, a exceção aplicada aparece no relatório com sua justificativa, para que
+# ninguém a esqueça. Exceção sem justificativa escrita não deve ser aceita em
+# revisão de código.
+# -----------------------------------------------------------------------------
+
+[[excecoes]]
+id = "pauta-diferenca-entre-profissoes"
+regex = '(?i)diferen[çc]a\s+entre\s+psican[aá]lise'
+justificativa = "Pauta de conteúdo que existe justamente para explicar a diferença entre psicanálise, psicologia e terapia ocupacional. Não é oferta de serviço. Revisar o texto final do post antes de publicar para garantir que a menção apareça apenas de forma comparativa."
+aprovado_em = "2026-09-18"
+
+[[excecoes]]
+id = "pauta-antes-e-depois-da-escuta"
+regex = '(?i)^\s*25\.\s*antes\s+e\s+depois'
+justificativa = "Pauta nº 25 da lista de ideias: 'Antes e depois da escuta (sem promessa de cura, sobre a percepção)'. Refere-se à mudança de percepção ao longo da análise, não a comparação visual de antes/depois. O próprio kit veda 'antes e depois'; esta é uma inconsistência editorial conhecida, registrada em docs/roadmap.md. Ao produzir o texto final, trocar o título para evitar o termo."
+aprovado_em = "2026-09-18"
+
+# -----------------------------------------------------------------------------
+# Termos obrigatórios
+# -----------------------------------------------------------------------------
+# A ausência destes termos indica regressão silenciosa: alguém reescreveu a
+# peça e removeu o posicionamento profissional correto.
+# -----------------------------------------------------------------------------
+
+[[obrigatorios]]
+arquivo = "Agenda-Diaria.md"
+termos = ["psicanalista", "escuta"]
+motivo = "O roteiro publicado precisa nomear corretamente a profissão e o tipo de trabalho ofertado."
+
+[[obrigatorios]]
+arquivo = "Kit-Instagram-Psicanalise-Maes-Atipicas.md"
+termos = ["psicanalista", "escuta", "primeira conversa"]
+motivo = "O kit é a base de tudo o que se publica; se ele perder o enquadramento, todas as peças derivadas herdam o erro."
+
+[[obrigatorios]]
+arquivo = "Posts-Prontos-Para-Publicar.txt"
+termos = ["psicanalista", "escuta"]
+motivo = "Idem para os posts prontos, que costumam ser copiados direto para o Instagram."

@@ -1,0 +1,58 @@
+# =============================================================================
+# .github/CODEOWNERS — caminhos que exigem revisão de quem mantém o repositório
+# =============================================================================
+# Leia como uma lista de lugares onde uma alteração muda *o que o projeto
+# garante*, e não como uma lista de gente que quer aprovar coisas.
+#
+# O arquivo mais importante desta lista é manifest/inventario-pii.json. Ele é o
+# registro de que as ocorrências de dado pessoal do repositório são conhecidas e
+# aceitas. Quem conseguir regerá-lo sem revisão consegue dissolver o controle de
+# dados pessoais do projeto inteiro sem tocar em nenhum outro arquivo. Ver
+# GOVERNANCE.md, seção 4.
+#
+# O identificador `@` abaixo é o do mantenedor. Enquanto estiver como marcador,
+# o GitHub simplesmente não aplica a regra — e um CODEOWNERS inerte é pior que
+# nenhum, porque dá falsa sensação de proteção. `scripts/publicar-no-github.ps1`
+# troca o marcador pelo handle real.
+# -----------------------------------------------------------------------------
+
+# Revisão padrão: qualquer alteração. Remova esta linha se quiser revisão apenas
+# nos caminhos protegidos abaixo.
+*                       @luanvsky
+
+# --- As salvaguardas ---------------------------------------------------------
+# As regras editoriais invioláveis e a política de dados pessoais. Enfraquecer
+# qualquer um destes arquivos enfraquece todos os portões ao mesmo tempo.
+/quality/               @luanvsky
+/scripts/verificar_conteudo.py   @luanvsky
+/scripts/verificar_pii.py        @luanvsky
+/scripts/normalizar_eol.py       @luanvsky
+/tests/test_guardrails.py        @luanvsky
+
+# --- Os registros de decisão -------------------------------------------------
+# Alterar o manifesto ou a linha de base é afirmar "isto é conhecido e aceito".
+# Quem altera está decidindo, não apenas preenchendo.
+/manifest/              @luanvsky
+
+# --- A CI, que é o que executa os portões ------------------------------------
+# Uma alteração aqui pode desligar uma verificação. É o vetor mais silencioso
+# deste repositório: o código continua intacto e o portão simplesmente não roda.
+/.github/workflows/     @luanvsky
+
+# --- Políticas em linguagem humana ------------------------------------------
+/docs/governanca-de-dados.md     @luanvsky
+/docs/adr/                       @luanvsky
+/GOVERNANCE.md                   @luanvsky
+/SECURITY.md                     @luanvsky
+
+# --- Licenciamento e atribuição ---------------------------------------------
+/LICENSE                @luanvsky
+/LICENSE-CODE           @luanvsky
+/LICENSE-CONTENT        @luanvsky
+/CITATION.cff           @luanvsky
+
+# --- O material publicado ----------------------------------------------------
+# O build do site é versionado de propósito (ver docs/adr/0003). Alterá-lo sem
+# alterar a fonte faz o artefato publicado divergir do artefato derivado.
+/site/                  @luanvsky
+/imagens/               @luanvsky

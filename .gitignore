@@ -1,0 +1,71 @@
+# =============================================================================
+# .gitignore — kit-instagram-maes-atipicas
+# -----------------------------------------------------------------------------
+# Regra de ouro: nenhum dado pessoal de terceiro, nenhuma credencial e nenhum
+# estado local de máquina entra no histórico. Ver docs/governanca-de-dados.md.
+# =============================================================================
+
+# --- Python ------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+ENV/
+
+# --- Cache de ferramentas ----------------------------------------------------
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+junit-*.xml
+report-*.html
+
+# --- Segredos e configuração de ambiente ------------------------------------
+# Nunca commitar tokens, chaves ou credenciais.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+secrets.json
+credentials.json
+
+# --- Estado local de deploy --------------------------------------------------
+# .vercel/ guarda projectId/orgId da conta. É estado de máquina, não artefato.
+site/.vercel/
+
+# --- Sistema operacional / editor -------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
+
+# --- Ruído de sincronização (OneDrive / sufixos de conflito) ----------------
+~$*
+* (conflito*)*
+*-DESKTOP-*
+*.tmp
+*.temp
+*.log
+*.bak
+*.orig
+*.rej

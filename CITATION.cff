@@ -1,0 +1,117 @@
+cff-version: 1.2.0
+message: >-
+  Se você usar este material ou a infraestrutura deste repositório em trabalho
+  acadêmico, cite conforme abaixo. Se usar apenas a infraestrutura de governança
+  de dados como referência metodológica, cite a versão exata pelo campo version,
+  para que o resultado seja reprodutível.
+title: >-
+  Kit Instagram Mães Atípicas: pipeline editorial auditável com salvaguardas
+  éticas e governança de dados pessoais como código
+abstract: >-
+  Conjunto de artefatos para produção e publicação de conteúdo no perfil
+  profissional de uma psicanalista de mães atípicas, com três propriedades
+  tratadas como requisitos de engenharia em vez de boas práticas. Primeiro,
+  determinismo: três geradores Python produzem, a partir das mesmas entradas, os
+  mesmos bytes de saída, de modo que a reprodutibilidade do material seja
+  verificável e não apenas declarada. Segundo, salvaguardas éticas executáveis:
+  as restrições editoriais invioláveis — a titular é psicanalista e não
+  psicóloga; é vedado prometer cura, prazo ou resultado; a escuta é da mãe e não
+  do filho; é vedado expor dado de paciente — estão codificadas como regras
+  verificáveis que reprovam a integração contínua, acompanhadas de testes que
+  provam tanto que a violação é detectada quanto que a negação legítima não é
+  bloqueada. Terceiro, governança de dados pessoais como código: a presença de
+  dado pessoal no repositório é inventariada, classificada por criticidade e
+  comparada contra uma linha de base versionada, de modo que dado pessoal
+  desconhecido seja tratado como incidente enquanto dado pessoal inventariado
+  seja tratado como decisão registrada. A integridade do material é atestada por
+  manifesto em formato compatível com sha256sum, verificável por ferramenta que
+  não seja o próprio produtor. O repositório documenta seis decisões de
+  arquitetura e declara explicitamente os limites dos seus próprios controles,
+  incluindo as brechas que não são cobertas pela automação.
+authors:
+  - family-names: Santos de Melo
+    given-names: Diana
+    affiliation: Psicanalista, atendimento a mães atípicas
+  - family-names: Victor de Melo
+    given-names: luanvsky
+    affiliation: >-
+      Placeholder registrado como D-02 em docs/roadmap.md. A autoria do código
+      precisa ser resolvida antes de uso em publicação acadêmica, porque
+      atribuição é requisito de integridade acadêmica.
+repository-code: https://github.com/luanvsky/kit-instagram-maes-atipicas
+url: https://dianacard.vercel.app
+version: 1.0.0
+date-released: 2026-09-18
+license: MIT
+license-url: https://opensource.org/licenses/MIT
+keywords:
+  - governança de dados
+  - governança de dados públicos
+  - transparência
+  - transparência pública
+  - contabilidade pública
+  - setor público
+  - prestação de contas
+  - accountability
+  - auditabilidade
+  - proveniência de dados
+  - data provenance
+  - rastreabilidade
+  - data lineage
+  - integridade de dados
+  - data integrity
+  - qualidade de dados
+  - controle interno
+  - compliance as code
+  - policy as code
+  - política como código
+  - salvaguardas executáveis
+  - pipeline auditável
+  - reprodutibilidade computacional
+  - determinismo de build
+  - LGPD
+  - Lei Geral de Proteção de Dados
+  - proteção de dados pessoais
+  - data protection by design
+  - minimização de dados
+  - inventário de dados pessoais
+  - registro de tratamento
+  - conteúdo editorial automatizado
+  - comunicação em saúde
+  - mães atípicas
+  - neurodivergência
+  - psicanálise
+  - integração contínua
+  - Python
+references:
+  - type: document
+    title: >-
+      Contexto de pesquisa: governança de dados e transparência neste
+      repositório
+    authors:
+      - family-names: Victor de Melo
+        given-names: luanvsky
+    notes: >-
+      docs/contexto-de-pesquisa.md. Quatro propriedades transferíveis
+      (proveniência, auditabilidade, rastreabilidade e integridade de dado
+      pessoal), comparação entre o domínio de contabilidade pública e este
+      projeto, cinco observações empíricas e uma agenda de cinco perguntas de
+      pesquisa.
+contact:
+  - family-names: Santos de Melo
+    given-names: Diana
+    affiliation: Psicanalista, atendimento a mães atípicas
+preferred-citation:
+  type: software
+  title: >-
+    Kit Instagram Mães Atípicas: pipeline editorial auditável com salvaguardas
+    éticas e governança de dados pessoais como código
+  authors:
+    - family-names: Santos de Melo
+      given-names: Diana
+    - family-names: Victor de Melo
+      given-names: luanvsky
+  year: 2026
+  version: 1.0.0
+  license: MIT
+  url: https://github.com/luanvsky/kit-instagram-maes-atipicas

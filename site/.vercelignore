@@ -1,0 +1,6 @@
+.vercel
+.env
+.env.*
+.gitignore
+*.log
+__pycache__/

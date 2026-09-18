@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Relatar vulnerabilidade ou vazamento de dado pessoal
+    url: https://github.com/luanvsky/kit-instagram-maes-atipicas/security/advisories/new
+    about: Canal privado. Não abra issue pública — uma issue descrevendo um vazamento é, ela mesma, um vazamento.
+  - name: Como contribuir
+    url: https://github.com/luanvsky/kit-instagram-maes-atipicas/blob/main/CONTRIBUTING.md
+    about: Convenções de commit, fluxo de pull request e receitas para as tarefas comuns.
+  - name: O que não aceitamos
+    url: https://github.com/luanvsky/kit-instagram-maes-atipicas/blob/main/CONTRIBUTING.md#o-que-não-aceitamos
+    about: Recusas já documentadas com o motivo, para não discutir a mesma proposta três vezes.
+  - name: Limites conhecidos dos controles
+    url: https://github.com/luanvsky/kit-instagram-maes-atipicas/blob/main/docs/governanca-de-dados.md
+    about: O que a automação deste projeto não cobre.

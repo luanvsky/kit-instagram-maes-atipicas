@@ -1,0 +1,74 @@
+name: Propor melhoria
+description: Nova salvaguarda, novo portão de qualidade, melhoria de documentação ou de infraestrutura.
+title: "[melhoria] "
+labels: ["melhoria"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > Se a proposta for **conteúdo editorial** (novas pautas, legendas, artes,
+        > calendário), ela é decisão da titular e deve vir como conversa, não como
+        > código. Este formulário é para infraestrutura: o que produz, verifica e
+        > atesta o conteúdo.
+
+  - type: dropdown
+    id: eixo
+    attributes:
+      label: Eixo da proposta
+      options:
+        - Nova salvaguarda editorial verificável
+        - Novo portão de qualidade
+        - Dado pessoal (padrão, categoria ou política)
+        - Integridade e reprodutibilidade
+        - Acessibilidade das páginas
+        - Documentação ou ADR
+        - Integração contínua
+        - Outro
+    validations:
+      required: true
+
+  - type: textarea
+    id: problema
+    attributes:
+      label: Que problema isso resolve
+      description: Descreva o risco ou a lacuna, não a solução ainda.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Proposta
+    validations:
+      required: true
+
+  - type: textarea
+    id: falso_positivo
+    attributes:
+      label: Se for uma salvaguarda, qual negação legítima ela precisa preservar?
+      description: |
+        Uma regra nova reprova textos legítimos? Liste exemplos que **não** devem
+        ser bloqueados, como "não sou psicóloga, sou psicanalista". Este campo é o
+        mais importante do formulário: uma salvaguarda que gera falso positivo é
+        desligada em uma semana, e uma salvaguarda desligada é pior que nenhuma
+        porque dá a impressão de que o controle existe.
+    validations:
+      required: false
+
+  - type: textarea
+    id: adr
+    attributes:
+      label: Isso contraria alguma decisão registrada?
+      description: Verifique os ADRs em `docs/adr/`. Se contraria, a proposta precisa vir com um ADR novo.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: disposicao
+    attributes:
+      label: Disposição
+      options:
+        - label: Posso abrir o pull request
+          required: false
+        - label: Posso escrever o ADR, se a mudança for estrutural
+          required: false

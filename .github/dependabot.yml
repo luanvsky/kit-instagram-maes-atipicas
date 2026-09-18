@@ -1,0 +1,49 @@
+# Atualização automatizada de dependências.
+#
+# A superfície de dependências deste projeto é deliberadamente pequena: uma de
+# execução (Pillow) e três de desenvolvimento. Isso não é frugalidade estética —
+# é o que torna a reprodutibilidade uma promessa cumprível. Uma dependência a
+# mais é um caminho a mais pelo qual o pipeline deixa de instalar daqui a cinco
+# anos, e um pipeline que não instala não reproduz nada.
+
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: America/Sao_Paulo
+    open-pull-requests-limit: 3
+    labels:
+      - dependencias
+    commit-message:
+      prefix: "chore(deps)"
+    reviewers:
+      - luanvsky
+    groups:
+      # Pillow é a única dependência de execução. Uma atualização dela muda os
+      # bytes das 46 artes, o que significa que o manifesto de integridade
+      # precisa ser regerado no mesmo commit. Agrupada para não se perder entre
+      # as demais, e nunca mesclada automaticamente.
+      imagem:
+        patterns:
+          - "Pillow"
+      ferramentas-de-verificacao:
+        patterns:
+          - "pytest"
+          - "ruff"
+          - "pyyaml"
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    labels:
+      - dependencias
+      - integracao-continua
+    commit-message:
+      prefix: "chore(ci)"
+    reviewers:
+      - luanvsky

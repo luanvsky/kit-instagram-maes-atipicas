@@ -1,0 +1,5 @@
+# Dependências de execução — o mínimo necessário para gerar o material.
+# Fixar com faixa de compatibilidade (e não com versão exata) é intencional:
+# versão exata em um projeto de conteúdo envelhece mal, e um pipeline que não
+# instala daqui a dois anos não é reprodutível.
+Pillow>=10,<13

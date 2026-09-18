@@ -1,0 +1,864 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda diária — Diana Santos de Melo</title><style>
+    :root{--cream:#f7f3ec;--ink:#2b3a32;--soft:#5c685f;--line:#dfe6dc;--accent:#506e55}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,sans-serif;
+         padding:40px 4vw 90px}
+    h1{font:600 38px/1.2 Georgia,serif;margin:0 0 6px}
+    .sub{color:var(--soft);max-width:78ch;margin:0 0 28px}
+    .dia{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:0 0 20px}
+    .top{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+    .n{font:600 15px/1 "Segoe UI",sans-serif;letter-spacing:.14em;text-transform:uppercase;
+       color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:6px 12px}
+    .quando{color:var(--soft);font-size:14px}
+    h2{font:600 23px/1.25 Georgia,serif;margin:12px 0 4px;width:100%}
+    textarea{width:100%;min-height:220px;font:14px/1.55 Consolas,Menlo,monospace;
+             border:1px solid var(--line);border-radius:10px;padding:14px;resize:vertical;background:#fbfaf7}
+    .btns{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 6px}
+    button,a.wa,a.ver{font:600 14px/1 "Segoe UI",sans-serif;border-radius:999px;padding:11px 18px;
+             border:1px solid var(--accent);cursor:pointer;text-decoration:none;display:inline-block}
+    button{background:var(--accent);color:#fff}
+    a.wa{background:#1b7a43;border-color:#1b7a43;color:#fff}
+    a.ver{background:#fff;color:var(--accent)}
+    .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .thumbs a{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+    .thumbs img{display:block;width:88px;height:auto}
+    .ok{color:var(--accent);font-size:13px;margin-left:6px}
+    #banner{position:sticky;top:12px;z-index:5;display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+            background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;
+            margin:0 0 20px;box-shadow:0 6px 18px rgba(59,42,51,.08)}
+    #txtHoje{font:600 16px/1.4 "Segoe UI",sans-serif}
+    #ir,#sel{font:600 14px/1 "Segoe UI",sans-serif;border:1px solid var(--accent);border-radius:999px;
+             padding:11px 16px;background:#fff;color:var(--accent);cursor:pointer;max-width:100%}
+    #ir{background:var(--accent);color:#fff}
+    .chip{display:none}
+    .dia.hoje{border-color:var(--accent);box-shadow:0 0 0 4px rgba(131,80,106,.16)}
+    .dia.hoje .chip{display:inline-block;font:700 12px/1 "Segoe UI",sans-serif;letter-spacing:.12em;
+             text-transform:uppercase;background:var(--accent);color:#fff;border-radius:999px;padding:6px 10px}
+    </style></head>
+<body>
+<h1>Agenda diária de publicação</h1>
+<p class="sub">21 dias prontos: imagem, legenda, hashtags e stories. Clique em
+<strong>Copiar mensagem do dia</strong> e depois em <strong>Abrir WhatsApp com o texto</strong> —
+o WhatsApp abre com o texto já escrito (use “Mensagem para você mesma” para guardar, ou envie para
+uma cliente). Depois é só anexar a imagem indicada. Início do ciclo:
+17/09/2026.</p>
+<div id="banner">
+  <span id="txtHoje">Calculando o dia de hoje…</span>
+  <button id="ir" type="button">Ir para o dia de hoje</button>
+  <select id="sel" aria-label="Ir para um dia do ciclo">
+    <option value="">Ir para outro dia…</option>
+    <option value="dia1">Dia 1 — 17/09/2026 — Publicar o Carrossel 1 — “Ninguém pergunta como …</option><option value="dia2">Dia 2 — 18/09/2026 — Stories de lançamento (5 telas)</option><option value="dia3">Dia 3 — 19/09/2026 — Publicar o Carrossel 2 — benefícios da análise (…</option><option value="dia4">Dia 4 — 20/09/2026 — Publicar o Reel — “O luto invisível das mães atí…</option><option value="dia5">Dia 5 — 21/09/2026 — Stories respondendo as perguntas recebidas (cont…</option><option value="dia6">Dia 6 — 22/09/2026 — Publicar o post de oferta do atendimento (6 tela…</option><option value="dia7">Dia 7 — 23/09/2026 — Frase do dia — “dar conta sozinha”</option><option value="dia8">Dia 8 — 24/09/2026 — Frase do dia — cansaço que não passa dormindo</option><option value="dia9">Dia 9 — 25/09/2026 — Frase do dia — culpa não é prova de amor</option><option value="dia10">Dia 10 — 26/09/2026 — Frase do dia — mãe viva, não perfeita</option><option value="dia11">Dia 11 — 27/09/2026 — Frase do dia — pedir ajuda não é falhar</option><option value="dia12">Dia 12 — 28/09/2026 — Frase do dia — não existe mãe que seja um proble…</option><option value="dia13">Dia 13 — 29/09/2026 — Frase do dia — amar e estar exausta</option><option value="dia14">Dia 14 — 30/09/2026 — Frase do dia — “mas ele é minha vida”</option><option value="dia15">Dia 15 — 01/10/2026 — Frase do dia — escuta não é conselho</option><option value="dia16">Dia 16 — 02/10/2026 — Frase do dia — a mãe que resolve</option><option value="dia17">Dia 17 — 03/10/2026 — Frase do dia — nem tudo se resolve com mais esfo…</option><option value="dia18">Dia 18 — 04/10/2026 — Frase do dia — raiva de mãe</option><option value="dia19">Dia 19 — 05/10/2026 — Frase do dia — o luto da maternidade atípica</option><option value="dia20">Dia 20 — 06/10/2026 — Frase do dia — você não é uma má mãe por estar c…</option><option value="dia21">Dia 21 — 07/10/2026 — Frase do dia — a mãe que precisa ser escutada (f…</option>
+  </select>
+</div>
+<section class="dia" id="dia1">
+  <div class="top">
+    <span class="n">Dia 1</span>
+    <span class="chip">hoje</span>
+    <span class="quando">17/09/2026 (qui) · publicar às 19h · Feed — carrossel</span>
+    <h2>Publicar o Carrossel 1 — “Ninguém pergunta como está a mãe” (7 telas)</h2>
+  </div>
+  <div class="btns">
+    <button onclick="copiar(this,'t1')">Copiar mensagem do dia</button>
+    <a class="wa" href="https://wa.me/5579998169562?text=%2ADIA%201%20%E2%80%94%2017%2F09%2F2026%20%E2%80%94%2019h%2A%0A%0A%2APublicar%20o%20Carrossel%201%20%E2%80%94%20%E2%80%9CNingu%C3%A9m%20pergunta%20como%20est%C3%A1%20a%20m%C3%A3e%E2%80%9D%20%287%20telas%29%2A%0A%2AFormato%3A%2A%20Feed%20%E2%80%94%20carrossel%0A%0A%2AImagens%3A%2A%20carrossel1-01.png%2C%20carrossel1-02.png%2C%20carrossel1-03.png%2C%20carrossel1-04.png%2C%20carrossel1-05.png%2C%20carrossel1-06.png%2C%20carrossel1-07.png%0A%0A%2ALegenda%20%2F%20roteiro%3A%2A%0AA%20maternidade%20at%C3%ADpica%20n%C3%A3o%20vem%20com%20manual.%0AMas%20vem%20com%20uma%20m%C3%A3e%20que%20precisa%20ser%20escutada.%0A%0ASe%20voc%C3%AA%20%C3%A9%20m%C3%A3e%20de%20uma%20crian%C3%A7a%20neurodivergente%2C%20provavelmente%20j%C3%A1%20ouviu%20muito%20sobre%20o%20seu%20filho%20e%20quase%20nada%20sobre%20voc%C3%AA.%0A%0AEste%20espa%C3%A7o%20%C3%A9%20sobre%20isso%3A%20sobre%20a%20mulher%20que%20existe%20para%20al%C3%A9m%20do%20cuidado.%0A%0ASe%20esse%20texto%20fez%20sentido%20para%20voc%C3%AA%2C%20salva%20para%20ler%20depois%20e%20me%20conta%20nos%20coment%C3%A1rios%3A%20qual%20foi%20a%20%C3%BAltima%20vez%20que%20algu%C3%A9m%20te%20perguntou%20como%20VOC%C3%8A%20estava%3F%0A%0AEscuta%20online%20e%20presencial%20para%20m%C3%A3es%20at%C3%ADpicas.%0APrimeira%20conversa%20sem%20compromisso%20%E2%80%94%20link%20do%20perfil%20%F0%9F%A6%8B%0A%0A%2AHashtags%3A%2A%0A%23maesatipicas%20%23maternidadeatipica%20%23maesdeautistas%20%23maesneurodivergentes%20%23psicanalisedemaes%20%23maternidade%20%23culpamaterna%20%23sergipe%20%23aracaju%20%23atendimentoonline%20%23psicanalista%0A%0A%2AStories%20de%20hoje%3A%2A%20Reposte%20a%20tela%201%20com%20a%20figurinha%20%E2%80%9Carrasta%20para%20o%20lado%E2%80%9D%20e%20uma%20enquete%3A%20%E2%80%9CVoc%C3%AA%20j%C3%A1%20se%20sentiu%20assim%3F%E2%80%9D%20SIM%20%2F%20MUITO." target="_blank">Abrir WhatsApp com o texto</a>
+    <a class="ver" href="imagens/carrossel1-01.png" target="_blank">Ver primeira imagem</a>
+  </div>
+  <textarea id="t1" spellcheck="false">*DIA 1 — 17/09/2026 — 19h*
+
+*Publicar o Carrossel 1 — “Ninguém pergunta como está a mãe” (7 telas)*
+*Formato:* Feed — carrossel
+
+*Imagens:* carrossel1-01.png, carrossel1-02.png, carrossel1-03.png, carrossel1-04.png, carrossel1-05.png, carrossel1-06.png, carrossel1-07.png
+
+*Legenda / roteiro:*
+A maternidade atípica não vem com manual.
+Mas vem com uma mãe que precisa ser escutada.
+
+Se você é mãe de uma criança neurodivergente, provavelmente já ouviu muito sobre o seu filho e quase nada sobre você.
+
+Este espaço é sobre isso: sobre a mulher que existe para além do cuidado.
+
+Se esse texto fez sentido para você, salva para ler depois e me conta nos comentários: qual foi a última vez que alguém te perguntou como VOCÊ estava?
+
+Escuta online e presencial para mães atípicas.
+Primeira conversa sem compromisso — link do perfil 🦋
+
+*Hashtags:*
+#maesatipicas #maternidadeatipica #maesdeautistas #maesneurodivergentes #psicanalisedemaes #maternidade #culpamaterna #sergipe #aracaju #atendimentoonline #psicanalista
+
+*Stories de hoje:* Reposte a tela 1 com a figurinha “arrasta para o lado” e uma enquete: “Você já se sentiu assim?” SIM / MUITO.</textarea>
+  <div class="thumbs"><a href="imagens/carrossel1-01.png" target="_blank" title="carrossel1-01.png"><img src="imagens/carrossel1-01.png" alt="carrossel1-01.png"></a><a href="imagens/carrossel1-02.png" target="_blank" title="carrossel1-02.png"><img src="imagens/carrossel1-02.png" alt="carrossel1-02.png"></a><a href="imagens/carrossel1-03.png" target="_blank" title="carrossel1-03.png"><img src="imagens/carrossel1-03.png" alt="carrossel1-03.png"></a><a href="imagens/carrossel1-04.png" target="_blank" title="carrossel1-04.png"><img src="imagens/carrossel1-04.png" alt="carrossel1-04.png"></a><a href="imagens/carrossel1-05.png" target="_blank" title="carrossel1-05.png"><img src="imagens/carrossel1-05.png" alt="carrossel1-05.png"></a><a href="imagens/carrossel1-06.png" target="_blank" title="carrossel1-06.png"><img src="imagens/carrossel1-06.png" alt="carrossel1-06.png"></a><a href="imagens/carrossel1-07.png" target="_blank" title="carrossel1-07.png"><img src="imagens/carrossel1-07.png" alt="carrossel1-07.png"></a></div>
+</section>
+<section class="dia" id="dia2">
+  <div class="top">
+    <span class="n">Dia 2</span>
+    <span class="chip">hoje</span>
+    <span class="quando">18/09/2026 (sex) · publicar às 12h e 20h · Stories</span>
+    <h2>Stories de lançamento (5 telas)</h2>
+  </div>
+  <div class="btns">
+    <button onclick="copiar(this,'t2')">Copiar mensagem do dia</button>
+    <a class="wa" href="https://wa.me/5579998169562?text=%2ADIA%202%20%E2%80%94%2018%2F09%2F2026%20%E2%80%94%2012h%20e%2020h%2A%0A%0A%2AStories%20de%20lan%C3%A7amento%20%285%20telas%29%2A%0A%2AFormato%3A%2A%20Stories%0A%0A%2AImagens%3A%2A%20story-01.png%2C%20story-02.png%2C%20story-03.png%2C%20story-04.png%2C%20story-05.png%0A%0A%2ALegenda%20%2F%20roteiro%3A%2A%0AROTEIRO%20DOS%205%20STORIES%20%28na%20ordem%29%3A%0A%0A1%29%20Hoje%20eu%20preciso%20te%20contar%20uma%20coisa%20que%20eu%20venho%20amadurecendo%20h%C3%A1%20meses.%0A%5Benquete%3A%20Quer%20saber%3F%20%7C%20SIM%20%2F%20CLARO%5D%0A%0A2%29%20Existe%20uma%20m%C3%A3e%20que%20%C3%A9%20atendida%20por%20todo%20mundo...%20e%20escutada%20por%20ningu%C3%A9m.%0A%5Benquete%3A%20Voc%C3%AA%20se%20identifica%3F%20%7C%20SIM%20%2F%20MUITO%5D%0A%0A3%29%20Por%20isso%20abri%20minha%20agenda%20para%20an%C3%A1lise%20com%20m%C3%A3es%20at%C3%ADpicas.%20Online%20e%20presencial%20%C2%B7%20sess%C3%B5es%20de%2050%20minutos%20%C2%B7%20primeira%20conversa%20sem%20compromisso.%0A%5Bcaixa%20de%20perguntas%3A%20Me%20pergunta%20qualquer%20coisa%5D%0A%0A4%29%20N%C3%A3o%20%C3%A9%20terapia%20do%20seu%20filho.%20%C3%89%20o%20SEU%20espa%C3%A7o%20de%20escuta%20%E2%80%94%20sobre%20culpa%2C%20luto%2C%20cansa%C3%A7o%2C%20limites%20e%20sobre%20quem%20voc%C3%AA%20%C3%A9%20al%C3%A9m%20do%20cuidado.%0A%5Bquiz%3A%20O%20que%20voc%C3%AA%20mais%20sente%20hoje%3F%20%7C%20CULPA%20%2F%20EXAUST%C3%83O%20%2F%20SOLID%C3%83O%5D%0A%0A5%29%20Se%20voc%C3%AA%20se%20reconheceu%20em%20algum%20desses%2C%20me%20manda%20uma%20mensagem.%20Uma%20palavra%20s%C3%B3%3A%20ESCUTA%20%F0%9F%A6%8B%0A%5Bsticker%20de%20link%20para%20o%20WhatsApp%5D%0A%0A%2AHashtags%3A%2A%0A%23maesatipicasbrasil%20%23maequeescuta%20%23escutaanalitica%20%23saudemental%20%23exaustaoemocional%20%23maedefilhoatipico%20%23neurodiversidade%20%23autismo%20%23tdah%20%23psicanalise%20%23atendimentoonline%20%23psicanalista%0A%0A%2AStories%20de%20hoje%3A%2A%20Use%20as%205%20telas%20na%20sequ%C3%AAncia%2C%20com%20no%20m%C3%A1ximo%201h%20entre%20a%20primeira%20e%20a%20%C3%BAltima." target="_blank">Abrir WhatsApp com o texto</a>
+    <a class="ver" href="imagens/story-01.png" target="_blank">Ver primeira imagem</a>
+  </div>
+  <textarea id="t2" spellcheck="false">*DIA 2 — 18/09/2026 — 12h e 20h*
+
+*Stories de lançamento (5 telas)*
+*Formato:* Stories
+
+*Imagens:* story-01.png, story-02.png, story-03.png, story-04.png, story-05.png
+
+*Legenda / roteiro:*
+ROTEIRO DOS 5 STORIES (na ordem):
+
+1) Hoje eu preciso te contar uma coisa que eu venho amadurecendo há meses.
+[enquete: Quer saber? | SIM / CLARO]
+
+2) Existe uma mãe que é atendida por todo mundo... e escutada por ninguém.
+[enquete: Você se identifica? | SIM / MUITO]
+
+3) Por isso abri minha agenda para análise com mães atípicas. Online e presencial · sessões de 50 minutos · primeira conversa sem compromisso.
+[caixa de perguntas: Me pergunta qualquer coisa]
+
+4) Não é terapia do seu filho. É o SEU espaço de escuta — sobre culpa, luto, cansaço, limites e sobre quem você é além do cuidado.
+[quiz: O que você mais sente hoje? | CULPA / EXAUSTÃO / SOLIDÃO]
+
+5) Se você se reconheceu em algum desses, me manda uma mensagem. Uma palavra só: ESCUTA 🦋
+[sticker de link para o WhatsApp]
+
+*Hashtags:*
+#maesatipicasbrasil #maequeescuta #escutaanalitica #saudemental #exaustaoemocional #maedefilhoatipico #neurodiversidade #autismo #tdah #psicanalise #atendimentoonline #psicanalista
+
+*Stories de hoje:* Use as 5 telas na sequência, com no máximo 1h entre a primeira e a última.</textarea>
+  <div class="thumbs"><a href="imagens/story-01.png" target="_blank" title="story-01.png"><img src="imagens/story-01.png" alt="story-01.png"></a><a href="imagens/story-02.png" target="_blank" title="story-02.png"><img src="imagens/story-02.png" alt="story-02.png"></a><a href="imagens/story-03.png" target="_blank" title="story-03.png"><img src="imagens/story-03.png" alt="story-03.png"></a><a href="imagens/story-04.png" target="_blank" title="story-04.png"><img src="imagens/story-04.png" alt="story-04.png"></a><a href="imagens/story-05.png" target="_blank" title="story-05.png"><img src="imagens/story-05.png" alt="story-05.png"></a></div>
+</section>
+<section class="dia" id="dia3">
+  <div class="top">
+    <span class="n">Dia 3</span>
+    <span class="chip">hoje</span>
+    <span class="quando">19/09/2026 (sáb) · publicar às 19h · Feed — carrossel</span>
+    <h2>Publicar o Carrossel 2 — benefícios da análise (6 telas)</h2>
+  </div>
+  <div class="btns">
+    <button onclick="copiar(this,'t3')">Copiar mensagem do dia</button>
+    <a class="wa" href="https://wa.me/5579998169562?text=%2ADIA%203%20%E2%80%94%2019%2F09%2F2026%20%E2%80%94%2019h%2A%0A%0A%2APublicar%20o%20Carrossel%202%20%E2%80%94%20benef%C3%ADcios%20da%20an%C3%A1lise%20%286%20telas%29%2A%0A%2AFormato%3A%2A%20Feed%20%E2%80%94%20carrossel%0A%0A%2AImagens%3A%2A%20carrossel2-01.png%2C%20carrossel2-02.png%2C%20carrossel2-03.png%2C%20carrossel2-04.png%2C%20carrossel2-05.png%2C%20carrossel2-06.png%0A%0A%2ALegenda%20%2F%20roteiro%3A%2A%0ABenef%C3%ADcio%20n%C3%A3o%20%C3%A9%20promessa%20de%20cura%20%E2%80%94%20e%20%C3%A9%20importante%20dizer%20isso.%0A%0AA%20an%C3%A1lise%20n%C3%A3o%20vai%20%E2%80%9Cconsertar%E2%80%9D%20voc%C3%AA%2C%20nem%20fazer%20o%20diagn%C3%B3stico%20do%20seu%20filho%20desaparecer.%20O%20que%20ela%20oferece%20%C3%A9%20outra%20coisa%3A%20um%20lugar%20onde%20a%20sua%20experi%C3%AAncia%20tem%20valor.%0A%0AM%C3%A3es%20at%C3%ADpicas%20chegam%20muitas%20vezes%20dizendo%20%E2%80%9Cn%C3%A3o%20tenho%20do%20que%20reclamar%2C%20ele%20%C3%A9%20minha%20vida%E2%80%9D.%20E%20descobrem%20que%20d%C3%A1%20para%20amar%20profundamente%20e%20ainda%20assim%20estar%20exausta%2C%20triste%2C%20com%20raiva.%0A%0AEssas%20duas%20coisas%20cabem%20na%20mesma%20pessoa.%20E%20%C3%A9%20sobre%20caber%20que%20a%20an%C3%A1lise%20trabalha.%0A%0AQuer%20conversar%20sobre%20isso%3F%20Me%20chama%20no%20link%20do%20perfil%20%F0%9F%A6%8B%0A%0A%2AHashtags%3A%2A%0A%23maternidadeatipica%20%23maesatipicas%20%23cansacomaterno%20%23culpamaterna%20%23lugarmaterno%20%23escutaanalitica%20%23maesdeautistas%20%23neurodiversidade%20%23sergipe%20%23atendimentoonline%20%23psicanalista%0A%0A%2AStories%20de%20hoje%3A%2A%20Publique%20a%20mesma%20tela%201%20nos%20stories%20com%20a%20caixinha%3A%20%E2%80%9CO%20que%20voc%C3%AA%20mais%20precisa%20ouvir%20hoje%3F%E2%80%9D." target="_blank">Abrir WhatsApp com o texto</a>
+    <a class="ver" href="imagens/carrossel2-01.png" target="_blank">Ver primeira imagem</a>
+  </div>
+  <textarea id="t3" spellcheck="false">*DIA 3 — 19/09/2026 — 19h*
+
+*Publicar o Carrossel 2 — benefícios da análise (6 telas)*
+*Formato:* Feed — carrossel
+
+*Imagens:* carrossel2-01.png, carrossel2-02.png, carrossel2-03.png, carrossel2-04.png, carrossel2-05.png, carrossel2-06.png
+
+*Legenda / roteiro:*
+Benefício não é promessa de cura — e é importante dizer isso.
+
+A análise não vai “consertar” você, nem fazer o diagnóstico do seu filho desaparecer. O que ela oferece é outra coisa: um lugar onde a sua experiência tem valor.
+
+Mães atípicas chegam muitas vezes dizendo “não tenho do que reclamar, ele é minha vida”. E descobrem que dá para amar profundamente e ainda assim estar exausta, triste, com raiva.
+
+Essas duas coisas cabem na mesma pessoa. E é sobre caber que a análise trabalha.
+
+Quer conversar sobre isso? Me chama no link do perfil 🦋
+
+*Hashtags:*
+#maternidadeatipica #maesatipicas #cansacomaterno #culpamaterna #lugarmaterno #escutaanalitica #maesdeautistas #neurodiversidade #sergipe #atendimentoonline #psicanalista
+
+*Stories de hoje:* Publique a mesma tela 1 nos stories com a caixinha: “O que você mais precisa ouvir hoje?”.</textarea>
+  <div class="thumbs"><a href="imagens/carrossel2-01.png" target="_blank" title="carrossel2-01.png"><img src="imagens/carrossel2-01.png" alt="carrossel2-01.png"></a><a href="imagens/carrossel2-02.png" target="_blank" title="carrossel2-02.png"><img src="imagens/carrossel2-02.png" alt="carrossel2-02.png"></a><a href="imagens/carrossel2-03.png" target="_blank" title="carrossel2-03.png"><img src="imagens/carrossel2-03.png" alt="carrossel2-03.png"></a><a href="imagens/carrossel2-04.png" target="_blank" title="carrossel2-04.png"><img src="imagens/carrossel2-04.png" alt="carrossel2-04.png"></a><a href="imagens/carrossel2-05.png" target="_blank" title="carrossel2-05.png"><img src="imagens/carrossel2-05.png" alt="carrossel2-05.png"></a><a href="imagens/carrossel2-06.png" target="_blank" title="carrossel2-06.png"><img src="imagens/carrossel2-06.png" alt="carrossel2-06.png"></a></div>
+</section>
+<section class="dia" id="dia4">
+  <div class="top">
+    <span class="n">Dia 4</span>
+    <span class="chip">hoje</span>
+    <span class="quando">20/09/2026 (dom) · publicar às 20h · Reel — use reel-01.png como capa</span>
+    <h2>Publicar o Reel — “O luto invisível das mães atípicas”</h2>
+  </div>
+  <div class="btns">
+    <button onclick="copiar(this,'t4')">Copiar mensagem do dia</button>
+    <a class="wa" href="https://wa.me/5579998169562?text=%2ADIA%204%20%E2%80%94%2020%2F09%2F2026%20%E2%80%94%2020h%2A%0A%0A%2APublicar%20o%20Reel%20%E2%80%94%20%E2%80%9CO%20luto%20invis%C3%ADvel%20das%20m%C3%A3es%20at%C3%ADpicas%E2%80%9D%2A%0A%2AFormato%3A%2A%20Reel%20%E2%80%94%20use%20reel-01.png%20como%20capa%0A%0A%2AImagens%3A%2A%20reel-01.png%0A%0A%2ALegenda%20%2F%20roteiro%3A%2A%0AROTEIRO%20FALADO%20%2830%20a%2045s%29%3A%0A%0A%5B0-10s%5D%20%E2%80%9CNingu%C3%A9m%20pergunta%20como%20est%C3%A1%20a%20m%C3%A3e.%E2%80%9D%0ATexto%20na%20tela%3A%20Ningu%C3%A9m%20pergunta%20como%20est%C3%A1%20a%20m%C3%A3e%0A%0A%5B10-20s%5D%20%E2%80%9CE%20ela%20vive%20um%20luto%3A%20do%20filho%20imaginado%2C%20da%20rotina%20que%20ela%20sonhou%2C%20da%20vida%20que%20ela%20achava%20que%20teria.%E2%80%9D%0ATexto%20na%20tela%3A%20O%20luto%20do%20filho%20imaginado%0A%0A%5B20-30s%5D%20%E2%80%9CEsse%20luto%20n%C3%A3o%20%C3%A9%20fraqueza.%20Quando%20ele%20n%C3%A3o%20tem%20onde%20ser%20dito%2C%20vira%20culpa%2C%20exaust%C3%A3o%20e%20sil%C3%AAncio.%E2%80%9D%0ATexto%20na%20tela%3A%20Culpa%2C%20exaust%C3%A3o%2C%20sil%C3%AAncio%0A%0A%5B30-40s%5D%20%E2%80%9C%C3%89%20por%20isso%20que%20eu%20abri%20um%20espa%C3%A7o%20de%20an%C3%A1lise%20s%C3%B3%20para%20m%C3%A3es%20at%C3%ADpicas.%20Se%20voc%C3%AA%20se%20reconheceu%2C%20me%20manda%20ESCUTA.%E2%80%9D%0ATexto%20na%20tela%3A%20Manda%20ESCUTA%20%F0%9F%A6%8B%0A%0AGrave%20no%20fim%20da%20tarde%2C%20com%20luz%20natural%20de%20janela.%20%C3%81udio%20em%20alta%20com%20volume%20baixo%20ou%20trilha%20instrumental%20calma.%0A%0ALEGENDA%20DO%20POST%3A%0AO%20luto%20do%20filho%20imaginado%20existe%20%E2%80%94%20e%20quase%20ningu%C3%A9m%20fala%20dele.%0A%0AN%C3%A3o%20%C3%A9%20fraqueza%20e%20n%C3%A3o%20significa%20que%20voc%C3%AA%20ama%20menos.%20%C3%89%20humano.%20E%20precisa%20de%20um%20lugar%20para%20ser%20dito.%0A%0AEscuta%20online%20e%20presencial%20para%20m%C3%A3es%20at%C3%ADpicas%20%C2%B7%20sess%C3%B5es%20de%2050%20minutos%20%F0%9F%A6%8B%0A%0A%2AHashtags%3A%2A%0A%23maesatipicas%20%23maternidadeatipica%20%23maesdeautistas%20%23maesneurodivergentes%20%23psicanalisedemaes%20%23maternidade%20%23culpamaterna%20%23sergipe%20%23aracaju%20%23atendimentoonline%20%23psicanalista%0A%0A%2AStories%20de%20hoje%3A%2A%20Poste%20o%20Reel%20nos%20stories%20no%20dia%20seguinte%2C%20com%20a%20caixinha%20%E2%80%9CMe%20pergunta%20qualquer%20coisa%E2%80%9D." target="_blank">Abrir WhatsApp com o texto</a>
+    <a class="ver" href="imagens/reel-01.png" target="_blank">Ver primeira imagem</a>
+  </div>
+  <textarea id="t4" spellcheck="false">*DIA 4 — 20/09/2026 — 20h*
+
+*Publicar o Reel — “O luto invisível das mães atípicas”*
+*Formato:* Reel — use reel-01.png como capa
+
+*Imagens:* reel-01.png
+
+*Legenda / roteiro:*
+ROTEIRO FALADO (30 a 45s):
+
+[0-10s] “Ninguém pergunta como está a mãe.”
+Texto na tela: Ninguém pergunta como está a mãe
+
+[10-20s] “E ela vive um luto: do filho imaginado, da rotina que ela sonhou, da vida que ela achava que teria.”
+Texto na tela: O luto do filho imaginado
+
+[20-30s] “Esse luto não é fraqueza. Quando ele não tem onde ser dito, vira culpa, exaustão e silêncio.”
+Texto na tela: Culpa, exaustão, silêncio
+
+[30-40s] “É por isso que eu abri um espaço de análise só para mães atípicas. Se você se reconheceu, me manda ESCUTA.”
+Texto na tela: Manda ESCUTA 🦋
+
+Grave no fim da tarde, com luz natural de janela. Áudio em alta com volume baixo ou trilha instrumental calma.
+
+LEGENDA DO POST:
+O luto do filho imaginado existe — e quase ninguém fala dele.
+
+Não é fraqueza e não significa que você ama menos. É humano. E precisa de um lugar para ser dito.
+
+Escuta online e presencial para mães atípicas · sessões de 50 minutos 🦋
+
+*Hashtags:*
+#maesatipicas #maternidadeatipica #maesdeautistas #maesneurodivergentes #psicanalisedemaes #maternidade #culpamaterna #sergipe #aracaju #atendimentoonline #psicanalista
+
+*Stories de hoje:* Poste o Reel nos stories no dia seguinte, com a caixinha “Me pergunta qualquer coisa”.</textarea>
+  <div class="thumbs"><a href="imagens/reel-01.png" target="_blank" title="reel-01.png"><img src="imagens/reel-01.png" alt="reel-01.png"></a></div>
+</section>
+<section class="dia" id="dia5">
+  <div class="top">
+    <span class="n">Dia 5</span>
+    <span class="chip">hoje</span>
+    <span class="quando">21/09/2026 (seg) · publicar às 12h e 20h · Stories</span>
+    <h2>Stories respondendo as perguntas recebidas (conteúdo puro, sem venda)</h2>
+  </div>
+  <div class="btns">
+    <button onclick="copiar(this,'t5')">Copiar mensagem do dia</button>
+    <a class="wa" href="https://wa.me/5579998169562?text=%2ADIA%205%20%E2%80%94%2021%2F09%2F2026%20%E2%80%94%2012h%20e%2020h%2A%0A%0A%2AStories%20respondendo%20as%20perguntas%20recebidas%20%28conte%C3%BAdo%20puro%2C%20sem%20venda%29%2A%0A%2AFormato%3A%2A%20Stories%0A%0A%2AImagens%3A%2A%20story-02.png%2C%20story-04.png%0A%0A%2ALegenda%20%2F%20roteiro%3A%2A%0AROTEIRO%3A%0A-%20Escolha%203%20perguntas%20que%20chegaram%20na%20caixinha%20e%20responda%20uma%20por%20story%2C%20com%20a%20calma%20que%20voc%C3%AA%20responderia%20no%20atendimento.%0A-%20Fale%20olhando%20para%20a%20c%C3%A2mera.%20Nada%20de%20venda%20neste%20dia%3A%20o%20objetivo%20%C3%A9%20confian%C3%A7a.%0A-%20Termine%20com%3A%20%E2%80%9CSe%20a%20sua%20pergunta%20n%C3%A3o%20apareceu%20aqui%2C%20me%20manda%20de%20novo%20%E2%80%94%20eu%20respondo%20todas.%E2%80%9D%0A%0A%2AHashtags%3A%2A%0A%23maesatipicasbrasil%20%23maequeescuta%20%23escutaanalitica%20%23saudemental%20%23exaustaoemocional%20%23maedefilhoatipico%20%23neurodiversidade%20%23autismo%20%23tdah%20%23psicanalise%20%23atendimentoonline%20%23psicanalista%0A%0A%2AStories%20de%20hoje%3A%2A%20Use%20story-02%20e%20story-04%20como%20fundo%20das%20respostas." target="_blank">Abrir WhatsApp com o texto</a>
+    <a class="ver" href="imagens/story-02.png" target="_blank">Ver primeira imagem</a>
+  </div>
+  <textarea id="t5" spellcheck="false">*DIA 5 — 21/09/2026 — 12h e 20h*
+
+*Stories respondendo as perguntas recebidas (conteúdo puro, sem venda)*
+*Formato:* Stories
+
+*Imagens:* story-02.png, story-04.png
+
+*Legenda / roteiro:*
+ROTEIRO:
+- Escolha 3 perguntas que chegaram na caixinha e responda uma por story, com a calma que você responderia no atendimento.
+- Fale olhando para a câmera. Nada de venda neste dia: o objetivo é confiança.
+- Termine com: “Se a sua pergunta não apareceu aqui, me manda de novo — eu respondo todas.”
+
+*Hashtags:*
+#maesatipicasbrasil #maequeescuta #escutaanalitica #saudemental #exaustaoemocional #maedefilhoatipico #neurodiversidade #autismo #tdah #psicanalise #atendimentoonline #psicanalista
+
+*Stories de hoje:* Use story-02 e story-04 como fundo das respostas.</textarea>
+  <div class="thumbs"><a href="imagens/story-02.png" target="_blank" title="story-02.png"><img src="imagens/story-02.png" alt="story-02.png"></a><a href="imagens/story-04.png" target="_blank" title="story-04.png"><img src="imagens/story-04.png" alt="story-04.png"></a></div>
+</section>
+<section class="dia" id="dia6">
+  <div class="top">
+    <span class="n">Dia 6</span>
+    <span class="chip">hoje</span>
+    <span class="quando">22/09/2026 (ter) · publicar às 19h · Feed — carrossel</span>
+    <h2>Publicar o post de oferta do atendimento (6 telas)</h2>
+  </div>
+  <div class="btns">
+    <button onclick="copiar(this,'t6')">Copiar mensagem do dia</button>
+    <a class="wa" href="https://wa.me/5579998169562?text=%2ADIA%206%20%E2%80%94%2022%2F09%2F2026%20%E2%80%94%2019h%2A%0A%0A%2APublicar%20o%20post%20de%20oferta%20do%20atendimento%20%286%20telas%29%2A%0A%2AFormato%3A%2A%20Feed%20%E2%80%94%20carrossel%0A%0A%2AImagens%3A%2A%20oferta-01.png%2C%20oferta-02.png%2C%20oferta-03.png%2C%20oferta-04.png%2C%20oferta-05.png%2C%20oferta-06.png%0A%0A%2ALegenda%20%2F%20roteiro%3A%2A%0AAbri%20minha%20agenda%20para%20atendimentos%20de%20an%C3%A1lise%20com%20m%C3%A3es%20at%C3%ADpicas%20%F0%9F%A6%8B%0A%0AAtendo%20online%20e%20presencial%2C%20sess%C3%B5es%20de%2050%20minutos.%20O%20trabalho%20%C3%A9%20de%20escuta%3A%20a%20sua%20hist%C3%B3ria%2C%20seus%20sentimentos%20e%20o%20que%20a%20maternidade%20at%C3%ADpica%20despertou%20em%20voc%C3%AA.%0A%0AN%C3%A3o%20%C3%A9%20terapia%20do%20filho.%20%C3%89%20o%20seu%20espa%C3%A7o.%0AN%C3%A3o%20%C3%A9%20um%20manual%20de%20como%20ser%20m%C3%A3e.%20%C3%89%20onde%20voc%C3%AA%20pode%20ser%20pessoa.%0A%0APrimeira%20conversa%20sem%20compromisso%2C%20para%20entendermos%20juntas%20se%20faz%20sentido.%0A%0AMe%20manda%20ESCUTA%20no%20direct%20ou%20no%20WhatsApp%20do%20perfil%20%F0%9F%A6%8B%0A%0A%5Bse%20ainda%20n%C3%A3o%20decidiu%20o%20valor%2C%20n%C3%A3o%20publique%20este%20post%20%E2%80%94%20resolva%20a%20se%C3%A7%C3%A3o%2010-B%20do%20kit%20antes%5D%0A%0A%2AHashtags%3A%2A%0A%23maternidadeatipica%20%23maesatipicas%20%23cansacomaterno%20%23culpamaterna%20%23lugarmaterno%20%23escutaanalitica%20%23maesdeautistas%20%23neurodiversidade%20%23sergipe%20%23atendimentoonline%20%23psicanalista%0A%0A%2AStories%20de%20hoje%3A%2A%20Stories%20de%20CTA%3A%20reposte%20a%20tela%206%20com%20o%20sticker%20de%20link%20do%20WhatsApp%20e%20diga%20%E2%80%9C3%20vagas%20nesta%20semana%E2%80%9D." target="_blank">Abrir WhatsApp com o texto</a>
+    <a class="ver" href="imagens/oferta-01.png" target="_blank">Ver primeira imagem</a>
+  </div>
+  <textarea id="t6" spellcheck="false">*DIA 6 — 22/09/2026 — 19h*
+
+*Publicar o post de oferta do atendimento (6 telas)*
+*Formato:* Feed — carrossel
+
+*Imagens:* oferta-01.png, oferta-02.png, oferta-03.png, oferta-04.png, oferta-05.png, oferta-06.png
+
+*Legenda / roteiro:*
+Abri minha agenda para atendimentos de análise com mães atípicas 🦋
+
+Atendo online e presencial, sessões de 50 minutos. O trabalho é de escuta: a sua história, seus sentimentos e o que a maternidade atípica despertou em você.
+
+Não é terapia do filho. É o seu espaço.
+Não é um manual de como ser mãe. É onde você pode ser pessoa.
+
+Primeira conversa sem compromisso, para entendermos juntas se faz sentido.
+
+Me manda ESCUTA no direct ou no WhatsApp do perfil 🦋
+
+[se ainda não decidiu o valor, não publique este post — resolva a seção 10-B do kit antes]
+
+*Hashtags:*
+#maternidadeatipica #maesatipicas #cansacomaterno #culpamaterna #lugarmaterno #escutaanalitica #maesdeautistas #neurodiversidade #sergipe #atendimentoonline #psicanalista
+
+*Stories de hoje:* Stories de CTA: reposte a tela 6 com o sticker de link do WhatsApp e diga “3 vagas nesta semana”.</textarea>
+  <div class="thumbs"><a href="imagens/oferta-01.png" target="_blank" title="oferta-01.png"><img src="imagens/oferta-01.png" alt="oferta-01.png"></a><a href="imagens/oferta-02.png" target="_blank" title="oferta-02.png"><img src="imagens/oferta-02.png" alt="oferta-02.png"></a><a href="imagens/oferta-03.png" target="_blank" title="oferta-03.png"><img src="imagens/oferta-03.png" alt="oferta-03.png"></a><a href="imagens/oferta-04.png" target="_blank" title="oferta-04.png"><img src="imagens/oferta-04.png" alt="oferta-04.png"></a><a href="imagens/oferta-05.png" target="_blank" title="oferta-05.png"><img src="imagens/oferta-05.png" alt="oferta-05.png"></a><a href="imagens/oferta-06.png" target="_blank" title="oferta-06.png"><img src="imagens/oferta-06.png" alt="oferta-06.png"></a></div>
+</section>
+<section class="dia" id="dia7">
+  <div class="top">
+    <span class="n">Dia 7</span>
+    <span class="chip">hoje</span>
+    <span class="quando">23/09/2026 (qua) · publicar às 19h · Feed — frase</span>
+    <h2>Frase do dia — “dar conta sozinha”</h2>
+  </div>
+  <div class="btns">
+    <button onclick="copiar(this,'t7')">Copiar mensagem do dia</button>
+    <a class="wa" href="https://wa.me/5579998169562?text=%2ADIA%207%20%E2%80%94%2023%2F09%2F2026%20%E2%80%94%2019h%2A%0A%0A%2AFrase%20do%20dia%20%E2%80%94%20%E2%80%9Cdar%20conta%20sozinha%E2%80%9D%2A%0A%2AFormato%3A%2A%20Feed%20%E2%80%94%20frase%0A%0A%2AImagens%3A%2A%20frase-01.png%0A%0A%2ALegenda%20%2F%20roteiro%3A%2A%0A%E2%80%9CVoc%C3%AA%20n%C3%A3o%20precisa%20dar%20conta%20de%20tudo%20sozinha.%20Ningu%C3%A9m%20deveria.%E2%80%9D%0A%0ATem%20uma%20diferen%C3%A7a%20enorme%20entre%20%E2%80%9Ceu%20n%C3%A3o%20dou%20conta%E2%80%9D%20e%20%E2%80%9Ceu%20n%C3%A3o%20dou%20conta%20sozinha%E2%80%9D.%0A%0AA%20primeira%20vira%20culpa.%20A%20segunda%20vira%20pedido%20de%20ajuda.%0A%0AM%C3%A3e%20at%C3%ADpica%20costuma%20confundir%20as%20duas%20%E2%80%94%20e%20eu%20trabalho%20com%20essa%20separa%C3%A7%C3%A3o%2C%20aos%20poucos%2C%20junto%20com%20voc%C3%AA.%0A%0AMe%20manda%20ESCUTA%20no%20direct%20ou%20no%20WhatsApp%20do%20perfil%20%F0%9F%A6%8B%0A%0A%2AHashtags%3A%2A%0A%23maesatipicas%20%23maternidadeatipica%20%23maesdeautistas%20%23maesneurodivergentes%20%23psicanalisedemaes%20%23maternidade%20%23culpamaterna%20%23sergipe%20%23aracaju%20%23atendimentoonline%20%23psicanalista%0A%0A%2AStories%20de%20hoje%3A%2A%20Reposte%20a%20frase%20nos%20stories%20e%20abra%20vota%C3%A7%C3%A3o%3A%20%E2%80%9CVoc%C3%AA%20j%C3%A1%20disse%20%E2%80%98eu%20dou%20conta%E2%80%99%20essa%20semana%3F%E2%80%9D%20SIM%20%2F%20HOJE%20MESMO." target="_blank">Abrir WhatsApp com o texto</a>
+    <a class="ver" href="imagens/frase-01.png" target="_blank">Ver primeira imagem</a>
+  </div>
+  <textarea id="t7" spellcheck="false">*DIA 7 — 23/09/2026 — 19h*
+
+*Frase do dia — “dar conta sozinha”*
+*Formato:* Feed — frase
+
+*Imagens:* frase-01.png
+
+*Legenda / roteiro:*
+“Você não precisa dar conta de tudo sozinha. Ninguém deveria.”
+
+Tem uma diferença enorme entre “eu não dou conta” e “eu não dou conta sozinha”.
+
+A primeira vira culpa. A segunda vira pedido de ajuda.
+
+Mãe atípica costuma confundir as duas — e eu trabalho com essa separação, aos poucos, junto com você.
+
+Me manda ESCUTA no direct ou no WhatsApp do perfil 🦋
+
+*Hashtags:*
+#maesatipicas #maternidadeatipica #maesdeautistas #maesneurodivergentes #psicanalisedemaes #maternidade #culpamaterna #sergipe #aracaju #atendimentoonline #psicanalista
+
+*Stories de hoje:* Reposte a frase nos stories e abra votação: “Você já disse ‘eu dou conta’ essa semana?” SIM / HOJE MESMO.</textarea>
+  <div class="thumbs"><a href="imagens/frase-01.png" target="_blank" title="frase-01.png"><img src="imagens/frase-01.png" alt="frase-01.png"></a></div>
+</section>
+<section class="dia" id="dia8">
+  <div class="top">
+    <span class="n">Dia 8</span>
+    <span class="chip">hoje</span>
+    <span class="quando">24/09/2026 (qui) · publicar às 19h · Feed — frase</span>
+    <h2>Frase do dia — cansaço que não passa dormindo</h2>
+  </div>
+  <div class="btns">
+    <button onclick="copiar(this,'t8')">Copiar mensagem do dia</button>
+    <a class="wa" href="https://wa.me/5579998169562?text=%2ADIA%208%20%E2%80%94%2024%2F09%2F2026%20%E2%80%94%2019h%2A%0A%0A%2AFrase%20do%20dia%20%E2%80%94%20cansa%C3%A7o%20que%20n%C3%A3o%20passa%20dormindo%2A%0A%2AFormato%3A%2A%20Feed%20%E2%80%94%20frase%0A%0A%2AImagens%3A%2A%20frase-02.png%0A%0A%2ALegenda%20%2F%20roteiro%3A%2A%0A%E2%80%9CNem%20todo%20cansa%C3%A7o%20se%20resolve%20dormindo.%E2%80%9D%0A%0AExiste%20o%20cansa%C3%A7o%20do%20corpo.%20E%20existe%20o%20cansa%C3%A7o%20de%20quem%20est%C3%A1%20de%20plant%C3%A3o%20h%C3%A1%20anos%2C%20sem%20folga%20e%20sem%20dizer%20em%20voz%20alta%20o%20que%20sente.%0A%0AEsse%20segundo%20n%C3%A3o%20passa%20com%20uma%20noite%20de%20sono.%20Ele%20passa%20a%20ser%20dito.%0A%0A%C3%89%20disso%20que%20a%20an%C3%A1lise%20cuida.%0A%0APrimeira%20conversa%20sem%20compromisso%20%E2%80%94%20link%20do%20perfil%20%F0%9F%A6%8B%0A%0A%2AHashtags%3A%2A%0A%23maesatipicasbrasil%20%23maequeescuta%20%23escutaanalitica%20%23saudemental%20%23exaustaoemocional%20%23maedefilhoatipico%20%23neurodiversidade%20%23autismo%20%23tdah%20%23psicanalise%20%23atendimentoonline%20%23psicanalista%0A%0A%2AStories%20de%20hoje%3A%2A%20Stories%3A%20%E2%80%9CQuantas%20horas%20voc%C3%AA%20dormiu%20ontem%3F%E2%80%9D%20com%20figurinha%20de%20n%C3%BAmero." target="_blank">Abrir WhatsApp com o texto</a>
+    <a class="ver" href="imagens/frase-02.png" target="_blank">Ver primeira imagem</a>
+  </div>
+  <textarea id="t8" spellcheck="false">*DIA 8 — 24/09/2026 — 19h*
+
+*Frase do dia — cansaço que não passa dormindo*
+*Formato:* Feed — frase
+
+*Imagens:* frase-02.png
+
+*Legenda / roteiro:*
+“Nem todo cansaço se resolve dormindo.”
+
+Existe o cansaço do corpo. E existe o cansaço de quem está de plantão há anos, sem folga e sem dizer em voz alta o que sente.
+
+Esse segundo não passa com uma noite de sono. Ele passa a ser dito.
+
+É disso que a análise cuida.
+
+Primeira conversa sem compromisso — link do perfil 🦋
+
+*Hashtags:*
+#maesatipicasbrasil #maequeescuta #escutaanalitica #saudemental #exaustaoemocional #maedefilhoatipico #neurodiversidade #autismo #tdah #psicanalise #atendimentoonline #psicanalista
+
+*Stories de hoje:* Stories: “Quantas horas você dormiu ontem?” com figurinha de número.</textarea>
+  <div class="thumbs"><a href="imagens/frase-02.png" target="_blank" title="frase-02.png"><img src="imagens/frase-02.png" alt="frase-02.png"></a></div>
+</section>
+<section class="dia" id="dia9">
+  <div class="top">
+    <span class="n">Dia 9</span>
+    <span class="chip">hoje</span>
+    <span class="quando">25/09/2026 (sex) · publicar às 19h · Feed — frase</span>
+    <h2>Frase do dia — culpa não é prova de amor</h2>
+  </div>
+  <div class="btns">
+    <button onclick="copiar(this,'t9')">Copiar mensagem do dia</button>
+    <a class="wa" href="https://wa.me/5579998169562?text=%2ADIA%209%20%E2%80%94%2025%2F09%2F2026%20%E2%80%94%2019h%2A%0A%0A%2AFrase%20do%20dia%20%E2%80%94%20culpa%20n%C3%A3o%20%C3%A9%20prova%20de%20amor%2A%0A%2AFormato%3A%2A%20Feed%20%E2%80%94%20frase%0A%0A%2AImagens%3A%2A%20frase-03.png%0A%0A%2ALegenda%20%2F%20roteiro%3A%2A%0A%E2%80%9CCulpa%20n%C3%A3o%20%C3%A9%20prova%20de%20amor.%20Presen%C3%A7a%20%C3%A9.%E2%80%9D%0A%0AA%20culpa%20chega%20dizendo%20que%20%C3%A9%20sinal%20de%20que%20voc%C3%AA%20ama.%20Mas%20ela%20cobra%20caro%3A%20consome%20justamente%20a%20energia%20que%20voc%C3%AA%20usaria%20para%20estar%20presente.%0A%0AQuando%20a%20culpa%20encontra%20um%20lugar%20para%20ser%20falada%2C%20ela%20perde%20for%C3%A7a%20%E2%80%94%20e%20sobra%20mais%20m%C3%A3e%20para%20o%20dia%20a%20dia.%0A%0AEscuta%20online%20e%20presencial%20para%20m%C3%A3es%20at%C3%ADpicas%20%C2%B7%20online%20e%20presencial%2C%20sess%C3%B5es%20de%2050%20minutos%20%F0%9F%A6%8B%0A%0A%2AHashtags%3A%2A%0A%23maternidadeatipica%20%23maesatipicas%20%23cansacomaterno%20%23culpamaterna%20%23lugarmaterno%20%23escutaanalitica%20%23maesdeautistas%20%23neurodiversidade%20%23sergipe%20%23atendimentoonline%20%23psicanalista%0A%0A%2AStories%20de%20hoje%3A%2A%20Stories%3A%20%E2%80%9CQual%20culpa%20mais%20te%20visita%3F%E2%80%9D%20com%20caixinha%20de%20perguntas." target="_blank">Abrir WhatsApp com o texto</a>
+    <a class="ver" href="imagens/frase-03.png" target="_blank">Ver primeira imagem</a>
+  </div>
+  <textarea id="t9" spellcheck="false">*DIA 9 — 25/09/2026 — 19h*
+
+*Frase do dia — culpa não é prova de amor*
+*Formato:* Feed — frase
+
+*Imagens:* frase-03.png
+
+*Legenda / roteiro:*
+“Culpa não é prova de amor. Presença é.”
+
+A culpa chega dizendo que é sinal de que você ama. Mas ela cobra caro: consome justamente a energia que você usaria para estar presente.
+
+Quando a culpa encontra um lugar para ser falada, ela perde força — e sobra mais mãe para o dia a dia.
+
+Escuta online e presencial para mães atípicas · online e presencial, sessões de 50 minutos 🦋
+
+*Hashtags:*
+#maternidadeatipica #maesatipicas #cansacomaterno #culpamaterna #lugarmaterno #escutaanalitica #maesdeautistas #neurodiversidade #sergipe #atendimentoonline #psicanalista
+
+*Stories de hoje:* Stories: “Qual culpa mais te visita?” com caixinha de perguntas.</textarea>
+  <div class="thumbs"><a href="imagens/frase-03.png" target="_blank" title="frase-03.png"><img src="imagens/frase-03.png" alt="frase-03.png"></a></div>
+</section>
+<section class="dia" id="dia10">
+  <div class="top">
+    <span class="n">Dia 10</span>
+    <span class="chip">hoje</span>
+    <span class="quando">26/09/2026 (sáb) · publicar às 19h · Feed — frase</span>
+    <h2>Frase do dia — mãe viva, não perfeita</h2>
+  </div>
+  <div class="btns">
+    <button onclick="copiar(this,'t10')">Copiar mensagem do dia</button>
+    <a class="wa" href="https://wa.me/5579998169562?text=%2ADIA%2010%20%E2%80%94%2026%2F09%2F2026%20%E2%80%94%2019h%2A%0A%0A%2AFrase%20do%20dia%20%E2%80%94%20m%C3%A3e%20viva%2C%20n%C3%A3o%20perfeita%2A%0A%2AFormato%3A%2A%20Feed%20%E2%80%94%20frase%0A%0A%2AImagens%3A%2A%20frase-04.png%0A%0A%2ALegenda%20%2F%20roteiro%3A%2A%0A%E2%80%9CSeu%20filho%20precisa%20de%20uma%20m%C3%A3e%20viva.%20N%C3%A3o%20de%20uma%20m%C3%A3e%20perfeita.%E2%80%9D%0A%0ANenhuma%20crian%C3%A7a%20precisa%20de%20uma%20m%C3%A3e%20que%20nunca%20erra.%20Precisa%20de%20uma%20m%C3%A3e%20que%20existe%20%E2%80%94%20com%20nome%2C%20desejo%2C%20cansa%C3%A7o%20e%20voz%20pr%C3%B3pria.%0A%0ACuidar%20de%20voc%C3%AA%20n%C3%A3o%20%C3%A9%20tirar%20do%20seu%20filho.%20%C3%89%20o%20que%20garante%20que%20voc%C3%AA%20continue%20ali.%0A%0AMe%20chama%20no%20link%20do%20perfil%20para%20a%20primeira%20conversa%20%F0%9F%A6%8B%0A%0A%2AHashtags%3A%2A%0A%23maesatipicas%20%23maternidadeatipica%20%23maesdeautistas%20%23maesneurodivergentes%20%23psicanalisedemaes%20%23maternidade%20%23culpamaterna%20%23sergipe%20%23aracaju%20%23atendimentoonline%20%23psicanalista%0A%0A%2AStories%20de%20hoje%3A%2A%20Stories%3A%20reposte%20a%20frase%20e%20pergunte%20%E2%80%9Co%20que%20voc%C3%AA%20faz%20s%C3%B3%20por%20voc%C3%AA%20hoje%3F%E2%80%9D." target="_blank">Abrir WhatsApp com o texto</a>
+    <a class="ver" href="imagens/frase-04.png" target="_blank">Ver primeira imagem</a>
+  </div>
+  <textarea id="t10" spellcheck="false">*DIA 10 — 26/09/2026 — 19h*
+
+*Frase do dia — mãe viva, não perfeita*
+*Formato:* Feed — frase
+
+*Imagens:* frase-04.png
+
+*Legenda / roteiro:*
+“Seu filho precisa de uma mãe viva. Não de uma mãe perfeita.”
+
+Nenhuma criança precisa de uma mãe que nunca erra. Precisa de uma mãe que existe — com nome, desejo, cansaço e voz própria.
+
+Cuidar de você não é tirar do seu filho. É o que garante que você continue ali.
+
+Me chama no link do perfil para a primeira conversa 🦋
+
+*Hashtags:*
+#maesatipicas #maternidadeatipica #maesdeautistas #maesneurodivergentes #psicanalisedemaes #maternidade #culpamaterna #sergipe #aracaju #atendimentoonline #psicanalista
+
+*Stories de hoje:* Stories: reposte a frase e pergunte “o que você faz só por você hoje?”.</textarea>
+  <div class="thumbs"><a href="imagens/frase-04.png" target="_blank" title="frase-04.png"><img src="imagens/frase-04.png" alt="frase-04.png"></a></div>
+</section>
+<section class="dia" id="dia11">
+  <div class="top">
+    <span class="n">Dia 11</span>
+    <span class="chip">hoje</span>
+    <span class="quando">27/09/2026 (dom) · publicar às 19h · Feed — frase</span>
+    <h2>Frase do dia — pedir ajuda não é falhar</h2>
+  </div>
+  <div class="btns">
+    <button onclick="copiar(this,'t11')">Copiar mensagem do dia</button>
+    <a class="wa" href="https://wa.me/5579998169562?text=%2ADIA%2011%20%E2%80%94%2027%2F09%2F2026%20%E2%80%94%2019h%2A%0A%0A%2AFrase%20do%20dia%20%E2%80%94%20pedir%20ajuda%20n%C3%A3o%20%C3%A9%20falhar%2A%0A%2AFormato%3A%2A%20Feed%20%E2%80%94%20frase%0A%0A%2AImagens%3A%2A%20frase-05.png%0A%0A%2ALegenda%20%2F%20roteiro%3A%2A%0A%E2%80%9CPedir%20ajuda%20n%C3%A3o%20%C3%A9%20falhar.%20%C3%89%20reconhecer%20que%20voc%C3%AA%20%C3%A9%20humana.%E2%80%9D%0A%0ANa%20maternidade%20at%C3%ADpica%2C%20a%20m%C3%A3e%20costuma%20virar%20a%20%C3%BAnica%20estrutura%20que%20n%C3%A3o%20pode%20falhar.%20Ningu%C3%A9m%20sustenta%20esse%20lugar%20por%20muito%20tempo%20%E2%80%94%20e%20n%C3%A3o%20deveria%20precisar%20sustentar.%0A%0APedir%20ajuda%20n%C3%A3o%20%C3%A9%20abandonar%20o%20seu%20filho.%20%C3%89%20escolher%20continuar%20com%20o%20que%20voc%C3%AA%20tem%2C%20em%20vez%20de%20tentar%20continuar%20com%20o%20que%20n%C3%A3o%20existe%20mais.%0A%0AQual%20foi%20a%20%C3%BAltima%20vez%20que%20voc%C3%AA%20pediu%20ajuda%3F%20Me%20conta%20nos%20coment%C3%A1rios%20%F0%9F%A6%8B%0A%0A%2AHashtags%3A%2A%0A%23maesatipicasbrasil%20%23maequeescuta%20%23escutaanalitica%20%23saudemental%20%23exaustaoemocional%20%23maedefilhoatipico%20%23neurodiversidade%20%23autismo%20%23tdah%20%23psicanalise%20%23atendimentoonline%20%23psicanalista%0A%0A%2AStories%20de%20hoje%3A%2A%20Stories%3A%20encerre%20com%20o%20sticker%20de%20link%20do%20WhatsApp%20%28%E2%80%9Cprimeira%20conversa%20sem%20compromisso%E2%80%9D%29." target="_blank">Abrir WhatsApp com o texto</a>
+    <a class="ver" href="imagens/frase-05.png" target="_blank">Ver primeira imagem</a>
+  </div>
+  <textarea id="t11" spellcheck="false">*DIA 11 — 27/09/2026 — 19h*
+
+*Frase do dia — pedir ajuda não é falhar*
+*Formato:* Feed — frase
+
+*Imagens:* frase-05.png
+
+*Legenda / roteiro:*
+“Pedir ajuda não é falhar. É reconhecer que você é humana.”
+
+Na maternidade atípica, a mãe costuma virar a única estrutura que não pode falhar. Ninguém sustenta esse lugar por muito tempo — e não deveria precisar sustentar.
+
+Pedir ajuda não é abandonar o seu filho. É escolher continuar com o que você tem, em vez de tentar continuar com o que não existe mais.
+
+Qual foi a última vez que você pediu ajuda? Me conta nos comentários 🦋
+
+*Hashtags:*
+#maesatipicasbrasil #maequeescuta #escutaanalitica #saudemental #exaustaoemocional #maedefilhoatipico #neurodiversidade #autismo #tdah #psicanalise #atendimentoonline #psicanalista
+
+*Stories de hoje:* Stories: encerre com o sticker de link do WhatsApp (“primeira conversa sem compromisso”).</textarea>
+  <div class="thumbs"><a href="imagens/frase-05.png" target="_blank" title="frase-05.png"><img src="imagens/frase-05.png" alt="frase-05.png"></a></div>
+</section>
+<section class="dia" id="dia12">
+  <div class="top">
+    <span class="n">Dia 12</span>
+    <span class="chip">hoje</span>
+    <span class="quando">28/09/2026 (seg) · publicar às 19h · Feed — frase</span>
+    <h2>Frase do dia — não existe mãe que seja um problema</h2>
+  </div>
+  <div class="btns">
+    <button onclick="copiar(this,'t12')">Copiar mensagem do dia</button>
+    <a class="wa" href="https://wa.me/5579998169562?text=%2ADIA%2012%20%E2%80%94%2028%2F09%2F2026%20%E2%80%94%2019h%2A%0A%0A%2AFrase%20do%20dia%20%E2%80%94%20n%C3%A3o%20existe%20m%C3%A3e%20que%20seja%20um%20problema%2A%0A%2AFormato%3A%2A%20Feed%20%E2%80%94%20frase%0A%0A%2AImagens%3A%2A%20frase-06.png%0A%0A%2ALegenda%20%2F%20roteiro%3A%2A%0A%E2%80%9CN%C3%A3o%20existe%20m%C3%A3e%20que%20seja%20um%20problema%20a%20ser%20resolvido.%E2%80%9D%0A%0AExiste%20uma%20m%C3%A3e%20sobrecarregada%2C%20com%20uma%20hist%C3%B3ria%20que%20ningu%C3%A9m%20perguntou%2C%20vivendo%20um%20luto%20que%20ningu%C3%A9m%20nomeou.%0A%0AA%20an%C3%A1lise%20n%C3%A3o%20chega%20para%20consertar%20voc%C3%AA.%20Ela%20chega%20para%20escutar.%0A%0A%C3%89%20esse%20o%20meu%20trabalho%3A%20escuta%20de%20m%C3%A3es%20at%C3%ADpicas%2C%20online%20e%20presencial%20%F0%9F%A6%8B%0A%0A%2AHashtags%3A%2A%0A%23maternidadeatipica%20%23maesatipicas%20%23cansacomaterno%20%23culpamaterna%20%23lugarmaterno%20%23escutaanalitica%20%23maesdeautistas%20%23neurodiversidade%20%23sergipe%20%23atendimentoonline%20%23psicanalista%0A%0A%2AStories%20de%20hoje%3A%2A%20Stories%3A%20%E2%80%9CVoc%C3%AA%20j%C3%A1%20se%20sentiu%20um%20problema%20para%20resolver%3F%E2%80%9D%20com%20enquete%20SIM%20%2F%20%C3%80S%20VEZES." target="_blank">Abrir WhatsApp com o texto</a>
+    <a class="ver" href="imagens/frase-06.png" target="_blank">Ver primeira imagem</a>
+  </div>
+  <textarea id="t12" spellcheck="false">*DIA 12 — 28/09/2026 — 19h*
+
+*Frase do dia — não existe mãe que seja um problema*
+*Formato:* Feed — frase
+
+*Imagens:* frase-06.png
+
+*Legenda / roteiro:*
+“Não existe mãe que seja um problema a ser resolvido.”
+
+Existe uma mãe sobrecarregada, com uma história que ninguém perguntou, vivendo um luto que ninguém nomeou.
+
+A análise não chega para consertar você. Ela chega para escutar.
+
+É esse o meu trabalho: escuta de mães atípicas, online e presencial 🦋
+
+*Hashtags:*
+#maternidadeatipica #maesatipicas #cansacomaterno #culpamaterna #lugarmaterno #escutaanalitica #maesdeautistas #neurodiversidade #sergipe #atendimentoonline #psicanalista
+
+*Stories de hoje:* Stories: “Você já se sentiu um problema para resolver?” com enquete SIM / ÀS VEZES.</textarea>
+  <div class="thumbs"><a href="imagens/frase-06.png" target="_blank" title="frase-06.png"><img src="imagens/frase-06.png" alt="frase-06.png"></a></div>
+</section>
+<section class="dia" id="dia13">
+  <div class="top">
+    <span class="n">Dia 13</span>
+    <span class="chip">hoje</span>
+    <span class="quando">29/09/2026 (ter) · publicar às 19h · Feed — frase</span>
+    <h2>Frase do dia — amar e estar exausta</h2>
+  </div>
+  <div class="btns">
+    <button onclick="copiar(this,'t13')">Copiar mensagem do dia</button>
+    <a class="wa" href="https://wa.me/5579998169562?text=%2ADIA%2013%20%E2%80%94%2029%2F09%2F2026%20%E2%80%94%2019h%2A%0A%0A%2AFrase%20do%20dia%20%E2%80%94%20amar%20e%20estar%20exausta%2A%0A%2AFormato%3A%2A%20Feed%20%E2%80%94%20frase%0A%0A%2AImagens%3A%2A%20frase-07.png%0A%0A%2ALegenda%20%2F%20roteiro%3A%2A%0A%E2%80%9CVoc%C3%AA%20pode%20amar%20profundamente%20e%20ainda%20assim%20estar%20exausta.%E2%80%9D%0A%0AAmar%20e%20n%C3%A3o%20aguentar%20mais%20cabem%20na%20mesma%20pessoa%20%E2%80%94%20e%20na%20mesma%20semana.%0A%0AQuem%20tenta%20escolher%20uma%20das%20duas%20acaba%20mentindo%20para%20si%3A%20ou%20%E2%80%9Csou%20ingrata%E2%80%9D%2C%20ou%20%E2%80%9Cn%C3%A3o%20aguento%20nada%E2%80%9D.%0A%0ANa%20escuta%2C%20as%20duas%20podem%20existir%20juntas.%20E%20quando%20isso%20acontece%2C%20costuma%20vir%20um%20al%C3%ADvio%20que%20nenhum%20conselho%20dava.%0A%0ALink%20do%20perfil%20para%20a%20primeira%20conversa%2C%20sem%20compromisso%20%F0%9F%A6%8B%0A%0A%2AHashtags%3A%2A%0A%23maesatipicas%20%23maternidadeatipica%20%23maesdeautistas%20%23maesneurodivergentes%20%23psicanalisedemaes%20%23maternidade%20%23culpamaterna%20%23sergipe%20%23aracaju%20%23atendimentoonline%20%23psicanalista%0A%0A%2AStories%20de%20hoje%3A%2A%20Stories%3A%20reposte%20a%20frase%20e%20pergunte%20%E2%80%9Co%20que%20ningu%C3%A9m%20te%20deixa%20dizer%20em%20voz%20alta%3F%E2%80%9D." target="_blank">Abrir WhatsApp com o texto</a>
+    <a class="ver" href="imagens/frase-07.png" target="_blank">Ver primeira imagem</a>
+  </div>
+  <textarea id="t13" spellcheck="false">*DIA 13 — 29/09/2026 — 19h*
+
+*Frase do dia — amar e estar exausta*
+*Formato:* Feed — frase
+
+*Imagens:* frase-07.png
+
+*Legenda / roteiro:*
+“Você pode amar profundamente e ainda assim estar exausta.”
+
+Amar e não aguentar mais cabem na mesma pessoa — e na mesma semana.
+
+Quem tenta escolher uma das duas acaba mentindo para si: ou “sou ingrata”, ou “não aguento nada”.
+
+Na escuta, as duas podem existir juntas. E quando isso acontece, costuma vir um alívio que nenhum conselho dava.
+
+Link do perfil para a primeira conversa, sem compromisso 🦋
+
+*Hashtags:*
+#maesatipicas #maternidadeatipica #maesdeautistas #maesneurodivergentes #psicanalisedemaes #maternidade #culpamaterna #sergipe #aracaju #atendimentoonline #psicanalista
+
+*Stories de hoje:* Stories: reposte a frase e pergunte “o que ninguém te deixa dizer em voz alta?”.</textarea>
+  <div class="thumbs"><a href="imagens/frase-07.png" target="_blank" title="frase-07.png"><img src="imagens/frase-07.png" alt="frase-07.png"></a></div>
+</section>
+<section class="dia" id="dia14">
+  <div class="top">
+    <span class="n">Dia 14</span>
+    <span class="chip">hoje</span>
+    <span class="quando">30/09/2026 (qua) · publicar às 19h · Feed — frase</span>
+    <h2>Frase do dia — “mas ele é minha vida”</h2>
+  </div>
+  <div class="btns">
+    <button onclick="copiar(this,'t14')">Copiar mensagem do dia</button>
+    <a class="wa" href="https://wa.me/5579998169562?text=%2ADIA%2014%20%E2%80%94%2030%2F09%2F2026%20%E2%80%94%2019h%2A%0A%0A%2AFrase%20do%20dia%20%E2%80%94%20%E2%80%9Cmas%20ele%20%C3%A9%20minha%20vida%E2%80%9D%2A%0A%2AFormato%3A%2A%20Feed%20%E2%80%94%20frase%0A%0A%2AImagens%3A%2A%20frase-08.png%0A%0A%2ALegenda%20%2F%20roteiro%3A%2A%0A%E2%80%9CA%20frase%20que%20mais%20ou%C3%A7o%3A%20%E2%80%98mas%20ele%20%C3%A9%20minha%20vida%E2%80%99.%20E%20voc%C3%AA%2C%20quem%20%C3%A9%3F%E2%80%9D%0A%0AEssa%20resposta%20costuma%20vir%20em%20branco.%20E%20o%20branco%20assusta.%0A%0AN%C3%A3o%20porque%20ela%20deixou%20de%20ser%20algu%C3%A9m%20%E2%80%94%20mas%20porque%20ningu%C3%A9m%20perguntou%20isso%20a%20ela%20nos%20%C3%BAltimos%20anos.%0A%0AEsse%20%C3%A9%20um%20dos%20primeiros%20lugares%20onde%20a%20an%C3%A1lise%20come%C3%A7a.%0A%0ASe%20essa%20pergunta%20te%20incomodou%2C%20%C3%A9%20sinal%20de%20que%20vale%20conversar.%20Link%20do%20perfil%20%F0%9F%A6%8B%0A%0A%2AHashtags%3A%2A%0A%23maesatipicasbrasil%20%23maequeescuta%20%23escutaanalitica%20%23saudemental%20%23exaustaoemocional%20%23maedefilhoatipico%20%23neurodiversidade%20%23autismo%20%23tdah%20%23psicanalise%20%23atendimentoonline%20%23psicanalista%0A%0A%2AStories%20de%20hoje%3A%2A%20Stories%3A%20mesma%20pergunta%20na%20caixinha%20%E2%80%94%20%E2%80%9CE%20voc%C3%AA%2C%20quem%20%C3%A9%3F%E2%80%9D." target="_blank">Abrir WhatsApp com o texto</a>
+    <a class="ver" href="imagens/frase-08.png" target="_blank">Ver primeira imagem</a>
+  </div>
+  <textarea id="t14" spellcheck="false">*DIA 14 — 30/09/2026 — 19h*
+
+*Frase do dia — “mas ele é minha vida”*
+*Formato:* Feed — frase
+
+*Imagens:* frase-08.png
+
+*Legenda / roteiro:*
+“A frase que mais ouço: ‘mas ele é minha vida’. E você, quem é?”
+
+Essa resposta costuma vir em branco. E o branco assusta.
+
+Não porque ela deixou de ser alguém — mas porque ninguém perguntou isso a ela nos últimos anos.
+
+Esse é um dos primeiros lugares onde a análise começa.
+
+Se essa pergunta te incomodou, é sinal de que vale conversar. Link do perfil 🦋
+
+*Hashtags:*
+#maesatipicasbrasil #maequeescuta #escutaanalitica #saudemental #exaustaoemocional #maedefilhoatipico #neurodiversidade #autismo #tdah #psicanalise #atendimentoonline #psicanalista
+
+*Stories de hoje:* Stories: mesma pergunta na caixinha — “E você, quem é?”.</textarea>
+  <div class="thumbs"><a href="imagens/frase-08.png" target="_blank" title="frase-08.png"><img src="imagens/frase-08.png" alt="frase-08.png"></a></div>
+</section>
+<section class="dia" id="dia15">
+  <div class="top">
+    <span class="n">Dia 15</span>
+    <span class="chip">hoje</span>
+    <span class="quando">01/10/2026 (qui) · publicar às 19h · Feed — frase</span>
+    <h2>Frase do dia — escuta não é conselho</h2>
+  </div>
+  <div class="btns">
+    <button onclick="copiar(this,'t15')">Copiar mensagem do dia</button>
+    <a class="wa" href="https://wa.me/5579998169562?text=%2ADIA%2015%20%E2%80%94%2001%2F10%2F2026%20%E2%80%94%2019h%2A%0A%0A%2AFrase%20do%20dia%20%E2%80%94%20escuta%20n%C3%A3o%20%C3%A9%20conselho%2A%0A%2AFormato%3A%2A%20Feed%20%E2%80%94%20frase%0A%0A%2AImagens%3A%2A%20frase-09.png%0A%0A%2ALegenda%20%2F%20roteiro%3A%2A%0A%E2%80%9CEscuta%20n%C3%A3o%20%C3%A9%20conselho.%20%C3%89%20o%20oposto%20de%20conselho.%E2%80%9D%0A%0AVoc%C3%AA%20provavelmente%20j%C3%A1%20recebeu%20muitos%3A%20dorme%20quando%20ele%20dormir%2C%20sai%20mais%2C%20n%C3%A3o%20pensa%20nisso%2C%20%C3%A9%20s%C3%B3%20uma%20fase.%0A%0AConselho%20fecha%20a%20conversa.%20Escuta%20abre.%0A%0ANa%20an%C3%A1lise%2C%20o%20assunto%20%C3%A9%20voc%C3%AA%20%E2%80%94%20e%20n%C3%A3o%20o%20que%20voc%C3%AA%20deveria%20estar%20fazendo.%0A%0AQuer%20entender%20como%20funciona%3F%20Me%20chama%20no%20link%20do%20perfil%20%F0%9F%A6%8B%0A%0A%2AHashtags%3A%2A%0A%23maternidadeatipica%20%23maesatipicas%20%23cansacomaterno%20%23culpamaterna%20%23lugarmaterno%20%23escutaanalitica%20%23maesdeautistas%20%23neurodiversidade%20%23sergipe%20%23atendimentoonline%20%23psicanalista%0A%0A%2AStories%20de%20hoje%3A%2A%20Stories%3A%20%E2%80%9CQual%20conselho%20voc%C3%AA%20mais%20ouviu%20e%20n%C3%A3o%20aguentava%20mais%3F%E2%80%9D%20com%20caixinha." target="_blank">Abrir WhatsApp com o texto</a>
+    <a class="ver" href="imagens/frase-09.png" target="_blank">Ver primeira imagem</a>
+  </div>
+  <textarea id="t15" spellcheck="false">*DIA 15 — 01/10/2026 — 19h*
+
+*Frase do dia — escuta não é conselho*
+*Formato:* Feed — frase
+
+*Imagens:* frase-09.png
+
+*Legenda / roteiro:*
+“Escuta não é conselho. É o oposto de conselho.”
+
+Você provavelmente já recebeu muitos: dorme quando ele dormir, sai mais, não pensa nisso, é só uma fase.
+
+Conselho fecha a conversa. Escuta abre.
+
+Na análise, o assunto é você — e não o que você deveria estar fazendo.
+
+Quer entender como funciona? Me chama no link do perfil 🦋
+
+*Hashtags:*
+#maternidadeatipica #maesatipicas #cansacomaterno #culpamaterna #lugarmaterno #escutaanalitica #maesdeautistas #neurodiversidade #sergipe #atendimentoonline #psicanalista
+
+*Stories de hoje:* Stories: “Qual conselho você mais ouviu e não aguentava mais?” com caixinha.</textarea>
+  <div class="thumbs"><a href="imagens/frase-09.png" target="_blank" title="frase-09.png"><img src="imagens/frase-09.png" alt="frase-09.png"></a></div>
+</section>
+<section class="dia" id="dia16">
+  <div class="top">
+    <span class="n">Dia 16</span>
+    <span class="chip">hoje</span>
+    <span class="quando">02/10/2026 (sex) · publicar às 19h · Feed — frase</span>
+    <h2>Frase do dia — a mãe que resolve</h2>
+  </div>
+  <div class="btns">
+    <button onclick="copiar(this,'t16')">Copiar mensagem do dia</button>
+    <a class="wa" href="https://wa.me/5579998169562?text=%2ADIA%2016%20%E2%80%94%2002%2F10%2F2026%20%E2%80%94%2019h%2A%0A%0A%2AFrase%20do%20dia%20%E2%80%94%20a%20m%C3%A3e%20que%20resolve%2A%0A%2AFormato%3A%2A%20Feed%20%E2%80%94%20frase%0A%0A%2AImagens%3A%2A%20frase-10.png%0A%0A%2ALegenda%20%2F%20roteiro%3A%2A%0A%E2%80%9CVoc%C3%AA%20j%C3%A1%20passou%20tempo%20demais%20sendo%20s%C3%B3%20a%20m%C3%A3e%20que%20resolve.%E2%80%9D%0A%0AResolver%20terapia%2C%20escola%2C%20laudo%2C%20rotina%2C%20crise%2C%20futuro.%20Tudo%20pensado%2C%20tudo%20antecipado%2C%20tudo%20organizado%20%E2%80%94%20quase%20sempre%20por%20voc%C3%AA.%0A%0AE%20a%20mulher%20que%20fazia%20tudo%20isso%2C%20o%20que%20ela%20queria%3F%20Essa%20pergunta%20tamb%C3%A9m%20tem%20lugar%20aqui.%0A%0AEspa%C3%A7o%20de%20escuta%20para%20m%C3%A3es%20at%C3%ADpicas%20%C2%B7%20link%20do%20perfil%20%F0%9F%A6%8B%0A%0A%2AHashtags%3A%2A%0A%23maesatipicas%20%23maternidadeatipica%20%23maesdeautistas%20%23maesneurodivergentes%20%23psicanalisedemaes%20%23maternidade%20%23culpamaterna%20%23sergipe%20%23aracaju%20%23atendimentoonline%20%23psicanalista%0A%0A%2AStories%20de%20hoje%3A%2A%20Stories%3A%20%E2%80%9CQuem%20cuida%20de%20voc%C3%AA%3F%E2%80%9D%20com%20caixinha%20de%20respostas." target="_blank">Abrir WhatsApp com o texto</a>
+    <a class="ver" href="imagens/frase-10.png" target="_blank">Ver primeira imagem</a>
+  </div>
+  <textarea id="t16" spellcheck="false">*DIA 16 — 02/10/2026 — 19h*
+
+*Frase do dia — a mãe que resolve*
+*Formato:* Feed — frase
+
+*Imagens:* frase-10.png
+
+*Legenda / roteiro:*
+“Você já passou tempo demais sendo só a mãe que resolve.”
+
+Resolver terapia, escola, laudo, rotina, crise, futuro. Tudo pensado, tudo antecipado, tudo organizado — quase sempre por você.
+
+E a mulher que fazia tudo isso, o que ela queria? Essa pergunta também tem lugar aqui.
+
+Espaço de escuta para mães atípicas · link do perfil 🦋
+
+*Hashtags:*
+#maesatipicas #maternidadeatipica #maesdeautistas #maesneurodivergentes #psicanalisedemaes #maternidade #culpamaterna #sergipe #aracaju #atendimentoonline #psicanalista
+
+*Stories de hoje:* Stories: “Quem cuida de você?” com caixinha de respostas.</textarea>
+  <div class="thumbs"><a href="imagens/frase-10.png" target="_blank" title="frase-10.png"><img src="imagens/frase-10.png" alt="frase-10.png"></a></div>
+</section>
+<section class="dia" id="dia17">
+  <div class="top">
+    <span class="n">Dia 17</span>
+    <span class="chip">hoje</span>
+    <span class="quando">03/10/2026 (sáb) · publicar às 19h · Feed — frase</span>
+    <h2>Frase do dia — nem tudo se resolve com mais esforço</h2>
+  </div>
+  <div class="btns">
+    <button onclick="copiar(this,'t17')">Copiar mensagem do dia</button>
+    <a class="wa" href="https://wa.me/5579998169562?text=%2ADIA%2017%20%E2%80%94%2003%2F10%2F2026%20%E2%80%94%2019h%2A%0A%0A%2AFrase%20do%20dia%20%E2%80%94%20nem%20tudo%20se%20resolve%20com%20mais%20esfor%C3%A7o%2A%0A%2AFormato%3A%2A%20Feed%20%E2%80%94%20frase%0A%0A%2AImagens%3A%2A%20frase-11.png%0A%0A%2ALegenda%20%2F%20roteiro%3A%2A%0A%E2%80%9CNem%20tudo%20se%20resolve%20com%20mais%20esfor%C3%A7o.%E2%80%9D%0A%0AA%20maternidade%20at%C3%ADpica%20ensina%20a%20m%C3%A3e%20que%2C%20se%20ainda%20n%C3%A3o%20deu%20certo%2C%20%C3%A9%20porque%20ela%20n%C3%A3o%20se%20esfor%C3%A7ou%20o%20suficiente.%0A%0AN%C3%A3o%20%C3%A9%20isso.%20Existe%20um%20limite%2C%20e%20ele%20%C3%A9%20humano.%0A%0AReconhecer%20esse%20limite%20n%C3%A3o%20%C3%A9%20desistir%20do%20seu%20filho%20%E2%80%94%20%C3%A9%20parar%20de%20se%20destruir%20para%20provar%20amor.%0A%0APrimeira%20conversa%20sem%20compromisso%20no%20link%20do%20perfil%20%F0%9F%A6%8B%0A%0A%2AHashtags%3A%2A%0A%23maesatipicasbrasil%20%23maequeescuta%20%23escutaanalitica%20%23saudemental%20%23exaustaoemocional%20%23maedefilhoatipico%20%23neurodiversidade%20%23autismo%20%23tdah%20%23psicanalise%20%23atendimentoonline%20%23psicanalista%0A%0A%2AStories%20de%20hoje%3A%2A%20Stories%3A%20%E2%80%9CO%20que%20voc%C3%AA%20j%C3%A1%20tentou%20fazer%20%E2%80%98s%C3%B3%20com%20mais%20esfor%C3%A7o%E2%80%99%3F%E2%80%9D." target="_blank">Abrir WhatsApp com o texto</a>
+    <a class="ver" href="imagens/frase-11.png" target="_blank">Ver primeira imagem</a>
+  </div>
+  <textarea id="t17" spellcheck="false">*DIA 17 — 03/10/2026 — 19h*
+
+*Frase do dia — nem tudo se resolve com mais esforço*
+*Formato:* Feed — frase
+
+*Imagens:* frase-11.png
+
+*Legenda / roteiro:*
+“Nem tudo se resolve com mais esforço.”
+
+A maternidade atípica ensina a mãe que, se ainda não deu certo, é porque ela não se esforçou o suficiente.
+
+Não é isso. Existe um limite, e ele é humano.
+
+Reconhecer esse limite não é desistir do seu filho — é parar de se destruir para provar amor.
+
+Primeira conversa sem compromisso no link do perfil 🦋
+
+*Hashtags:*
+#maesatipicasbrasil #maequeescuta #escutaanalitica #saudemental #exaustaoemocional #maedefilhoatipico #neurodiversidade #autismo #tdah #psicanalise #atendimentoonline #psicanalista
+
+*Stories de hoje:* Stories: “O que você já tentou fazer ‘só com mais esforço’?”.</textarea>
+  <div class="thumbs"><a href="imagens/frase-11.png" target="_blank" title="frase-11.png"><img src="imagens/frase-11.png" alt="frase-11.png"></a></div>
+</section>
+<section class="dia" id="dia18">
+  <div class="top">
+    <span class="n">Dia 18</span>
+    <span class="chip">hoje</span>
+    <span class="quando">04/10/2026 (dom) · publicar às 19h · Feed — frase</span>
+    <h2>Frase do dia — raiva de mãe</h2>
+  </div>
+  <div class="btns">
+    <button onclick="copiar(this,'t18')">Copiar mensagem do dia</button>
+    <a class="wa" href="https://wa.me/5579998169562?text=%2ADIA%2018%20%E2%80%94%2004%2F10%2F2026%20%E2%80%94%2019h%2A%0A%0A%2AFrase%20do%20dia%20%E2%80%94%20raiva%20de%20m%C3%A3e%2A%0A%2AFormato%3A%2A%20Feed%20%E2%80%94%20frase%0A%0A%2AImagens%3A%2A%20frase-12.png%0A%0A%2ALegenda%20%2F%20roteiro%3A%2A%0A%E2%80%9CRaiva%20de%20m%C3%A3e%20tamb%C3%A9m%20%C3%A9%20amor%20que%20n%C3%A3o%20caberia%20em%20nenhum%20outro%20lugar.%E2%80%9D%0A%0ASentir%20raiva%20n%C3%A3o%20anula%20o%20amor.%20A%20raiva%20aparece%20justamente%20onde%20o%20amor%20encontrou%20um%20limite.%0A%0ASentimentos%20que%20parecem%20proibidos%2C%20quando%20ditos%20em%20voz%20alta%20e%20sem%20julgamento%2C%20perdem%20a%20for%C3%A7a%20de%20virar%20sintoma%20%E2%80%94%20ins%C3%B4nia%2C%20aperto%20no%20peito%2C%20explos%C3%A3o%20no%20fim%20do%20dia.%0A%0A%C3%89%20esse%20lugar%20que%20eu%20ofere%C3%A7o%3A%20escuta%2C%20online%20e%20presencial%20%F0%9F%A6%8B%0A%0A%2AHashtags%3A%2A%0A%23maternidadeatipica%20%23maesatipicas%20%23cansacomaterno%20%23culpamaterna%20%23lugarmaterno%20%23escutaanalitica%20%23maesdeautistas%20%23neurodiversidade%20%23sergipe%20%23atendimentoonline%20%23psicanalista%0A%0A%2AStories%20de%20hoje%3A%2A%20Stories%3A%20%E2%80%9CO%20que%20voc%C3%AA%20sente%20e%20acha%20que%20n%C3%A3o%20pode%20sentir%3F%E2%80%9D%20com%20caixinha." target="_blank">Abrir WhatsApp com o texto</a>
+    <a class="ver" href="imagens/frase-12.png" target="_blank">Ver primeira imagem</a>
+  </div>
+  <textarea id="t18" spellcheck="false">*DIA 18 — 04/10/2026 — 19h*
+
+*Frase do dia — raiva de mãe*
+*Formato:* Feed — frase
+
+*Imagens:* frase-12.png
+
+*Legenda / roteiro:*
+“Raiva de mãe também é amor que não caberia em nenhum outro lugar.”
+
+Sentir raiva não anula o amor. A raiva aparece justamente onde o amor encontrou um limite.
+
+Sentimentos que parecem proibidos, quando ditos em voz alta e sem julgamento, perdem a força de virar sintoma — insônia, aperto no peito, explosão no fim do dia.
+
+É esse lugar que eu ofereço: escuta, online e presencial 🦋
+
+*Hashtags:*
+#maternidadeatipica #maesatipicas #cansacomaterno #culpamaterna #lugarmaterno #escutaanalitica #maesdeautistas #neurodiversidade #sergipe #atendimentoonline #psicanalista
+
+*Stories de hoje:* Stories: “O que você sente e acha que não pode sentir?” com caixinha.</textarea>
+  <div class="thumbs"><a href="imagens/frase-12.png" target="_blank" title="frase-12.png"><img src="imagens/frase-12.png" alt="frase-12.png"></a></div>
+</section>
+<section class="dia" id="dia19">
+  <div class="top">
+    <span class="n">Dia 19</span>
+    <span class="chip">hoje</span>
+    <span class="quando">05/10/2026 (seg) · publicar às 19h · Feed — frase</span>
+    <h2>Frase do dia — o luto da maternidade atípica</h2>
+  </div>
+  <div class="btns">
+    <button onclick="copiar(this,'t19')">Copiar mensagem do dia</button>
+    <a class="wa" href="https://wa.me/5579998169562?text=%2ADIA%2019%20%E2%80%94%2005%2F10%2F2026%20%E2%80%94%2019h%2A%0A%0A%2AFrase%20do%20dia%20%E2%80%94%20o%20luto%20da%20maternidade%20at%C3%ADpica%2A%0A%2AFormato%3A%2A%20Feed%20%E2%80%94%20frase%0A%0A%2AImagens%3A%2A%20frase-13.png%0A%0A%2ALegenda%20%2F%20roteiro%3A%2A%0A%E2%80%9CNingu%C3%A9m%20te%20avisou%20que%20a%20maternidade%20at%C3%ADpica%20traria%20um%20luto%20tamb%C3%A9m.%E2%80%9D%0A%0AO%20luto%20do%20filho%20imaginado%3A%20da%20maternidade%20que%20voc%C3%AA%20sonhou%2C%20das%20festinhas%2C%20das%20conversas%2C%20da%20vers%C3%A3o%20de%20voc%C3%AA%20mesma%20que%20ficou%20pelo%20caminho.%0A%0AEsse%20luto%20n%C3%A3o%20%C3%A9%20fraqueza%20e%20n%C3%A3o%20significa%20que%20voc%C3%AA%20ama%20menos.%20Ele%20s%C3%B3%20precisa%20de%20um%20lugar%20para%20ser%20dito.%0A%0ASe%20ningu%C3%A9m%20nunca%20te%20perguntou%20sobre%20isso%2C%20me%20chama%20no%20link%20do%20perfil%20%F0%9F%A6%8B%0A%0A%2AHashtags%3A%2A%0A%23maesatipicas%20%23maternidadeatipica%20%23maesdeautistas%20%23maesneurodivergentes%20%23psicanalisedemaes%20%23maternidade%20%23culpamaterna%20%23sergipe%20%23aracaju%20%23atendimentoonline%20%23psicanalista%0A%0A%2AStories%20de%20hoje%3A%2A%20Stories%3A%20reposte%20a%20frase%20e%20escreva%20%E2%80%9Cse%20isso%20te%20tocou%2C%20responde%20esse%20story%20que%20eu%20te%20leio%E2%80%9D." target="_blank">Abrir WhatsApp com o texto</a>
+    <a class="ver" href="imagens/frase-13.png" target="_blank">Ver primeira imagem</a>
+  </div>
+  <textarea id="t19" spellcheck="false">*DIA 19 — 05/10/2026 — 19h*
+
+*Frase do dia — o luto da maternidade atípica*
+*Formato:* Feed — frase
+
+*Imagens:* frase-13.png
+
+*Legenda / roteiro:*
+“Ninguém te avisou que a maternidade atípica traria um luto também.”
+
+O luto do filho imaginado: da maternidade que você sonhou, das festinhas, das conversas, da versão de você mesma que ficou pelo caminho.
+
+Esse luto não é fraqueza e não significa que você ama menos. Ele só precisa de um lugar para ser dito.
+
+Se ninguém nunca te perguntou sobre isso, me chama no link do perfil 🦋
+
+*Hashtags:*
+#maesatipicas #maternidadeatipica #maesdeautistas #maesneurodivergentes #psicanalisedemaes #maternidade #culpamaterna #sergipe #aracaju #atendimentoonline #psicanalista
+
+*Stories de hoje:* Stories: reposte a frase e escreva “se isso te tocou, responde esse story que eu te leio”.</textarea>
+  <div class="thumbs"><a href="imagens/frase-13.png" target="_blank" title="frase-13.png"><img src="imagens/frase-13.png" alt="frase-13.png"></a></div>
+</section>
+<section class="dia" id="dia20">
+  <div class="top">
+    <span class="n">Dia 20</span>
+    <span class="chip">hoje</span>
+    <span class="quando">06/10/2026 (ter) · publicar às 19h · Feed — frase</span>
+    <h2>Frase do dia — você não é uma má mãe por estar cansada</h2>
+  </div>
+  <div class="btns">
+    <button onclick="copiar(this,'t20')">Copiar mensagem do dia</button>
+    <a class="wa" href="https://wa.me/5579998169562?text=%2ADIA%2020%20%E2%80%94%2006%2F10%2F2026%20%E2%80%94%2019h%2A%0A%0A%2AFrase%20do%20dia%20%E2%80%94%20voc%C3%AA%20n%C3%A3o%20%C3%A9%20uma%20m%C3%A1%20m%C3%A3e%20por%20estar%20cansada%2A%0A%2AFormato%3A%2A%20Feed%20%E2%80%94%20frase%0A%0A%2AImagens%3A%2A%20frase-14.png%0A%0A%2ALegenda%20%2F%20roteiro%3A%2A%0A%E2%80%9CVoc%C3%AA%20n%C3%A3o%20%C3%A9%20uma%20m%C3%A1%20m%C3%A3e%20por%20estar%20cansada.%E2%80%9D%0A%0ACansa%C3%A7o%20n%C3%A3o%20%C3%A9%20medida%20de%20amor.%20%C3%89%20medida%20de%20carga.%0A%0ASe%20voc%C3%AA%20est%C3%A1%20exausta%2C%20o%20problema%20provavelmente%20n%C3%A3o%20%C3%A9%20voc%C3%AA%20%E2%80%94%20%C3%A9%20o%20quanto%20voc%C3%AA%20vem%20carregando%20praticamente%20sozinha.%0A%0AVamos%20falar%20sobre%20essa%20carga%3F%20Primeira%20conversa%20sem%20compromisso%2C%20link%20do%20perfil%20%F0%9F%A6%8B%0A%0A%2AHashtags%3A%2A%0A%23maesatipicasbrasil%20%23maequeescuta%20%23escutaanalitica%20%23saudemental%20%23exaustaoemocional%20%23maedefilhoatipico%20%23neurodiversidade%20%23autismo%20%23tdah%20%23psicanalise%20%23atendimentoonline%20%23psicanalista%0A%0A%2AStories%20de%20hoje%3A%2A%20Stories%3A%20enquete%20%E2%80%9CComo%20voc%C3%AA%20est%C3%A1%20hoje%3F%E2%80%9D%20EXAUSTA%20%2F%20RESISTINDO%20%2F%20MELHORANDO." target="_blank">Abrir WhatsApp com o texto</a>
+    <a class="ver" href="imagens/frase-14.png" target="_blank">Ver primeira imagem</a>
+  </div>
+  <textarea id="t20" spellcheck="false">*DIA 20 — 06/10/2026 — 19h*
+
+*Frase do dia — você não é uma má mãe por estar cansada*
+*Formato:* Feed — frase
+
+*Imagens:* frase-14.png
+
+*Legenda / roteiro:*
+“Você não é uma má mãe por estar cansada.”
+
+Cansaço não é medida de amor. É medida de carga.
+
+Se você está exausta, o problema provavelmente não é você — é o quanto você vem carregando praticamente sozinha.
+
+Vamos falar sobre essa carga? Primeira conversa sem compromisso, link do perfil 🦋
+
+*Hashtags:*
+#maesatipicasbrasil #maequeescuta #escutaanalitica #saudemental #exaustaoemocional #maedefilhoatipico #neurodiversidade #autismo #tdah #psicanalise #atendimentoonline #psicanalista
+
+*Stories de hoje:* Stories: enquete “Como você está hoje?” EXAUSTA / RESISTINDO / MELHORANDO.</textarea>
+  <div class="thumbs"><a href="imagens/frase-14.png" target="_blank" title="frase-14.png"><img src="imagens/frase-14.png" alt="frase-14.png"></a></div>
+</section>
+<section class="dia" id="dia21">
+  <div class="top">
+    <span class="n">Dia 21</span>
+    <span class="chip">hoje</span>
+    <span class="quando">07/10/2026 (qua) · publicar às 19h · Feed — frase</span>
+    <h2>Frase do dia — a mãe que precisa ser escutada (fechamento + oferta)</h2>
+  </div>
+  <div class="btns">
+    <button onclick="copiar(this,'t21')">Copiar mensagem do dia</button>
+    <a class="wa" href="https://wa.me/5579998169562?text=%2ADIA%2021%20%E2%80%94%2007%2F10%2F2026%20%E2%80%94%2019h%2A%0A%0A%2AFrase%20do%20dia%20%E2%80%94%20a%20m%C3%A3e%20que%20precisa%20ser%20escutada%20%28fechamento%20%2B%20oferta%29%2A%0A%2AFormato%3A%2A%20Feed%20%E2%80%94%20frase%0A%0A%2AImagens%3A%2A%20frase-15.png%0A%0A%2ALegenda%20%2F%20roteiro%3A%2A%0A%E2%80%9CA%20maternidade%20at%C3%ADpica%20n%C3%A3o%20vem%20com%20manual%20%E2%80%94%20mas%20vem%20com%20uma%20m%C3%A3e%20que%20precisa%20ser%20escutada.%E2%80%9D%0A%0A%C3%89%20essa%20m%C3%A3e%20que%20eu%20atendo%3A%20escuta%20individual%20para%20m%C3%A3es%20at%C3%ADpicas%2C%20online%20e%20presencial%2C%20sess%C3%B5es%20de%2050%20minutos%2C%20sigilo%20absoluto.%0A%0AN%C3%A3o%20%C3%A9%20terapia%20do%20seu%20filho.%20%C3%89%20o%20seu%20espa%C3%A7o%20%E2%80%94%20para%20falar%20do%20cansa%C3%A7o%2C%20da%20culpa%2C%20do%20luto%2C%20dos%20limites%20e%20de%20quem%20voc%C3%AA%20%C3%A9%20al%C3%A9m%20do%20cuidado.%0A%0AA%20primeira%20conversa%20%C3%A9%20sem%20compromisso.%20Me%20manda%20ESCUTA%20no%20direct%20ou%20no%20WhatsApp%20do%20perfil%20%F0%9F%A6%8B%0A%0A%2AHashtags%3A%2A%0A%23maternidadeatipica%20%23maesatipicas%20%23cansacomaterno%20%23culpamaterna%20%23lugarmaterno%20%23escutaanalitica%20%23maesdeautistas%20%23neurodiversidade%20%23sergipe%20%23atendimentoonline%20%23psicanalista%0A%0A%2AStories%20de%20hoje%3A%2A%20Stories%3A%20reposte%20a%20tela%201%20do%20post%20de%20oferta%20%2B%20sticker%20de%20link.%20Depois%20recomece%20o%20ciclo%20de%2021%20dias." target="_blank">Abrir WhatsApp com o texto</a>
+    <a class="ver" href="imagens/frase-15.png" target="_blank">Ver primeira imagem</a>
+  </div>
+  <textarea id="t21" spellcheck="false">*DIA 21 — 07/10/2026 — 19h*
+
+*Frase do dia — a mãe que precisa ser escutada (fechamento + oferta)*
+*Formato:* Feed — frase
+
+*Imagens:* frase-15.png
+
+*Legenda / roteiro:*
+“A maternidade atípica não vem com manual — mas vem com uma mãe que precisa ser escutada.”
+
+É essa mãe que eu atendo: escuta individual para mães atípicas, online e presencial, sessões de 50 minutos, sigilo absoluto.
+
+Não é terapia do seu filho. É o seu espaço — para falar do cansaço, da culpa, do luto, dos limites e de quem você é além do cuidado.
+
+A primeira conversa é sem compromisso. Me manda ESCUTA no direct ou no WhatsApp do perfil 🦋
+
+*Hashtags:*
+#maternidadeatipica #maesatipicas #cansacomaterno #culpamaterna #lugarmaterno #escutaanalitica #maesdeautistas #neurodiversidade #sergipe #atendimentoonline #psicanalista
+
+*Stories de hoje:* Stories: reposte a tela 1 do post de oferta + sticker de link. Depois recomece o ciclo de 21 dias.</textarea>
+  <div class="thumbs"><a href="imagens/frase-15.png" target="_blank" title="frase-15.png"><img src="imagens/frase-15.png" alt="frase-15.png"></a></div>
+</section>
+<script>
+function copiar(btn, id){
+  const ta = document.getElementById(id);
+  ta.focus(); ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch(e) {}
+  if(!ok && navigator.clipboard){ navigator.clipboard.writeText(ta.value).then(()=>{},()=>{}); ok = true; }
+  ta.setSelectionRange(0,0);
+  const span = document.createElement('span');
+  span.className = 'ok'; span.textContent = ok ? 'copiado ✓' : 'selecione e use Ctrl+C';
+  const antigo = btn.parentNode.querySelector('.ok');
+  if(antigo) antigo.remove();
+  btn.parentNode.appendChild(span);
+  setTimeout(()=>span.remove(), 2500);
+}
+
+const INICIO = new Date(2026, 8, 17);
+const CICLO = 21;
+
+function diaDeHoje(){
+  const h = new Date(); h.setHours(0,0,0,0);
+  const dif = Math.round((h - INICIO) / 86400000);
+  if (dif < 0) return null;
+  return dif % CICLO + 1;
+}
+
+function irPara(id){
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function marcaHoje(){
+  const n = diaDeHoje();
+  const txt = document.getElementById('txtHoje');
+  const botao = document.getElementById('ir');
+  if (n === null){
+    txt.textContent = 'O ciclo ainda não começou. O Dia 1 está marcado para ' +
+                      INICIO.toLocaleDateString('pt-BR') + '.';
+    botao.disabled = true; botao.style.opacity = '.45'; botao.style.cursor = 'default';
+    botao.onclick = null;
+    return;
+  }
+  const card = document.getElementById('dia' + n);
+  card.classList.add('hoje');
+  txt.textContent = 'Hoje é o Dia ' + n + ' do ciclo — ' +
+                    card.querySelector('.quando').textContent.split(' · ')[0] + '.';
+  botao.onclick = function(){ irPara('dia' + n); };
+  document.getElementById('sel').onchange = function(){ irPara(this.value); this.value = ''; };
+}
+marcaHoje();
+</script>
+</body></html>

@@ -1,0 +1,101 @@
+=========================================================
+COMECE POR AQUI — Kit Instagram | Diana Santos de Melo
+Psicanálise de mães atípicas
+Instagram: @_dianasilvas (Maternidade · Autocuidado · Rotina)
+WhatsApp: (79) 9 9816-9562 | https://wa.me/5579998169562
+=========================================================
+
+Nesta pasta estão:
+
+  Agenda-Diaria.html   <-- ABRA ESTE PRIMEIRO (duplo clique)
+  Agenda-Diaria.md         agenda completa dos 21 dias em texto
+  galeria.html             todas as 40 artes com o nome do arquivo
+  imagens\                 as 40 artes prontas + 6 prévias
+  foto-perfil.jpg          sua foto (a que está no site — troque aqui)
+  Kit-...-Atipicas.md      o kit de estratégia (bio, legendas, DMs, ética)
+  Posts-Prontos-...txt     todos os textos para copiar e colar
+  gerar_imagens.py         regera as artes (se mudar uma frase)
+  gerar_agenda.py          regera a agenda (se mudar uma legenda)
+  site\                    O SITE PUBLICADO (é ele que está na Vercel)
+  preparar_site.py         remonta a pasta site\ e publica de novo
+
+
+SEU SITE ESTÁ NO AR (hospedado na Vercel)
+
+  Página pública (manda este link para as clientes, põe na bio):
+      https://dianasilvas.vercel.app
+      (o endereço antigo, dianacard.vercel.app, agora redireciona
+       automaticamente para este — nada que você já divulgou quebra)
+
+  Sua área de trabalho (NÃO divulgue — é só sua, fora do Google):
+      https://dianasilvas.vercel.app/trabalho
+        - /agenda    agenda dos 21 dias, com botão de WhatsApp
+        - /galeria   as 40 artes
+        - /kit.md    o kit completo em texto
+        - /posts.txt os textos para publicar
+
+  A agenda e a galeria estão marcadas como "noindex": aparecem no link,
+  mas não são encontradas no Google. Guarde o /trabalho nos favoritos
+  do celular — é por ele que você trabalha longe do computador.
+
+  O site usa a MESMA identidade do seu perfil @_dianasilvas: as cores do
+  seu feed (rosa-chá, lilás, creme e ameixa), a mesma frase de abertura,
+  as suas frases do Instagram e o Método AME+. Quem vem do perfil não
+  sente que caiu em outro lugar. (Detalhes: kit, seção 0-E.)
+
+  A SUA FOTO entrou na página: redonda no topo (ao lado do seu nome), em
+  tamanho maior na seção "Sobre mim" e na imagem que aparece quando alguém
+  compartilha o link no WhatsApp. Ela foi baixada do seu perfil — o
+  Instagram só libera 150×150 para quem não está logado, então o arquivo
+  foi ampliado para 320×320. Se você tiver a foto original do celular,
+  salve como foto-perfil.jpg nesta pasta e rode "python preparar_site.py":
+  a qualidade sobe.
+
+  Para publicar uma alteração no site depois de rodar os scripts:
+      cd "site"
+      npx vercel deploy --prod --yes
+
+
+COMO USAR TODOS OS DIAS (3 cliques)
+
+  1. Abra Agenda-Diaria.html no navegador (funciona no celular).
+     A página marca sozinha qual é o dia de hoje.
+  2. Clique em "Copiar mensagem do dia".
+  3. Clique em "Abrir WhatsApp com o texto":
+       - escolha "Mensagem para você mesma" para guardar o plano do dia;
+       - ou envie para uma cliente que te procurou.
+     Depois anexe a imagem indicada (está na pasta imagens\) e poste.
+
+  Ao longo do dia, poste também os stories sugeridos no texto.
+
+Os 21 dias começam em 17/09/2026 e vão até 07/10/2026. Depois disso,
+volte ao Dia 1: a repetição é o que consolida a sua imagem.
+
+
+FALTA VOCÊ DECIDIR (3 itens)
+
+  1. Cidade: nas hashtags está "#sergipe #aracaju". Se a sua cidade for
+     outra, troque em gerar_agenda.py (bloco HASHTAGS) e rode:
+         python gerar_agenda.py
+  2. Valor da sessão: está em aberto no kit. Quando decidir, escreva o
+     valor na legenda do post de oferta (Dia 6) e na bio do perfil.
+  3. Método AME+: no site, o "+" está explicado como "você entrando na
+     conta" (o que você quer, sente e precisa). Isso é uma leitura minha
+     da sua bio — se no seu método o "+" significa outra coisa, me diga
+     e eu reescrevo a seção.
+
+
+IMPORTANTE (protege você)
+
+  - Você é PSICANALISTA. Nunca escreva "Psicóloga", "CRP",
+    "psicoterapia" ou "tratamento psicológico".
+  - Nunca prometa cura, prazo ou resultado. Você escuta a MÃE;
+    quem cuida do desenvolvimento do filho é outra equipe.
+  - Nunca publique nome, foto ou história de paciente sem autorização
+    por escrito.
+  - Nada de disparo em massa no Direct: conteúdo -> interação ->
+    conversa -> atendimento.
+
+  Eu não tenho acesso à sua conta do Instagram nem do WhatsApp, então não
+  publico nem envio mensagens por você: eu preparo o conteúdo e deixo o
+  botão pronto. Publicar é você quem faz (menos de 1 minuto por dia).

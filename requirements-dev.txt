@@ -1,0 +1,11 @@
+# Dependências de desenvolvimento — não são necessárias para gerar o material,
+# apenas para verificar. Quem só quer publicar o conteúdo do dia precisa apenas
+# de requirements.txt.
+-r requirements.txt
+
+pytest>=8,<10
+ruff>=0.6
+# Usada pelos testes de metadados, que leem `CITATION.cff` e `pyproject.toml` como
+# documentos e comparam o que declaram. Um CFF malformado é aceito em silêncio
+# pelo GitHub e pela maioria dos indexadores: ninguém avisa, e a citação some.
+PyYAML>=6,<7
