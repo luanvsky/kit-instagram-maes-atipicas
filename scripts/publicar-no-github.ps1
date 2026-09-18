@@ -1,4 +1,4 @@
-# =============================================================================
+﻿# =============================================================================
 # scripts\publicar-no-github.ps1 — publica este projeto no GitHub, uma vez
 # =============================================================================
 # Por que este script existe em vez de um passo a passo
@@ -192,7 +192,7 @@ Passo "Titular: $Titular"
 Titulo '5/7  Marcadores'
 
 $substituicoes = @(
-    @{ Marcador = 'luanvsky'; Valor = $usuario; Onde = 'todos' },
+    @{ Marcador = 'SEU-USUARIO'; Valor = $usuario; Onde = 'todos' },
     @{ Marcador = 'TITULAR-DO-REPOSITORIO'; Valor = $Titular; Onde = 'CITATION.cff' },
     @{ Marcador = 'SUBSTITUIR'; Valor = $usuario; Onde = 'CITATION.cff' },
     @{ Marcador = '<TITULAR DO REPOSITÓRIO>'; Valor = $Titular; Onde = 'LICENSE-CODE' }
@@ -200,8 +200,15 @@ $substituicoes = @(
 
 # Só arquivos de texto sob a cobertura do manifesto. `manifest/` fica de fora
 # porque é regenerado logo abaixo; `.git` fica de fora por obviedade.
+#
+# O próprio script fica de fora pelo mesmo motivo que a tabela de marcadores
+# existe: ele é a *declaração* do que se substitui. Sem esta exclusão, a primeira
+# execução troca `SEU-USUARIO` pelo handle dentro da própria tabela e, a partir
+# dali, o script substitui o handle em vez do marcador.
+$proprio = (Resolve-Path -LiteralPath $PSCommandPath).Path
 $alvos = Get-ChildItem -LiteralPath $raiz -Recurse -File |
     Where-Object {
+        $_.FullName -ne $proprio -and
         $_.FullName -notmatch '[\\/](\.git|manifest|__pycache__|\.pytest_cache|\.ruff_cache|\.vercel)[\\/]' -and
         $_.Extension -notin @('.png', '.jpg', '.jpeg', '.ico', '.woff', '.woff2', '.ttf')
     }
@@ -221,8 +228,14 @@ foreach ($item in $substituicoes) {
             $encontrados += $arquivo
             if (-not $Simular) {
                 $novo = $texto.Replace($item.Marcador, $item.Valor)
-                # newline explicito: o repositorio exige LF em disco, ver portao 0.
-                [System.IO.File]::WriteAllText($arquivo.FullName, $novo, (New-Object System.Text.UTF8Encoding($false)))
+                # O BOM e decidido pelos bytes originais do arquivo. Um
+                # `UTF8Encoding($false)` fixo aqui apagava o `EF BB BF` de todo
+                # arquivo que contivesse um marcador — foi o que aconteceu com o
+                # proprio `publicar-no-github.ps1` na primeira publicacao, que
+                # deixou de rodar no Windows PowerShell 5.1. Ver docs/adr/0008.
+                $original = [System.IO.File]::ReadAllBytes($arquivo.FullName)
+                $tinhaBom = ($original.Length -ge 3 -and $original[0] -eq 0xEF -and $original[1] -eq 0xBB -and $original[2] -eq 0xBF)
+                [System.IO.File]::WriteAllText($arquivo.FullName, $novo, (New-Object System.Text.UTF8Encoding($tinhaBom)))
             }
         }
     }
@@ -375,10 +388,10 @@ Write-Host '   2. Settings > Security: habilite dependabot alerts e secret scann
 Write-Host '   3. Confirme que "Require review from Code Owners" esta ligado —'
 Write-Host '      o CODEOWNERS ja foi preenchido com o seu handle por este script.'
 Write-Host ''
-Write-Host '  Divida tecnica que continua aberta apos a publicacao:'
-Write-Host '   D-02  o copyright do codigo agora esta preenchido, mas docs/roadmap.md'
-Write-Host '         e docs/adr/0006 ainda descrevem D-02 como pendente. Atualize os'
-Write-Host '         dois no proximo commit de documentacao.'
+Write-Host '  D-02 (titular do copyright) fica resolvida por este script, que preenche'
+Write-Host '  LICENSE-CODE e CITATION.cff antes de commitar. Ele nao reescreve a'
+Write-Host '  propria tabela de marcadores; se o titular mudar depois, docs/roadmap.md'
+Write-Host '  e docs/adr/0006 registram o nome que ficou.'
 Write-Host ''
 Write-Host '  Antes de tornar o repositorio publico, revise manifest/inventario-pii.json:'
 Write-Host '  ele lista o nome e o telefone profissional que o material publica.'

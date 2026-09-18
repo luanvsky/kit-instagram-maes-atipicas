@@ -79,12 +79,12 @@ fixo em [`docs/reprodutibilidade.md`](./docs/reprodutibilidade.md).
   — a codificação de arquivo como decisão explícita: UTF-8 sem BOM em todo o
   texto, com exceção de `.ps1`, onde o BOM é o que faz o Windows PowerShell 5.1
   honrar o que está escrito.
-- `tests/test_metadados.py` — 19 testes de coerência entre o que a documentação
+- `tests/test_metadados.py` — 20 testes de coerência entre o que a documentação
   **declara** e o que os scripts, o `Makefile` e a CI **fazem**. Cobre a
   propriedade que o projeto mais arriscava perder: os quatro portões existirem nos
   três caminhos de execução.
 - `tests/` — 5 módulos de teste e 1 `conftest.py` com 9 fixtures compartilhadas,
-  134 testes coletados.
+  135 testes coletados.
 - `.gitattributes` — normalização de fim de linha, classificação binária de PNG
   (evita que o Git tente fazer diff ou conversão de texto) e marcação de artefato
   gerado.
@@ -156,6 +156,23 @@ fixo em [`docs/reprodutibilidade.md`](./docs/reprodutibilidade.md).
   e ela foi atualizada em todos os arquivos que a citam. Nos ADRs e nas seções de
   release já fechadas a contagem permanece a da data: um registro de decisão
   descreve o estado em que a decisão foi tomada, não o estado de hoje.
+- **D-02 resolvida (ver [ADR 0006](./docs/adr/0006-licenca-dupla.md)):** o titular
+  do copyright do código agora tem nome. [`LICENSE-CODE`](./LICENSE-CODE) traz
+  `Copyright (c) 2026 Victor de Melo`, e [`CITATION.cff`](./CITATION.cff) o declara
+  como autor, com o alias `luanvsky` e o endereço de encaminhamento do GitHub em
+  `contact`. As três listas de autores do `CITATION.cff` foram corrigidas: a
+  entrada anterior estava invertida (`family-names: Victor de Melo` /
+  `given-names: luanvsky`), o que tratava o handle como sobrenome e produzia uma
+  citação com autor inexistente.
+- `docs/roadmap.md`, `docs/adr/0006-licenca-dupla.md` e `README.md`: D-02 passa a
+  constar como resolvida, com a situação histórica preservada; a cadeia de
+  dependências da seção 5 do roadmap começa em D-01, e a tabela de dívidas do
+  `README` lista D-01, D-03 e D-04 em vez de D-01, D-02 e D-03 (as dívidas são
+  quinze, não doze).
+- `docs/adr/0008-codificacao-de-arquivo.md`: registra o **incidente de
+  2026-09-18** — a primeira publicação real apagou o BOM do próprio script de
+  publicação — e as duas regras que saíram dele: quem reescreve um arquivo decide
+  o BOM pelos bytes originais, e a varredura de marcadores não se inclui.
 
 ### Corrigido
 
@@ -216,6 +233,25 @@ fixo em [`docs/reprodutibilidade.md`](./docs/reprodutibilidade.md).
   lugar possível para um erro de codificação, porque é justamente a saída que
   atesta a ausência de dado pessoal. Passou a usar `sys.executable` com
   `PYTHONIOENCODING=utf-8`.
+- **A substituição de marcadores apagava o BOM e reescrevia a própria tabela.**
+  `scripts/publicar-no-github.ps1` gravava todo arquivo com `UTF8Encoding($false)`
+  e, como ele mesmo continha um marcador de publicação, reescreveu a si próprio
+  sem BOM — o defeito do [ADR 0008](./docs/adr/0008-codificacao-de-arquivo.md),
+  agora auto-infligido, e o portão 7 reprovou no primeiro commit publicado. Na
+  mesma execução, a substituição trocou o marcador de usuário pelo handle dentro
+  da própria tabela de marcadores; a partir dali o script passaria a substituir o
+  handle e a deixar o marcador nos arquivos que ainda o continham. A etapa passou
+  a decidir o BOM pelos bytes originais do arquivo e a excluir o próprio script da
+  varredura (`$PSCommandPath`), com
+  `test_a_substituicao_de_marcadores_nao_corrompe_o_proprio_script` fixando as
+  duas invariantes. O defeito só era visível **depois** da primeira execução real:
+  um clone novo, sem marcador substituído, não o reproduz.
+- `tests/test_metadados.py` classificava o handle do GitHub e o nome do titular
+  como *marcadores de publicação*, e não como o resultado da substituição. Com
+  isso, o teste exigia encontrar o handle dentro do script e **aprovava** a tabela
+  de marcadores já substituída — um teste que fixa o valor por acidente mascara a
+  falha que deveria pegar. `ARQUIVOS_QUE_DESCREVEM_O_MARCADOR` foi removido junto
+  com a última dívida que ele descrevia.
 
 ---
 
@@ -341,7 +377,7 @@ imediato do material:
 
 | # | Dívida |
 |---|---|
-| D-02 | Titular do copyright do código é placeholder em `LICENSE-CODE` e `CITATION.cff` |
+| D-02 | ✅ Resolvida em 2026-09-18 — `LICENSE-CODE` e `CITATION.cff` nomeiam Victor de Melo |
 | D-03 | Telefone e handle duplicados em 3 arquivos |
 | D-05 | `docs/`, `scripts/` e `tests/` ficam fora do escopo da varredura de conteúdo |
 | D-10 | Hashtags contêm `#sergipe` e `#aracaju` em vez da cidade de atuação |

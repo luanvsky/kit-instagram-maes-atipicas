@@ -190,7 +190,7 @@ com escopo quando fizer sentido.
 | `conteudo` | Alteração de material editorial (ver abaixo) |
 
 Escopos usados neste repositório: `agenda`, `artes`, `site`, `guardrails`, `pii`,
-`manifesto`, `ciclo`, `ci`, `docs`, `roadmap`.
+`manifesto`, `publicacao`, `ciclo`, `ci`, `docs`, `roadmap`.
 
 ### Exemplos
 

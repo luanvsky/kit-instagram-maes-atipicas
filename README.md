@@ -400,14 +400,14 @@ Análise completa, agenda de pesquisa em cinco perguntas e limites declarados em
 
 ## Dívidas declaradas
 
-De doze itens registrados em [`docs/roadmap.md`](./docs/roadmap.md), os três mais
-relevantes:
+De quinze itens registrados em [`docs/roadmap.md`](./docs/roadmap.md) — um deles,
+D-02, resolvido na publicação inicial —, os três mais relevantes ainda abertos:
 
 | ID | Severidade | Dívida |
 |---|---|---|
 | D-01 | 🔴 Alta | `site/index.html` — a página pública — **não é gerada por script**. É o ativo de maior valor e está fora do pipeline determinístico |
-| D-02 | 🔴 Alta | O titular do copyright em `LICENSE-CODE` e `CITATION.cff` é um marcador |
 | D-03 | 🟠 Média | O telefone aparece em duas grafias; a do metadado schema.org não tem o nono dígito |
+| D-04 | 🟠 Média | A fórmula do ciclo existe em Python e em JavaScript gerado, sem teste que garanta que as duas concordam |
 
 O roadmap também registra os riscos que **não** têm correção agendada e as coisas
 que se decidiu **não** fazer — com o motivo. Uma dívida declarada com critério de

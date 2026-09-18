@@ -29,26 +29,16 @@ import yaml
 # -----------------------------------------------------------------------------
 
 ARQUIVOS_COM_MARCADOR_DESCONHECIDO = {
-    # Arquivos que ainda contêm marcadores de publicação. A lista é fechada de
-    # propósito: qualquer arquivo novo com marcador faz este teste reprovar, o
-    # que força uma decisão explícita sobre ele em vez de deixar um link
-    # quebrado em algum canto do repositório.
+    # Arquivos que contêm marcador no estado de molde, isto é, em um clone antes
+    # da publicação. A lista é fechada de propósito: qualquer arquivo novo com
+    # marcador faz este teste reprovar, o que força uma decisão explícita sobre
+    # ele em vez de deixar um link quebrado em algum canto do repositório.
     "CHANGELOG.md",
     "CITATION.cff",
     "LICENSE-CODE",
     ".github/CODEOWNERS",
     ".github/dependabot.yml",
     ".github/ISSUE_TEMPLATE/config.yml",
-}
-
-ARQUIVOS_QUE_DESCREVEM_O_MARCADOR = {
-    # Estes dois não contêm marcador para ser substituído: eles *descrevem* a
-    # dívida D-02, que é o marcador de copyright ainda não preenchido. Substituir
-    # o texto aqui deixaria a frase sem sentido. Em troca, ficam acoplados à
-    # dívida: quando o marcador for preenchido, os dois precisam ser reescritos.
-    # `scripts/publicar-no-github.ps1` imprime esse lembrete ao final.
-    "docs/roadmap.md",
-    "docs/adr/0006-licenca-dupla.md",
 }
 
 ARQUIVOS_QUE_DECLARAM_O_MARCADOR = {
@@ -60,7 +50,13 @@ ARQUIVOS_QUE_DECLARAM_O_MARCADOR = {
     "tests/test_metadados.py",
 }
 
-MARCADORES = ("luanvsky", "TITULAR-DO-REPOSITORIO", "<TITULAR DO REPOSITÓRIO>")
+# Os marcadores, isto é, o que precisa *deixar* de existir no repositório
+# publicado. O que a substituição coloca no lugar deles (o handle e o nome do
+# titular) não é marcador, e por isso não entra nesta lista: classificar o
+# resultado como marcador foi o erro que deixou a primeira publicação passar com
+# a tabela do próprio script já substituída. Ver a seção "Marcadores de
+# publicação" no fim deste arquivo.
+MARCADORES = ("SEU-USUARIO", "TITULAR-DO-REPOSITORIO", "<TITULAR DO REPOSITÓRIO>")
 
 # Os portões e onde eles precisam estar declarados. Se um deles existe no
 # repositório mas não é executado pela automação, ele é documentação, não
@@ -253,19 +249,13 @@ def test_marcadores_de_publicacao_estao_dentro_da_lista_conhecida(raiz: Path) ->
         for relativo, texto in _todos_os_textos(raiz).items()
         if any(marcador in texto for marcador in MARCADORES)
     }
-    inesperados = (
-        com_marcador
-        - ARQUIVOS_COM_MARCADOR_DESCONHECIDO
-        - ARQUIVOS_QUE_DESCREVEM_O_MARCADOR
-        - ARQUIVOS_QUE_DECLARAM_O_MARCADOR
-    )
+    inesperados = com_marcador - ARQUIVOS_COM_MARCADOR_DESCONHECIDO - ARQUIVOS_QUE_DECLARAM_O_MARCADOR
     assert not inesperados, (
         "estes arquivos passaram a conter marcador de publicação e não estão "
         f"declarados no teste: {sorted(inesperados)}"
     )
     listas = (
         ARQUIVOS_COM_MARCADOR_DESCONHECIDO,
-        ARQUIVOS_QUE_DESCREVEM_O_MARCADOR,
         ARQUIVOS_QUE_DECLARAM_O_MARCADOR,
     )
     assert sum(len(lista) for lista in listas) == len(set().union(*listas)), (
@@ -287,6 +277,51 @@ def test_o_script_de_publicacao_cobre_todos_os_marcadores(raiz: Path) -> None:
     script = _ler(raiz, "scripts/publicar-no-github.ps1")
     ausentes = [marcador for marcador in MARCADORES if f"'{marcador}'" not in script]
     assert not ausentes, f"publicar-no-github.ps1 não substitui: {ausentes}"
+
+
+def test_a_substituicao_de_marcadores_nao_corrompe_o_proprio_script(raiz: Path) -> None:
+    """A etapa que substitui marcadores não pode destruir o script que a executa.
+
+    Duas invariantes foram quebradas na primeira publicação real, e nenhuma das
+    duas aparecia antes dela:
+
+    1. a substituição gravava todo arquivo com `UTF8Encoding($false)`, isto é,
+       sem BOM, e apagava o próprio BOM ao substituir o marcador que o script
+       continha — o script deixou de rodar no Windows PowerShell 5.1
+       (ver `docs/adr/0008-codificacao-de-arquivo.md`);
+    2. a substituição trocava `SEU-USUARIO` pelo handle dentro da própria tabela
+       de marcadores; a partir dali o script substituía o handle, e o marcador
+       ficava para trás nos arquivos que ainda o continham.
+
+    Este teste lê o texto do script em vez de executá-lo: é a única forma de
+    conferir a lógica de publicação sem montar um molde e sem tocar na rede.
+    """
+    script = _ler(raiz, "scripts/publicar-no-github.ps1")
+    inicio = script.index("$substituicoes = @(")
+    # O recorte termina no início da linha que chama `normalizar_eol.py`, e não no
+    # meio dela: a etapa é um conjunto de linhas inteiras.
+    fim = script.rindex("\n", inicio, script.index("normalizar_eol.py", inicio))
+    # As invariantes são sobre o que o código faz, e não sobre o que o comentário
+    # acima dele diz: o comentário que explica o defeito antigo contém o texto do
+    # defeito, e faria este teste reprovar por citar o próprio erro.
+    etapa = "\n".join(
+        linha for linha in script[inicio:fim].splitlines() if not linha.lstrip().startswith("#")
+    )
+    assert "WriteAllText" in etapa, (
+        "a etapa de substituição mudou de forma e este teste perdeu o alvo: "
+        "revise as invariantes abaixo contra o novo código"
+    )
+    assert "UTF8Encoding($false)" not in etapa, (
+        "a substituição grava sem BOM: ela apaga o BOM dos .ps1, que é a forma "
+        "canônica desses arquivos no repositório"
+    )
+    assert "$tinhaBom" in etapa and "ReadAllBytes" in etapa, (
+        "a substituição precisa decidir o BOM pelos bytes originais do arquivo"
+    )
+    assert "$PSCommandPath" in etapa, (
+        "a substituição precisa excluir o próprio script; sem isso a primeira "
+        "execução reescreve a tabela de marcadores e a publicação fica pela metade"
+    )
 
 
 def test_o_script_de_publicacao_nao_cria_repositorio_publico_por_padrao(raiz: Path) -> None:

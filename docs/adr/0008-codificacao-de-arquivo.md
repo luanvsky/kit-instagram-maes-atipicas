@@ -125,6 +125,47 @@ codificação declarada.**
   que o defeito aparece, com o nome do arquivo e a razão, em vez de deixar para a
   próxima tentativa de publicação.
 
+## Incidente observado em 2026-09-18
+
+A primeira publicação real do repositório exercitou este ADR de fora para dentro,
+e ele reprovou. `scripts/publicar-no-github.ps1` substitui marcadores de
+publicação em todo arquivo de texto e, ao fazer isso, gravava cada arquivo com
+`UTF8Encoding($false)` — sem BOM. Como o próprio script continha um marcador, ele
+reescreveu a si mesmo **e apagou o próprio BOM**, isto é, o estado descrito na
+seção "Contexto" acima, o mesmo que impede o Windows PowerShell 5.1 de rodá-lo. O
+efeito é silencioso no Linux e no `pwsh`, e visível no portão 7 uma execução
+depois: a publicação terminou com sucesso e deixou o repositório vermelho.
+
+Quem acusou foi o teste da garantia, não a inspeção humana — o ponto 3 da decisão
+se paga exatamente aqui.
+
+Duas regras saíram do incidente:
+
+1. **Quem reescreve um arquivo decide o BOM pelos bytes originais, não por uma
+   constante.** A etapa de substituição lê os três primeiros bytes, verifica se
+   são `EF BB BF` e grava com a mesma decisão. Vale para qualquer ferramenta
+   futura que edite arquivo em massa: a normalização de fim de linha já fazia
+   isso, e era o único passo do fluxo que fazia.
+2. **A varredura de marcadores não se inclui.** O script é a *declaração* do que
+   se substitui; ele fica de fora por `$PSCommandPath`, e a tabela de marcadores
+   fica intacta depois da execução. Sem isso, a primeira execução troca o
+   marcador de usuário pelo handle dentro da própria tabela e, a partir daí,
+   substitui o handle em vez do marcador — apagando do repositório justamente a
+   informação de qual string deveria desaparecer.
+
+O defeito tinha um agravante de teste. `test_marcadores_de_publicacao_estao_dentro_da_lista_conhecida`
+tratava o handle e o nome do titular como *marcadores*, e não como o resultado da
+substituição; com isso, exigia encontrar o handle dentro do script e **aprovava**
+a tabela já corrompida. Um teste que fixa o valor por acidente pode mascarar a
+falha que ele deveria pegar — é o oposto do portão que confere a declaração e não
+o conteúdo.
+
+`tests/test_metadados.py::test_a_substituicao_de_marcadores_nao_corrompe_o_proprio_script`
+lê o texto da etapa de substituição e reprova se qualquer das duas regras for
+desfeita. Ele lê em vez de executar porque o cenário é "a primeira publicação
+real", que não se repete: montá-lo exigiria um molde, um repositório remoto e a
+rede.
+
 ## Alternativas descartadas
 
 1. **Reescrever os `.ps1` sem nenhum caractere não-ASCII.** Funciona, e foi a

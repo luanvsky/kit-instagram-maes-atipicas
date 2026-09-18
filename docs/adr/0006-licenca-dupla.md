@@ -84,9 +84,15 @@ permissividade é uma vantagem aqui, não um risco.
 
 - Dois textos de licença aumentam a fricção de leitura. Mitigado pelo `LICENSE`
   raiz, que é um mapa, e por uma seção do `README`.
-- **A atribuição do código está incompleta**: [`LICENSE-CODE`](../../LICENSE-CODE)
-  usa um marcador `<TITULAR DO REPOSITÓRIO>` que ainda não foi substituído pelo
-  nome real. É uma pendência registrada em [`roadmap.md`](../roadmap.md).
+- **A atribuição do código depende do passo de publicação**: o texto da licença
+  entra no repositório com o titular preenchido, e quem preenche é o parâmetro
+  `-Titular` de
+  [`scripts/publicar-no-github.ps1`](../../scripts/publicar-no-github.ps1). A
+  publicação inicial já gravou `Copyright (c) 2026 Victor de Melo` em
+  [`LICENSE-CODE`](../../LICENSE-CODE) e o mesmo nome em `CITATION.cff`, mas, em
+  um molde ainda não publicado, a licença do código é inválida até esse passo
+  rodar. A dívida D-02, que era esse marcador em aberto, está resolvida em
+  [`roadmap.md`](../roadmap.md).
 - O conteúdo CC BY-NC-ND está no mesmo repositório do código MIT, o que exige
   que quem redistribui o repositório inteiro leia o `LICENSE`. Inevitável, dado
   que as duas categorias se referenciam mutuamente.

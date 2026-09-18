@@ -1,6 +1,6 @@
 {
   "gerado_por": "scripts/gerar_manifesto.py",
-  "gerado_em": "2026-09-18T19:59:19+00:00",
+  "gerado_em": "2026-09-18T20:09:01+00:00",
   "algoritmo": "sha256",
   "cobertura": {
     "imagens": "Artes publicadas (PNG), uma por peça do ciclo de 21 dias.",
@@ -10,8 +10,8 @@
     "politicas": "Políticas de conteúdo e de dados pessoais versionadas como código."
   },
   "total_de_arquivos": 165,
-  "total_de_bytes": 7614054,
-  "hash_raiz": "2dd337cb4b8e8cf949f50204c615da45d5ca309244e35b2a149f0bbd0c953b0d",
+  "total_de_bytes": 7623980,
+  "hash_raiz": "632abec06eeea7b6729eb4831f6e79ac56077193c8224a79278c675f129c3ff5",
   "entradas": [
     {
       "caminho": ".editorconfig",
@@ -80,13 +80,13 @@
     },
     {
       "caminho": "CHANGELOG.md",
-      "sha256": "3e2cd874d69c5e47f4b1ed57d74c9c1eda4db0412fcc80808653cdb16f15e447",
-      "bytes": 21082
+      "sha256": "be1f3178841be6290335639b23173b0a3263fe78bea8d263c58f1fd6fa7c34ed",
+      "bytes": 23809
     },
     {
       "caminho": "CITATION.cff",
-      "sha256": "3d92ea4123a767e0ad47660f317a30d8335c690b5411018641798af087ccb2f0",
-      "bytes": 4747
+      "sha256": "9815df7250405d9ddddd1d4102d90f29ed8e3ebed792bd4fd162f4550afabd45",
+      "bytes": 4768
     },
     {
       "caminho": "CODE_OF_CONDUCT.md",
@@ -100,8 +100,8 @@
     },
     {
       "caminho": "CONTRIBUTING.md",
-      "sha256": "2834dde5d2898178474a6d5db5ab50cca87ee808948103e61e80dc71ebf4663d",
-      "bytes": 14517
+      "sha256": "b44ae06534a6660443796c8cf5676c5adb080d83fe3a60e029c7aeef7261c397",
+      "bytes": 14531
     },
     {
       "caminho": "GOVERNANCE.md",
@@ -140,8 +140,8 @@
     },
     {
       "caminho": "README.md",
-      "sha256": "e8eb5d85f71cd473e31ecdd8707c3032d17eccccbf362f3685f9c232db0cc4b0",
-      "bytes": 21537
+      "sha256": "ac9cebeece75086fa7a727fbbafa82bc5998364e661c7fa37083609af127cee6",
+      "bytes": 21645
     },
     {
       "caminho": "SECURITY.md",
@@ -175,8 +175,8 @@
     },
     {
       "caminho": "docs/adr/0006-licenca-dupla.md",
-      "sha256": "78cda9aa4bbf681b707637b99c76f92174dc22fba1973f21e4bcdcf4dfcb415e",
-      "bytes": 5035
+      "sha256": "b48593e36e4301832e1add165ebc95e57d2ef16a346d9ff12bf08079fb529fe1",
+      "bytes": 5399
     },
     {
       "caminho": "docs/adr/0007-fim-de-linha-canonico.md",
@@ -185,8 +185,8 @@
     },
     {
       "caminho": "docs/adr/0008-codificacao-de-arquivo.md",
-      "sha256": "621a5e234fcb158e7a7e1b8d66cd7495cf60545ecf499ea171e82dc4102a61eb",
-      "bytes": 8664
+      "sha256": "eadfb863f8c6e2e2b1dcc299ccb75059f51d9ad8900d9cd44cf77aef901fc0fa",
+      "bytes": 11134
     },
     {
       "caminho": "docs/arquitetura.md",
@@ -220,8 +220,8 @@
     },
     {
       "caminho": "docs/roadmap.md",
-      "sha256": "8fa58ff78075b497167ebedf3763d65ee9c211c51ca3eb1378a995321d8979d8",
-      "bytes": 18186
+      "sha256": "6a492708c11dcd296d831afbb6c5b040146cb5d34550ef86bb3c345c0a5a33cc",
+      "bytes": 19178
     },
     {
       "caminho": "foto-perfil.jpg",
@@ -525,8 +525,8 @@
     },
     {
       "caminho": "scripts/publicar-no-github.ps1",
-      "sha256": "33e715727c92ed177a270ced4a42747e751455af73dabb625b35c0977f140f39",
-      "bytes": 17206
+      "sha256": "369b4cf8f39b8458a8e0c93119d5184772b3a67e6f78cf4701104dd2c7a20a44",
+      "bytes": 18165
     },
     {
       "caminho": "scripts/verificar-tudo.ps1",
@@ -835,8 +835,8 @@
     },
     {
       "caminho": "tests/test_metadados.py",
-      "sha256": "15572973961daefa9ebd2254605bdb66cd7f3b3898b5e7a7e6b8fe60047fc470",
-      "bytes": 25987
+      "sha256": "b23230dfa8d9cc32ecc65f96a7860814c799c208df51f5793b51174d3d160c78",
+      "bytes": 28258
     }
   ]
 }

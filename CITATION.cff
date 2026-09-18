@@ -25,19 +25,20 @@ abstract: >-
   desconhecido seja tratado como incidente enquanto dado pessoal inventariado
   seja tratado como decisão registrada. A integridade do material é atestada por
   manifesto em formato compatível com sha256sum, verificável por ferramenta que
-  não seja o próprio produtor. O repositório documenta seis decisões de
+  não seja o próprio produtor. O repositório documenta oito decisões de
   arquitetura e declara explicitamente os limites dos seus próprios controles,
   incluindo as brechas que não são cobertas pela automação.
 authors:
   - family-names: Santos de Melo
     given-names: Diana
     affiliation: Psicanalista, atendimento a mães atípicas
-  - family-names: Victor de Melo
-    given-names: luanvsky
+  - family-names: de Melo
+    given-names: Victor
+    alias: luanvsky
     affiliation: >-
-      Placeholder registrado como D-02 em docs/roadmap.md. A autoria do código
-      precisa ser resolvida antes de uso em publicação acadêmica, porque
-      atribuição é requisito de integridade acadêmica.
+      Mantenedor e responsável técnico do repositório: infraestrutura de
+      governança de dados, pipeline editorial auditável, geradores
+      determinísticos e portões de verificação.
 repository-code: https://github.com/luanvsky/kit-instagram-maes-atipicas
 url: https://dianacard.vercel.app
 version: 1.0.0
@@ -89,8 +90,9 @@ references:
       Contexto de pesquisa: governança de dados e transparência neste
       repositório
     authors:
-      - family-names: Victor de Melo
-        given-names: luanvsky
+      - family-names: de Melo
+        given-names: Victor
+        alias: luanvsky
     notes: >-
       docs/contexto-de-pesquisa.md. Quatro propriedades transferíveis
       (proveniência, auditabilidade, rastreabilidade e integridade de dado
@@ -109,8 +111,9 @@ preferred-citation:
   authors:
     - family-names: Santos de Melo
       given-names: Diana
-    - family-names: Victor de Melo
-      given-names: luanvsky
+    - family-names: de Melo
+      given-names: Victor
+      alias: luanvsky
   year: 2026
   version: 1.0.0
   license: MIT

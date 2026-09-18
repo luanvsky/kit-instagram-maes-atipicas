@@ -43,23 +43,32 @@ já cobre a propriedade de indexação; falta a cobertura de conteúdo.
 
 ---
 
-### D-02 · 🔴 O titular do copyright do código é um marcador
+### D-02 · ✅ Resolvido em 2026-09-18 · O titular do copyright do código era um marcador
 
-**Situação.** [`LICENSE-CODE`](../LICENSE-CODE) contém
-`<TITULAR DO REPOSITÓRIO>` em vez de um nome real. Idem para o campo `author` de
-[`CITATION.cff`](../CITATION.cff).
+**Situação (histórica).** [`LICENSE-CODE`](../LICENSE-CODE) continha o marcador de
+titular em vez de um nome real; o campo `author` de
+[`CITATION.cff`](../CITATION.cff) estava no mesmo estado.
 
-**Consequência.** Um arquivo de licença com marcador não é uma licença válida. A
-atribuição de autoria do código fica indefinida, e a citação acadêmica fica
+**Consequência.** Um arquivo de licença com marcador não é licença válida. A
+atribuição de autoria do código ficaria indefinida e a citação acadêmica,
 incompleta — o que é relevante para a linha de pesquisa declarada em
 [`contexto-de-pesquisa.md`](contexto-de-pesquisa.md).
 
-**Critério de aceitação.** Nome real substituído em `LICENSE-CODE` e em
-`CITATION.cff`, com `git tag -s` ou commit identificado como a atribuição
-fundadora.
+**Resolução.** O titular do copyright é **Victor de Melo**, mantenedor e
+responsável técnico do repositório: [`LICENSE-CODE`](../LICENSE-CODE) traz
+`Copyright (c) 2026 Victor de Melo` e [`CITATION.cff`](../CITATION.cff) o declara
+como autor, com o alias `luanvsky` e o endereço de encaminhamento do GitHub em
+`contact`. A substituição é feita por
+[`scripts/publicar-no-github.ps1`](../scripts/publicar-no-github.ps1) a partir do
+parâmetro `-Titular`, de modo que a próxima publicação já nasce com o nome
+preenchido. O commit da publicação inicial (`3e50860`) é a atribuição fundadora —
+o `git tag -s` fica para D-14.
 
-**Bloqueio.** Depende de decisão da titular: se o código é atribuído a ela, a um
-colaborador técnico, ou a ambos.
+**Bloqueio anterior.** Dependia de decisão da titular: se o código é atribuído a
+ela, a um colaborador técnico, ou a ambos.
+
+**Verificação.** `tests/test_metadados.py` reprova se o marcador de titular
+sobreviver em qualquer arquivo do repositório publicado.
 
 ---
 
@@ -350,9 +359,7 @@ registradas para que a decisão seja visível.
 A ordem não é por severidade isolada, mas por **dependência**:
 
 ```
-D-02  nome do titular nas licenças
-  │   desbloqueia a citação acadêmica
-  ▼
+# D-02 (nome do titular nas licenças) saiu desta cadeia em 2026-09-18
 D-01  página pública no pipeline
   │   desbloqueia D-11 (valor da sessão precisa editar index.html)
   ▼
@@ -385,6 +392,7 @@ qualquer ordem depois de D-01.
 | 2026-09-18 | Documento criado. Dívidas D-01 a D-12 levantadas na auditoria de registro do repositório |
 | 2026-09-18 | D-13 a D-15 acrescentadas após a construção do portão 0: escopo de PII em `.github/`, atestação do hash raiz e skips silenciosos |
 | 2026-09-18 | D-15 medida em cópia temporária com `git init`: com `.git`, 134 testes passam e nenhum é pulado. O defeito de declaração de fim de linha em `site/.vercelignore` foi encontrado nessa mesma execução |
+| 2026-09-18 | D-02 resolvida na publicação inicial: `LICENSE-CODE` e `CITATION.cff` passam a nomear **Victor de Melo** como titular. A publicação real também expôs dois defeitos na etapa de substituição de marcadores, agora cobertos por teste — ver `docs/adr/0008` e a entrada de correção no [`CHANGELOG.md`](../CHANGELOG.md) |
 
 ---
 
