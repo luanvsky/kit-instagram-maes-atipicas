@@ -30,7 +30,7 @@ classifiers = [
 # Dependência única e obrigatória: geração das artes. Manter a superfície pequena
 # é o que permite que este pipeline continue instalável daqui a alguns anos, que
 # é uma condição para a reprodutibilidade que a documentação promete.
-dependencies = ["Pillow>=10,<13"]
+dependencies = ["Pillow>=10,<14"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "ruff>=0.6", "PyYAML>=6,<7", "tomli>=2 ; python_version < '3.11'"]
